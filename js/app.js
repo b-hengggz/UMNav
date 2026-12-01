@@ -60,12 +60,6 @@ var UMApp = (function () {
     return "Bus " + id;
   }
 
-  function subLabel(route) {
-    // strip any "(...)" detail, keep a light classification word
-    var isFeederRoute = (UM_DATA.feeders || []).some(function (f) { return f.id === route.id; });
-    return isFeederRoute ? "RapidKL feeder · daily" : "UM shuttle · Mon–Fri";
-  }
-
   var PLACEHOLDER_ROUTES = [
     {
       id: "UM",
@@ -102,8 +96,11 @@ var UMApp = (function () {
 
     list.textContent = "";
     matches.forEach(function (r) {
-      var card = document.createElement("div");
-      card.className = "route-card";
+      // Whole card is the button: tap anywhere to expand schedule + stops
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "route-card route-card--pressable";
+      card.setAttribute("aria-expanded", "false");
 
       var head = document.createElement("div");
       head.className = "route-card__head";
@@ -117,38 +114,39 @@ var UMApp = (function () {
       var nm = document.createElement("div");
       nm.className = "route-card__name";
       nm.textContent = busLabel(r);
-      var sub = document.createElement("div");
-      sub.className = "route-card__sub";
-      sub.textContent = subLabel(r);
       names.appendChild(nm);
-      names.appendChild(sub);
       head.appendChild(icon);
       head.appendChild(names);
       card.appendChild(head);
 
-      var path = document.createElement("p");
-      path.className = "route-card__path";
-      path.textContent = r.path || (r.stops || []).map(function (id) {
-        var s = dataReady() ? UM_DATA.stops[id] : null;
-        return s ? s.name : id;
-      }).join(" → ");
-      card.appendChild(path);
+      var chevron = document.createElement("span");
+      chevron.className = "route-card__chevron";
+      chevron.textContent = "›";
+      head.appendChild(chevron);
 
-      var view = document.createElement("button");
-      view.type = "button";
-      view.className = "route-card__view";
-      view.textContent = "View stops";
-      view.setAttribute("aria-expanded", "false");
       var stopsPanel = document.createElement("div");
       stopsPanel.className = "route-card__stops";
       stopsPanel.hidden = true;
-      view.addEventListener("click", function () {
-        stopsPanel.hidden = !stopsPanel.hidden;
-        view.setAttribute("aria-expanded", stopsPanel.hidden ? "false" : "true");
-        if (!stopsPanel.childNodes.length) renderRouteStops(r, stopsPanel);
-      });
-      card.appendChild(view);
       card.appendChild(stopsPanel);
+
+      card.addEventListener("click", function () {
+        var willOpen = stopsPanel.hidden;
+        // accordion: close any other open card first
+        list.querySelectorAll(".route-card__stops:not([hidden])").forEach(function (open) {
+          open.hidden = true;
+          var c = open.closest(".route-card");
+          if (c) {
+            c.setAttribute("aria-expanded", "false");
+            c.classList.remove("route-card--open");
+          }
+        });
+        if (willOpen) {
+          if (!stopsPanel.childNodes.length) renderRouteStops(r, stopsPanel);
+          stopsPanel.hidden = false;
+          card.setAttribute("aria-expanded", "true");
+          card.classList.add("route-card--open");
+        }
+      });
 
       list.appendChild(card);
     });
@@ -192,19 +190,19 @@ var UMApp = (function () {
     });
   }
 
-  /* Expandable stop timeline for a route card: a vertical line of
-     colored dots (route color) with stop names — matches the journey
-     timeline's visual language. */
+  /* Expanded card body: schedule line + vertical stop timeline in the
+     route's color. Rendered inside the pressable card. */
   function renderRouteStops(route, panel) {
-    var parts = [];
-    if (route.headwayMin) parts.push("Every " + route.headwayMin + " min");
-    if (route.firstBus && route.lastBus) parts.push(route.firstBus + "–" + route.lastBus);
-    var meta = document.createElement("p");
-    meta.className = "route-card__meta";
-    meta.textContent = parts.join(" · ");
-    panel.appendChild(meta);
-
     var color = route.color || "var(--accent)";
+
+    var schedule = document.createElement("p");
+    schedule.className = "route-card__schedule";
+    schedule.innerHTML =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' +
+      "<span>Every " + (route.headwayMin || "—") + " min · " +
+      (route.firstBus || "—") + " – " + (route.lastBus || "—") + "</span>";
+    panel.appendChild(schedule);
+
     var ol = document.createElement("ol");
     ol.className = "route-stopline";
     var seq = route.stops || [];
@@ -218,7 +216,6 @@ var UMApp = (function () {
       var dot = document.createElement("span");
       dot.className = "route-stopline__dot";
       dot.style.background = color;
-      // terminal stops get a ring so start/end read instantly
       if (i === 0 || i === seq.length - 1) {
         dot.style.boxShadow = "0 0 0 3px #fff, 0 0 0 5px " + color;
       }
@@ -235,11 +232,10 @@ var UMApp = (function () {
     });
     panel.appendChild(ol);
 
-    // A little running-bus flourish between the line and the loop note
     var flourish = document.createElement("p");
     flourish.className = "route-stopline__note";
     flourish.innerHTML = SVG_BUS.replace("<svg ", '<svg fill="' + color + '" ') +
-      (route.loop ? "&nbsp;Loop service — the bus returns to its first stop." :
+      (route.loop ? "&nbsp;Loop service — returns to its first stop." :
         "&nbsp;One-way service.");
     panel.appendChild(flourish);
   }
