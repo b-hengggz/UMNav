@@ -704,3 +704,15 @@ button.route-card:active {
   font-weight: 500;
   font-size: 0.8rem;
 }
+
+/* RapidKL feeder tag on route cards */
+.route-card__feeder-tag {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-light);
+  border-radius: 6px;
+  padding: 2px 7px;
+}

@@ -100,7 +100,10 @@ var UMApp = (function () {
     var list = $("routes-list");
     if (!list) return;
 
-    var routes = dataReady() ? UM_DATA.routes || [] : PLACEHOLDER_ROUTES;
+    // full service list: UM shuttles + RapidKL feeders (feeders run daily)
+    var routes = dataReady()
+      ? (UM_DATA.routes || []).concat(UM_DATA.feeders || [])
+      : PLACEHOLDER_ROUTES;
     var q = (filter || "").trim().toLowerCase();
 
     var matches = routes.filter(function (r) {
@@ -130,6 +133,13 @@ var UMApp = (function () {
       nm.className = "route-card__name";
       nm.textContent = busLabel(r);
       names.appendChild(nm);
+      // Feeders get a RapidKL tag so the two service families read apart
+      if (isFeederRoute(r)) {
+        var tag = document.createElement("span");
+        tag.className = "route-card__feeder-tag";
+        tag.textContent = "RapidKL · daily";
+        names.appendChild(tag);
+      }
       head.appendChild(icon);
       head.appendChild(names);
       card.appendChild(head);
@@ -380,6 +390,10 @@ var UMApp = (function () {
   function isFeeder(routeId) {
     if (!dataReady()) return false;
     return (UM_DATA.feeders || []).some(function (f) { return f.id === routeId; });
+  }
+
+  function isFeederRoute(route) {
+    return isFeeder(route.id);
   }
 
   /* Journey card: big ETA + per-leg timeline with clock times (contract shape:
