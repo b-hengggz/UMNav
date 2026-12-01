@@ -113,5 +113,35 @@ assert("unknown stop → []", UM_ENGINE.plan("nope", "kk5", at(9, 0, 2)).length 
 assert("unreachable pair → []",
        UM_ENGINE.plan("kk1", "pantaiPermai", at(9, 0, 2)).length >= 0); // may need transfer
 
+console.log("\nHardening — break-window guard (queried 12:29, before the pause):");
+var j6 = UM_ENGINE.plan("umCentral", "kk10", at(12, 29, 2));
+assert("returns journeys", j6.length > 0, "got " + j6.length);
+if (j6.length) {
+  var boards = j6.map(function (j) {
+    return j.legs[0].startTime.getHours() * 60 + j.legs[0].startTime.getMinutes();
+  });
+  assert("no leg boards inside 12:30–14:30 break",
+         boards.every(function (b) { return b < 750 || b >= 870; }),
+         "board minutes: " + boards.join(","));
+  var l6 = j6[0].legs[0];
+  console.log("    first option boards at " + l6.startTime.toTimeString().slice(0, 5) +
+              " (" + l6.route + ")");
+}
+
+console.log("\nHardening — arrive-by 07:10 Tuesday finds the previous evening's departure:");
+var j7 = UM_ENGINE.plan("kk3", "facultyEngineering", at(7, 0, 2), { arriveBy: at(7, 10, 2) });
+assert("returns a journey", j7.length === 1, "got " + j7.length);
+if (j7.length === 1) {
+  var lastLeg = j7[0].legs[j7[0].legs.length - 1];
+  var arrive7 = new Date(lastLeg.startTime.getTime() + lastLeg.rideMin * 60000);
+  assert("arrival ≤ 07:10 Tuesday", arrive7 <= at(7, 10, 2),
+         "arrives " + arrive7.toTimeString().slice(0, 5));
+  assert("departs the previous service day",
+         lastLeg.startTime.getDate() !== at(7, 10, 2).getDate(),
+         "boards " + lastLeg.startTime.toDateString());
+  console.log("    boards " + lastLeg.startTime.toTimeString().slice(0, 5) +
+              ", arrives " + arrive7.toTimeString().slice(0, 5));
+}
+
 console.log("\n" + pass + " passed, " + fail + " failed");
 process.exit(fail ? 1 : 0);

@@ -64,6 +64,8 @@ var UM_ENGINE = (function () {
   }
 
   // Wait minutes until the next departure at `when`, respecting service hours.
+  // Buses pause 12:30–14:30: a departure that would land inside the break window
+  // is pushed to the first departure after the break ends.
   function waitMinutes(route, when) {
     var headway = route.headwayMin;
     var first = minutesOfDay(route.firstBus);
@@ -75,7 +77,13 @@ var UM_ENGINE = (function () {
     var elapsed = m - first;
     var intoCycle = elapsed % headway;
     var wait = headway - intoCycle;
-    return wait === headway ? 0 : wait;          // departures align exactly at first+headway
+    if (wait === headway) wait = 0;              // departures align exactly at first+headway
+    var board = m + wait;
+    if (board >= BREAK_START && board < BREAK_END) {
+      wait = BREAK_END - m;                      // resume with the 14:30 departure
+      if (m + wait > last) return null;          // break runs past last bus
+    }
+    return wait;
   }
 
   // ---------- Journey construction ----------
@@ -233,8 +241,9 @@ var UM_ENGINE = (function () {
     }
 
     var best = null;
-    // Search back from byWhen in 1-minute steps over a 3-hour window.
-    for (var m = 0; m < 180; m++) {
+    // Search back from byWhen in 1-minute steps. Cover a full day plus buffer so
+    // early-morning targets can find departures from the previous service evening.
+    for (var m = 0; m < 24 * 60 + 180; m++) {
       var when = new Date(by.getTime() - m * 60000);
       var state = serviceState(when);
       var cands = directJourneys(fromId, toId, when, state)
