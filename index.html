@@ -9,74 +9,14 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
         crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""></script>
 </head>
 <body>
 
-  <!-- Page 1: Get Started (shown when not "signed in") -->
-  <section id="page-onboarding" class="page page--onboarding" hidden>
-    <div class="onboarding__hero">
-      <div class="onboarding__logo">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21l-2-4M16 21l2-4M7.5 14.5h.01M16.5 14.5h.01"/></svg>
-      </div>
-      <h1 class="onboarding__title">Bum</h1>
-      <p class="onboarding__subtitle">Find the shortest way around campus.</p>
-    </div>
-    <div class="onboarding__bullets">
-      <div class="bullet">
-        <span class="bullet__icon">⏱</span>
-        <span>Ranked journeys with live ETAs</span>
-      </div>
-      <div class="bullet">
-        <span class="bullet__icon">🔁</span>
-        <span>Direct or one transfer via UM Central</span>
-      </div>
-      <div class="bullet">
-        <span class="bullet__icon">🚌</span>
-        <span>Weekend &amp; break RapidKL fallback</span>
-      </div>
-    </div>
-    <div class="onboarding__actions">
-      <button id="get-started-btn" class="btn btn--primary" type="button">
-        Get started
-      </button>
-      <button id="have-account-btn" class="btn btn--ghost" type="button">
-        Already have an account? Sign in
-      </button>
-    </div>
-  </section>
-
-  <!-- Page 2: Sign In (visual mock — zero-backend app) -->
-  <section id="page-signin" class="page page--signin" hidden>
-    <div class="signin__hero">
-      <div class="onboarding__logo onboarding__logo--small">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21l-2-4M16 21l2-4M7.5 14.5h.01M16.5 14.5h.01"/></svg>
-      </div>
-      <h1 class="signin__title">Welcome back</h1>
-      <p class="signin__subtitle">Sign in to plan your next trip.</p>
-    </div>
-    <form id="signin-form" class="signin__form" autocomplete="off">
-      <div class="field">
-        <label class="field__label" for="signin-email">Email</label>
-        <input id="signin-email" class="input" type="email"
-               placeholder="you@um.edu.my" required>
-      </div>
-      <div class="field">
-        <label class="field__label" for="signin-password">Password</label>
-        <input id="signin-password" class="input" type="password"
-               placeholder="••••••••" required>
-      </div>
-      <p id="signin-error" class="signin__error" hidden></p>
-      <button id="signin-btn" class="btn btn--primary" type="submit">
-        Sign in
-      </button>
-    </form>
-    <button id="signin-back-btn" class="btn btn--ghost" type="button">
-      ← Back
-    </button>
-  </section>
-
-  <!-- App (shown after "sign in" / get started) -->
-  <div id="app" class="app" hidden>
+  <!-- App (Bum is sign-in free for the hackathon demo) -->
+  <div id="app" class="app">
 
     <header class="app-header">
       <div class="app-header__brand">
@@ -99,7 +39,7 @@
         <p class="page-subtitle">Find the shortest way around campus.</p>
 
         <form id="search-form" class="card search-card" autocomplete="off">
-          <div class="search-row">
+          <div class="search-row search-row--from">
             <span class="search-row__label">FROM</span>
             <div class="stop-picker">
               <input id="stop-from" class="stop-picker__input" type="text"
@@ -110,7 +50,7 @@
           </div>
           <button id="swap-btn" class="swap-btn" type="button"
                   aria-label="Swap start and destination">⇅</button>
-          <div class="search-row">
+          <div class="search-row search-row--to">
             <span class="search-row__label">TO</span>
             <div class="stop-picker">
               <input id="stop-to" class="stop-picker__input" type="text"
@@ -167,6 +107,9 @@
       <!-- Map panel (per-journey, shown on demand) -->
       <section id="map-panel" class="panel map-panel" hidden>
         <div id="map" class="map-canvas" role="application" aria-label="Route map"></div>
+        <p class="map-panel__offline disclaimer" hidden>
+          Map tiles unavailable (offline) — route lines still shown.
+        </p>
       </section>
     </main>
 
