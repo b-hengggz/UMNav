@@ -145,15 +145,17 @@ var UMApp = (function () {
       view.type = "button";
       view.className = "route-card__view";
       view.textContent = "View stops";
+      view.setAttribute("aria-expanded", "false");
+      var stopsPanel = document.createElement("div");
+      stopsPanel.className = "route-card__stops";
+      stopsPanel.hidden = true;
       view.addEventListener("click", function () {
-        var banner = $("banner");
-        if (banner) {
-          banner.textContent =
-            "Stop detail coming with UM_DATA (Dev A's data file).";
-          banner.classList.remove("banner--hidden");
-        }
+        stopsPanel.hidden = !stopsPanel.hidden;
+        view.setAttribute("aria-expanded", stopsPanel.hidden ? "false" : "true");
+        if (!stopsPanel.childNodes.length) renderRouteStops(r, stopsPanel);
       });
       card.appendChild(view);
+      card.appendChild(stopsPanel);
 
       list.appendChild(card);
     });
@@ -161,8 +163,7 @@ var UMApp = (function () {
     if (!matches.length) {
       var empty = document.createElement("p");
       empty.className = "disclaimer";
-      empty.textContent = "No routes match that search.";
-      list.appendChild(empty);
+      empty.textContent = "No routes match that search.";      list.appendChild(empty);
     }
   }
 
@@ -196,6 +197,26 @@ var UMApp = (function () {
       card.appendChild(head);
       list.appendChild(card);
     });
+  }
+
+  function renderRouteStops(route, panel) {
+    var parts = [];
+    if (route.headwayMin) parts.push("Every " + route.headwayMin + " min");
+    if (route.firstBus && route.lastBus) parts.push(route.firstBus + "–" + route.lastBus);
+    var meta = document.createElement("p");
+    meta.className = "route-card__meta";
+    meta.textContent = parts.join(" · ");
+    panel.appendChild(meta);
+
+    var ol = document.createElement("ol");
+    ol.className = "route-card__stoplist";
+    (route.stops || []).forEach(function (id) {
+      var s = dataReady() ? UM_DATA.stops[id] : null;
+      var li = document.createElement("li");
+      li.textContent = s ? s.name : id;
+      ol.appendChild(li);
+    });
+    panel.appendChild(ol);
   }
 
   /* ---------- Search wiring (populated when UM_DATA lands) ---------- */
