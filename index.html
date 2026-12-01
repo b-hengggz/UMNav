@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#14161a">
+  <title>UMNav — UM Campus Bus Route Planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="">
+</head>
+<body>
+  <header class="app-header">
+    <h1 class="app-title">UMNav</h1>
+    <p class="app-subtitle">UM campus bus route planner</p>
+  </header>
+
+  <!-- Service notice banner (break/weekend/fallback text comes from UM_ENGINE) -->
+  <div id="banner" class="banner banner--hidden" role="status" aria-live="polite"></div>
+
+  <main class="app-main">
+    <!-- Search screen -->
+    <section id="search-panel" class="panel search-panel">
+      <form id="search-form" autocomplete="off">
+        <div class="field">
+          <label class="field__label" for="stop-from">From</label>
+          <div class="stop-picker">
+            <input id="stop-from" class="stop-picker__input" type="text"
+                   placeholder="Choose a start stop…" role="combobox"
+                   aria-expanded="false" aria-controls="stop-from-list">
+            <ul id="stop-from-list" class="stop-picker__list" role="listbox" hidden></ul>
+          </div>
+        </div>
+
+        <button id="swap-btn" class="swap-btn" type="button"
+                aria-label="Swap start and destination">⇅</button>
+
+        <div class="field">
+          <label class="field__label" for="stop-to">To</label>
+          <div class="stop-picker">
+            <input id="stop-to" class="stop-picker__input" type="text"
+                   placeholder="Choose a destination…" role="combobox"
+                   aria-expanded="false" aria-controls="stop-to-list">
+            <ul id="stop-to-list" class="stop-picker__list" role="listbox" hidden></ul>
+          </div>
+        </div>
+
+        <div id="recent-searches" class="recent-searches" hidden>
+          <h2 class="recent-searches__title">Recent</h2>
+          <ul id="recent-searches-list" class="recent-searches__list"></ul>
+        </div>
+
+        <button id="plan-btn" class="plan-btn" type="submit" disabled>
+          Plan journey
+        </button>
+      </form>
+    </section>
+
+    <!-- Results screen -->
+    <section id="results-panel" class="panel results-panel" hidden>
+      <button id="back-btn" class="back-btn" type="button">← New search</button>
+      <h2 class="results-title">Journeys</h2>
+      <div id="results-list" class="results-list"></div>
+      <p id="no-route-msg" class="no-route-msg" hidden>
+        No route found between these stops.
+      </p>
+    </section>
+
+    <!-- Map panel -->
+    <section id="map-panel" class="panel map-panel" hidden>
+      <div id="map" class="map-canvas" role="application" aria-label="Route map"></div>
+    </section>
+  </main>
+
+  <!-- Demo time simulator (pitch-critical) -->
+  <div id="time-pill" class="time-pill" hidden>
+    <span id="time-pill-label" class="time-pill__label">Now</span>
+    <select id="time-pill-select" class="time-pill__select" aria-label="Simulated time">
+      <option value="now">Now</option>
+      <option value="tue-0815">Tue 8:15 AM</option>
+      <option value="fri-1300">Fri 1:00 PM</option>
+      <option value="sun">Sunday</option>
+    </select>
+  </div>
+
+  <!-- Contract load order: data → engine → map → app (CONTRACT.md §3) -->
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
