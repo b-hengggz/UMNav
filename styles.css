@@ -144,98 +144,6 @@ button { font-family: inherit; }
 
 .page { padding: 0 var(--gap) var(--gap); }
 
-/* Onboarding / Get Started */
-.page--onboarding {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 100dvh;
-  padding: 10vh var(--gap) calc(2 * var(--gap) + env(safe-area-inset-bottom));
-  text-align: center;
-}
-.onboarding__hero { }
-.onboarding__logo {
-  width: 84px;
-  height: 84px;
-  margin: 0 auto 14px;
-  border-radius: 24px;
-  background: var(--accent);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.6rem;
-  font-weight: 800;
-}
-.onboarding__logo--small {
-  width: 64px;
-  height: 64px;
-  margin-bottom: 10px;
-}
-.onboarding__title {
-  margin: 0;
-  font-size: 2rem;
-  color: var(--navy);
-}
-.onboarding__subtitle {
-  margin: 6px 0 0;
-  color: var(--text-dim);
-}
-.onboarding__bullets {
-  margin: 32px 0;
-  display: grid;
-  gap: 12px;
-  text-align: left;
-}
-.bullet {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: 13px 16px;
-  color: var(--text);
-  font-size: 0.95rem;
-  box-shadow: 0 2px 8px rgba(18, 49, 92, 0.06);
-}
-.bullet__icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--accent-light);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-.onboarding__actions { display: grid; gap: 4px; }
-
-/* Sign in */
-.page--signin {
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 24px calc(var(--gap) + 8px);
-}
-.signin__hero { text-align: center; margin-bottom: 20px; }
-.signin__title { margin: 0; font-size: 1.6rem; color: var(--navy); }
-.signin__subtitle { margin: 4px 0 0; color: var(--text-dim); }
-.signin__form {
-  background: var(--card);
-  border-radius: var(--radius);
-  padding: var(--gap);
-  display: grid;
-  gap: var(--gap);
-  box-shadow: 0 2px 8px rgba(18, 49, 92, 0.06);
-}
-.signin__error {
-  margin: 0;
-  color: var(--danger);
-  font-size: 0.85rem;
-}
-.page--signin .btn--ghost { margin-top: 12px; }
-
 /* ---------- App header ---------- */
 
 .app { display: flex; flex-direction: column; min-height: 100dvh; }
@@ -358,8 +266,37 @@ button { font-family: inherit; }
   color: var(--accent);
   font-size: 1.05rem;
   cursor: pointer;
+  /* rotation angle is set from JS; the transition makes it spin smoothly */
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
 }
 .swap-btn:active { transform: scale(0.94); }
+
+/* FROM/TO swap: rows slide vertically in opposite directions so the
+   values appear to trade places. JS swaps the values mid-flight. */
+.search-row--from, .search-row--to {
+  transition: opacity 0.2s ease;
+}
+@keyframes swap-out-up {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-14px); }
+}
+@keyframes swap-out-down {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(14px); }
+}
+@keyframes swap-in-down {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes swap-in-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.swap-out-up   { animation: swap-out-up   0.2s ease forwards; }
+.swap-out-down { animation: swap-out-down 0.2s ease forwards; }
+.swap-in-down  { animation: swap-in-down  0.22s ease 0.01s backwards; }
+.swap-in-up    { animation: swap-in-up    0.22s ease 0.01s backwards; }
 
 .search-card__submit { margin-top: var(--gap); }
 
@@ -652,17 +589,6 @@ button { font-family: inherit; }
 .route-card__meta { font-size: 0.8rem; color: var(--text-dim); margin: 0 0 0.4rem; }
 .route-card__stoplist { margin: 0; padding-left: 1.2rem; font-size: 0.85rem; color: var(--text-dim); }
 .route-card__stoplist li { margin: 0.15rem 0; }
-
-/* Arrive-by toggle */
-.arrive-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  font-size: 0.88rem;
-  color: var(--text);
-}
-.arrive-toggle input { accent-color: var(--accent); }
 
 /* Map */
 .journey-card__map-btn {

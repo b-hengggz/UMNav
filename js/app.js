@@ -1,15 +1,13 @@
 /* Bum app module (Dev B) — page flow, navigation, rendering.
-   Sign-in is a visual mock only (zero-backend app per AGENTS.md). */
+   Sign-in free for the hackathon demo. */
 
 var UMApp = (function () {
   "use strict";
 
-  var SESSION_KEY = "umtransit.session";
   var SAVED_KEY = "umtransit.saved";
 
   var state = {
     page: "plan",        // active app tab: plan | routes | saved
-    signedIn: false,
     fromId: null,
     toId: null,
     timePreset: "now",
@@ -27,37 +25,11 @@ var UMApp = (function () {
            typeof UM_ENGINE.plan === "function";
   }
 
-  /* ---------- Session (mock) ---------- */
-
-  function isSignedIn() {
-    try { return localStorage.getItem(SESSION_KEY) === "1"; }
-    catch (e) { return false; }
-  }
-
-  function signIn() {
-    try { localStorage.setItem(SESSION_KEY, "1"); } catch (e) {}
-    state.signedIn = true;
-    renderShell();
-  }
-
-  function signOut() {
-    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
-    state.signedIn = false;
-    renderShell();
-  }
-
   /* ---------- Page flow ---------- */
 
   function showTopLevel() {
-    $("page-onboarding").hidden = state.signedIn;
-    $("page-signin").hidden = true;
-    $("app").hidden = !state.signedIn;
-    if (state.signedIn) {
-      $("time-pill").hidden = false;
-      setTab(state.page);
-    } else {
-      $("time-pill").hidden = true;
-    }
+    $("time-pill").hidden = false;
+    setTab(state.page);
   }
 
   function renderShell() { showTopLevel(); }
@@ -248,6 +220,52 @@ var UMApp = (function () {
     if (btn) btn.disabled = !(state.fromId && state.toId);
   }
 
+  /* Swap FROM/TO with a smooth vertical cross-slide; the button icon
+     rotates with each tap. Values are swapped mid-flight so the text
+     appears to travel between the two fields. */
+  function swapStops() {
+    var fromRow = document.querySelector(".search-row--from");
+    var toRow = document.querySelector(".search-row--to");
+    var from = $("stop-from"), to = $("stop-to");
+    var swapBtn = $("swap-btn");
+    if (!from || !to) return;
+
+    var fromVal = from.value, toVal = to.value;
+    var fromId = state.fromId, toId = state.toId;
+
+    // Don't re-run while an animation is in flight
+    if (swapBtn.dataset.animating === "1") return;
+    swapBtn.dataset.animating = "1";
+
+    // Icon spins a further half-turn each tap
+    swapBtn.dataset.rotations = (parseInt(swapBtn.dataset.rotations || "0", 10) + 1) % 100;
+    swapBtn.style.transform = "rotate(" + (swapBtn.dataset.rotations * 180) + "deg)";
+
+    function phase(cls) {
+      fromRow.classList.remove("swap-out-up", "swap-in-down");
+      toRow.classList.remove("swap-out-down", "swap-in-up");
+      void fromRow.offsetWidth; // reflow so the next animation restarts cleanly
+      fromRow.classList.add(cls === "out" ? "swap-out-up" : "swap-in-down");
+      toRow.classList.add(cls === "out" ? "swap-out-down" : "swap-in-up");
+    }
+
+    phase("out");
+    setTimeout(function () {
+      // swap the actual values while both rows are faded out
+      from.value = toVal;
+      to.value = fromVal;
+      state.fromId = toId;
+      state.toId = fromId;
+      updatePlanBtn();
+      phase("in");
+    }, 200);
+    setTimeout(function () {
+      fromRow.classList.remove("swap-in-down");
+      toRow.classList.remove("swap-in-up");
+      swapBtn.dataset.animating = "0";
+    }, 420);
+  }
+
   function setBanner(text) {
     var banner = $("banner");
     if (!banner) return;
@@ -430,15 +448,7 @@ var UMApp = (function () {
     if (!state.fromId || !state.toId) return;
 
     setBanner(null);
-    var opts = null;
-    var arriveToggle = $("arrive-by-toggle");
-    if (arriveToggle && arriveToggle.checked) {
-      // Arrive-by 9:00 AM on the (possibly simulated) service day
-      var by = simulatedWhen();
-      by.setHours(9, 0, 0, 0);
-      opts = { arriveBy: by };
-    }
-    var journeys = UM_ENGINE.plan(state.fromId, state.toId, simulatedWhen(), opts);
+    var journeys = UM_ENGINE.plan(state.fromId, state.toId, simulatedWhen(), null);
     renderJourneys(journeys);
 
     if (journeys.length) {
@@ -559,47 +569,10 @@ var UMApp = (function () {
   /* ---------- Init ---------- */
 
   function init() {
-    // Onboarding → app flow
-    var gs = $("get-started-btn");
-    if (gs) gs.addEventListener("click", signIn);
-    var ha = $("have-account-btn");
-    if (ha) ha.addEventListener("click", function () {
-      $("page-onboarding").hidden = true;
-      $("page-signin").hidden = false;
-    });
-    var sb = $("signin-back-btn");
-    if (sb) sb.addEventListener("click", function () {
-      $("page-signin").hidden = true;
-      $("page-onboarding").hidden = false;
-    });
-
-    var form = $("signin-form");
-    if (form) form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var email = $("signin-email").value.trim();
-      var pw = $("signin-password").value;
-      var err = $("signin-error");
-      if (pw.length < 4) {
-        err.textContent = "Please enter at least 4 characters (demo check).";
-        err.hidden = false;
-        return;
-      }
-      err.hidden = true;
-      signIn();
-    });
-
     // Bottom nav
     $("nav-plan").addEventListener("click", function () { setTab("plan"); });
     $("nav-routes").addEventListener("click", function () { setTab("routes"); });
     $("nav-saved").addEventListener("click", function () { setTab("saved"); renderSaved(); });
-
-    // "UM students" tag acts as demo sign-out (long-press-free reset)
-    var tag = document.querySelector(".app-header__tag");
-    if (tag) {
-      tag.title = "Tap to sign out (demo)";
-      tag.style.cursor = "pointer";
-      tag.addEventListener("click", signOut);
-    }
 
     // Back to search
     var back = $("back-btn");
@@ -613,12 +586,7 @@ var UMApp = (function () {
     var sf = $("search-form");
     if (sf) sf.addEventListener("submit", planJourney);
     var swap = $("swap-btn");
-    if (swap) swap.addEventListener("click", function () {
-      var a = $("stop-from"), b = $("stop-to");
-      var tmp = a.value; a.value = b.value; b.value = tmp;
-      var tid = state.fromId; state.fromId = state.toId; state.toId = tid;
-      updatePlanBtn();
-    });
+    if (swap) swap.addEventListener("click", swapStops);
 
     // FROM/TO comboboxes (populate from UM_DATA; IDs stored in state)
     makeCombobox($("stop-from"), $("stop-from-list"), function (id) {
@@ -647,7 +615,6 @@ var UMApp = (function () {
       renderRoutes(rs.value);
     });
 
-    state.signedIn = isSignedIn();
     renderRoutes("");
     renderSaved();
     showTopLevel();
