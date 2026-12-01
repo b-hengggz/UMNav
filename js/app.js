@@ -1,4 +1,4 @@
-/* UM transit app module (Dev B) — page flow, navigation, rendering.
+/* Bum app module (Dev B) — page flow, navigation, rendering.
    Sign-in is a visual mock only (zero-backend app per AGENTS.md). */
 
 var UMApp = (function () {
