@@ -581,3 +581,8 @@ button { font-family: inherit; }
 @media (min-width: 480px) {
   .map-canvas { height: 420px; }
 }
+
+/* Route card expandable stop list (real UM_DATA) */
+.route-card__meta { font-size: 0.8rem; color: var(--text-dim); margin: 0 0 0.4rem; }
+.route-card__stoplist { margin: 0; padding-left: 1.2rem; font-size: 0.85rem; color: var(--text-dim); }
+.route-card__stoplist li { margin: 0.15rem 0; }
