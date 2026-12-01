@@ -1,13 +1,13 @@
-// UMNav — Flutter port of the UM Campus Bus Route Planner.
-// Search → Results → Timeline flow with a demo time simulator (pitch-critical).
+// Bum (UMNav) — Flutter port of the UM Campus Bus Route Planner.
+// UI follows the web app's Figma-based light theme (index.html/styles.css):
+// Get started → Sign in (mock) → Plan trip / Bus routes / Saved.
 
 import 'package:material_ui/material_ui.dart';
-import 'data/routes.dart';
-import 'engine/planner.dart';
 import 'state/app_state.dart';
-import 'ui/results_screen.dart';
-import 'ui/search_screen.dart';
-import 'ui/timeline_screen.dart';
+import 'ui/app_shell.dart';
+import 'ui/screens/onboarding_screen.dart';
+import 'ui/screens/signin_screen.dart';
+import 'ui/theme.dart';
 
 void main() => runApp(const UmNavApp());
 
@@ -17,80 +17,66 @@ class UmNavApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'UM Nav',
+      title: 'Bum — UM Campus Bus Route Planner',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF003d7c)),
-        useMaterial3: true,
-      ),
-      home: const HomePage(),
+      theme: buildTheme(),
+      home: const RootPage(),
     );
   }
 }
 
-class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+enum _Gate { onboarding, signIn }
+
+class RootPage extends StatefulWidget {
+  const RootPage({super.key});
   @override
-  State<HomePage> createState() => _HomePageState();
+  State<RootPage> createState() => _RootPageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _RootPageState extends State<RootPage> {
   final _state = AppState();
-  int _screen = 0; // 0 search, 1 results, 2 timeline
-  Journey? _selected;
+  _Gate _gate = _Gate.onboarding;
 
-  void _openResults() {
-    setState(() {
-      _state.search();
-      _screen = 1;
-    });
+  @override
+  void dispose() {
+    _state.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(_screen == 2 ? 'Timeline' : 'UM Nav'),
-        leading: _screen > 0
-            ? BackButton(onPressed: () => setState(() => _screen = 0))
-            : null,
-      ),
-      body: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 200),
-        child: switch (_screen) {
-          0 => SearchScreen(key: const ValueKey('search'), state: _state, onSearch: _openResults),
-          1 => ResultsScreen(
-              key: const ValueKey('results'),
-              state: _state,
-              onSelect: (j) => setState(() {
-                _selected = j;
-                _screen = 2;
-              })),
-          _ => TimelineScreen(key: const ValueKey('timeline'), journey: _selected!),
-        },
+      body: Center(
+        // Same 480px mobile column as the web layout on wide screens.
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppSizes.maxWidth),
+          child: ListenableBuilder(
+            listenable: _state,
+            builder: (context, _) {
+              final Widget page;
+              if (_state.signedIn) {
+                page = AppShell(key: const ValueKey('app'), state: _state);
+              } else if (_gate == _Gate.signIn) {
+                page = SignInScreen(
+                  key: const ValueKey('signin'),
+                  onSignedIn: _state.signIn,
+                  onBack: () => setState(() => _gate = _Gate.onboarding),
+                );
+              } else {
+                page = SafeArea(
+                  key: const ValueKey('onboarding'),
+                  child: OnboardingScreen(
+                    onGetStarted: _state.signIn,
+                    onSignIn: () => setState(() => _gate = _Gate.signIn),
+                  ),
+                );
+              }
+              return AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200), child: page);
+            },
+          ),
+        ),
       ),
     );
   }
 }
-
-// Route badge used across screens; color always from data (contract §3).
-Widget routeBadge(BuildContext context, String routeId) {
-  final route =
-      [...shuttleRoutes, ...feederRoutes].where((r) => r.id == routeId).firstOrNull;
-  final color = route == null
-      ? Theme.of(context).colorScheme.primary
-      : Color(int.parse(route.color.substring(1), radix: 16) | 0xFF000000);
-  return Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-    decoration: BoxDecoration(
-      color: color,
-      borderRadius: BorderRadius.circular(6),
-    ),
-    child: Text(routeId,
-        style: const TextStyle(
-            color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13)),
-  );
-}
-
-String clockOf(DateTime t) =>
-    '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';

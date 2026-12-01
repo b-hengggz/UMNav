@@ -1,0 +1,163 @@
+// Page 3 — Plan trip (web: #page-plan): search card with FROM/TO and swap,
+// recent searches, then ranked journey cards once a search has run.
+
+import 'package:material_ui/material_ui.dart';
+import '../../state/app_state.dart';
+import '../journey_card.dart';
+import '../stop_field.dart';
+import '../theme.dart';
+import '../widgets.dart';
+
+class PlanScreen extends StatefulWidget {
+  final AppState state;
+  const PlanScreen({super.key, required this.state});
+
+  @override
+  State<PlanScreen> createState() => _PlanScreenState();
+}
+
+class _PlanScreenState extends State<PlanScreen> {
+  int _swapTurns = 0; // swap icon spins half a turn per tap
+
+  AppState get st => widget.state;
+
+  @override
+  Widget build(BuildContext context) {
+    final results = st.results;
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(
+          AppSizes.gap, AppSizes.gap, AppSizes.gap, 96),
+      children: [
+        const PageHeading(
+            title: 'Your next stop?',
+            subtitle: 'Find the shortest way around campus.'),
+        _searchCard(),
+        if (results == null && st.recent.isNotEmpty) ...[
+          const SectionHead(title: 'Recent'),
+          for (final p in st.recent) _PairTile(pair: p, onTap: () => st.usePair(p)),
+        ],
+        if (results != null) ...[
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              onPressed: st.clearResults,
+              style: TextButton.styleFrom(
+                  foregroundColor: AppColors.accent,
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  textStyle: const TextStyle(
+                      fontSize: 15, fontWeight: FontWeight.w600)),
+              child: const Text('← New search'),
+            ),
+          ),
+          if (results.isEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 24),
+              child: Text('No route found between these stops.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: AppColors.textDim)),
+            ),
+          for (var i = 0; i < results.length; i++)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSizes.gap),
+              child: JourneyCard(
+                journey: results[i],
+                rank: i,
+                fromId: st.fromId!,
+                toId: st.toId!,
+                saved: st.isSaved(TripPair(st.fromId!, st.toId!)),
+                onToggleSave: () =>
+                    st.toggleSaved(TripPair(st.fromId!, st.toId!)),
+              ),
+            ),
+        ],
+      ],
+    );
+  }
+
+  Widget _searchCard() {
+    return AppCard(
+      child: Column(
+        children: [
+          _row('FROM', StopField(
+              stopId: st.fromId,
+              hint: 'Current location',
+              onChanged: st.setFrom)),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 42, top: 6, bottom: 6),
+              child: AnimatedRotation(
+                turns: _swapTurns / 2,
+                duration: const Duration(milliseconds: 350),
+                curve: Curves.easeInOut,
+                child: SizedBox(
+                  width: 40,
+                  height: 40,
+                  child: OutlinedButton(
+                    onPressed: () {
+                      setState(() => _swapTurns++);
+                      st.swap();
+                    },
+                    style: OutlinedButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      shape: const CircleBorder(),
+                      side: const BorderSide(color: AppColors.border),
+                      foregroundColor: AppColors.accent,
+                      backgroundColor: AppColors.card,
+                    ),
+                    child: const Icon(Icons.swap_vert, size: 20,
+                        semanticLabel: 'Swap start and destination'),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          _row('TO', StopField(
+              stopId: st.toId,
+              hint: 'Where do you want to go?',
+              onChanged: st.setTo)),
+          const SizedBox(height: AppSizes.gap),
+          PrimaryButton(
+            label: 'Find shortest route',
+            onPressed: st.canSearch ? st.search : null,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _row(String label, Widget field) => Row(
+        children: [
+          SizedBox(width: 48, child: FieldLabel(label)),
+          const SizedBox(width: 8),
+          Expanded(child: field),
+        ],
+      );
+}
+
+class _PairTile extends StatelessWidget {
+  final TripPair pair;
+  final VoidCallback onTap;
+  const _PairTile({required this.pair, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Material(
+          color: AppColors.card,
+          borderRadius: BorderRadius.circular(AppSizes.radiusSm),
+          shadowColor: const Color(0x0F12315C),
+          elevation: 1,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(AppSizes.radiusSm),
+            splashColor: AppColors.accentLight,
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+              child: Text(pair.label,
+                  style: const TextStyle(fontSize: 14.5, color: AppColors.navy)),
+            ),
+          ),
+        ),
+      );
+}
