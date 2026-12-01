@@ -217,7 +217,8 @@ var UMApp = (function () {
       dot.className = "route-stopline__dot";
       dot.style.background = color;
       if (i === 0 || i === seq.length - 1) {
-        dot.style.boxShadow = "0 0 0 3px #fff, 0 0 0 5px " + color;
+        // terminal ring: small spread so it never touches the stop name
+        dot.style.boxShadow = "0 0 0 2px #fff, 0 0 0 3.5px " + color;
       }
 
       var label = document.createElement("span");

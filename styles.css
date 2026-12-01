@@ -659,13 +659,13 @@ button.route-card:active {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 7px 0 7px 22px;
+  padding: 7px 0 7px 30px;
 }
 .route-stopline__item::before {
   /* the connecting line, broken between items except around the dots */
   content: "";
   position: absolute;
-  left: 13px;
+  left: 15px;
   top: 0;
   bottom: 0;
   width: 2px;
@@ -676,9 +676,9 @@ button.route-card:active {
 .route-stopline__item:only-child::before { display: none; }
 .route-stopline__dot {
   position: absolute;
-  left: 7px;
-  width: 12px;
-  height: 12px;
+  left: 11px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   border: 2px solid #fff;
   flex: none;
