@@ -51,6 +51,21 @@ var UMApp = (function () {
   var SVG_BUS = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21l-2-4M16 21l2-4M7.5 14.5h.01M16.5 14.5h.01"/></svg>';
   var SVG_PIN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.3-7-11a7 7 0 0 1 14 0c0 5.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
 
+  /* KK colleges' full names (Kolej Kediaman). Display-only lookup —
+     UM_DATA stop names are Dev A's and stay untouched. */
+  var KK_NAMES = {
+    kk1: "Pertama",
+    kk3: "Tuanku Kurshiah",
+    kk4: "Bestari",
+    kk5: "Dayasari",
+    kk7: "Za'Ba",
+    kk8: "Kinabalu",
+    kk9: "Tun Syed Zahiruddin",
+    kk10: "Tun Ahmad Zaidi",
+    kk12: "Raja Dr. Nazrin Shah",
+    kk13: "Pendeta Za'aba",
+  };
+
   /* Display label: "Route AB (Clockwise)" → "Bus AB" (display-only;
      UM_DATA names stay untouched — read-only per contract). */
   function busLabel(route) {
@@ -85,7 +100,10 @@ var UMApp = (function () {
     var list = $("routes-list");
     if (!list) return;
 
-    var routes = dataReady() ? UM_DATA.routes || [] : PLACEHOLDER_ROUTES;
+    // full service list: UM shuttles + RapidKL feeders (feeders run daily)
+    var routes = dataReady()
+      ? (UM_DATA.routes || []).concat(UM_DATA.feeders || [])
+      : PLACEHOLDER_ROUTES;
     var q = (filter || "").trim().toLowerCase();
 
     var matches = routes.filter(function (r) {
@@ -115,6 +133,13 @@ var UMApp = (function () {
       nm.className = "route-card__name";
       nm.textContent = busLabel(r);
       names.appendChild(nm);
+      // Feeders get a RapidKL tag so the two service families read apart
+      if (isFeederRoute(r)) {
+        var tag = document.createElement("span");
+        tag.className = "route-card__feeder-tag";
+        tag.textContent = "RapidKL · daily";
+        names.appendChild(tag);
+      }
       head.appendChild(icon);
       head.appendChild(names);
       card.appendChild(head);
@@ -224,8 +249,16 @@ var UMApp = (function () {
       var label = document.createElement("span");
       label.className = "route-stopline__name";
       label.textContent = s ? s.name : id;
-      if (i === 0) label.textContent += "  ·  start";
-      if (i === seq.length - 1) label.textContent += "  ·  end";
+      // Colleges: show the full name in brackets (display-only; data.js names stay untouched)
+      var extra = KK_NAMES[id];
+      if (extra) {
+        var small = document.createElement("span");
+        small.className = "route-stopline__detail";
+        small.textContent = "  (" + extra + ")";
+        label.appendChild(small);
+      }
+      if (i === 0) label.appendChild(document.createTextNode("  ·  start"));
+      if (i === seq.length - 1) label.appendChild(document.createTextNode("  ·  end"));
 
       li.appendChild(dot);
       li.appendChild(label);
@@ -357,6 +390,10 @@ var UMApp = (function () {
   function isFeeder(routeId) {
     if (!dataReady()) return false;
     return (UM_DATA.feeders || []).some(function (f) { return f.id === routeId; });
+  }
+
+  function isFeederRoute(route) {
+    return isFeeder(route.id);
   }
 
   /* Journey card: big ETA + per-leg timeline with clock times (contract shape:
