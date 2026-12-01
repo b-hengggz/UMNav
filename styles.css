@@ -450,6 +450,72 @@ button { font-family: inherit; }
 }
 .journey-card__meta { color: var(--text-dim); font-size: 0.85rem; }
 
+/* Per-leg timeline inside a journey card */
+.journey-card__timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.journey-leg {
+  display: grid;
+  grid-template-columns: 74px 44px 1fr;
+  gap: 10px;
+  align-items: start;
+  position: relative;
+}
+/* vertical connector between legs */
+.journey-leg:not(.journey-leg--arrive)::after {
+  content: "";
+  position: absolute;
+  left: 96px;
+  top: 30px;
+  bottom: -10px;
+  width: 2px;
+  background: var(--border);
+}
+.journey-leg:last-child::after { display: none; }
+.journey-leg__time {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--navy);
+  padding-top: 8px;
+  white-space: nowrap;
+}
+.journey-leg__badge {
+  justify-self: start;
+  min-width: 40px;
+  text-align: center;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  border-radius: 8px;
+  padding: 7px 8px;
+  line-height: 1.1;
+}
+.journey-leg__badge--feeder {
+  outline: 2px dashed var(--accent);
+  outline-offset: 2px;
+}
+.journey-leg__body { min-width: 0; }
+.journey-leg__segment {
+  margin: 0 0 2px;
+  font-size: 0.92rem;
+  color: var(--text);
+  font-weight: 600;
+}
+.journey-leg__detail {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+.journey-leg--arrive .journey-leg__segment { color: var(--accent); }
+.journey-card__tag--fallback {
+  color: var(--accent);
+  font-weight: 700;
+}
+
 /* Route list page */
 .routes-search { margin-bottom: var(--gap); padding: 8px 10px; }
 .input--search { border: none; background: transparent; box-shadow: none; }
@@ -586,3 +652,14 @@ button { font-family: inherit; }
 .route-card__meta { font-size: 0.8rem; color: var(--text-dim); margin: 0 0 0.4rem; }
 .route-card__stoplist { margin: 0; padding-left: 1.2rem; font-size: 0.85rem; color: var(--text-dim); }
 .route-card__stoplist li { margin: 0.15rem 0; }
+
+/* Arrive-by toggle */
+.arrive-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+.arrive-toggle input { accent-color: var(--accent); }
