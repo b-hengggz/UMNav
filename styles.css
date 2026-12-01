@@ -614,3 +614,64 @@ button { font-family: inherit; }
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 .leaflet-popup-content { color: #12315c; }
+
+/* Route stop timeline (View stops expansion) */
+.route-card__stops {
+  margin-top: 8px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: #f8fafd;
+  animation: stops-expand 0.25s ease;
+}
+@keyframes stops-expand {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.route-stopline {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 4px 0 4px 6px;
+}
+.route-stopline__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 0 7px 22px;
+}
+.route-stopline__item::before {
+  /* the connecting line, broken between items except around the dots */
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+.route-stopline__item--first::before { top: 50%; }
+.route-stopline__item--last::before { bottom: 50%; }
+.route-stopline__item:only-child::before { display: none; }
+.route-stopline__dot {
+  position: absolute;
+  left: 7px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  flex: none;
+}
+.route-stopline__name {
+  font-size: 0.92rem;
+  color: var(--text);
+  font-weight: 600;
+}
+.route-stopline__note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+.route-stopline__note svg { flex: none; }
