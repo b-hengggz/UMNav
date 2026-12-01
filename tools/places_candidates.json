@@ -1,0 +1,9792 @@
+[
+  {
+    "name": "A",
+    "lat": 3.10768,
+    "lng": 101.65198,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        323
+      ],
+      [
+        "internationalHouse",
+        839
+      ],
+      [
+        "pantaiPermai",
+        1013
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "A",
+    "lat": 3.12119,
+    "lng": 101.65551,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        63
+      ],
+      [
+        "facultyEngineering",
+        292
+      ],
+      [
+        "dewanTunkuCanselor",
+        310
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Akademi Pengajian Islam",
+    "lat": 3.13289,
+    "lng": 101.65741,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk4",
+        612
+      ],
+      [
+        "kk3",
+        616
+      ],
+      [
+        "kk1",
+        816
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "Akademi Pengajian Melayu",
+    "lat": 3.12476,
+    "lng": 101.65248,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        185
+      ],
+      [
+        "kk1",
+        244
+      ],
+      [
+        "lrtUniversiti",
+        400
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Ambang Asuhan Jepun",
+    "lat": 3.12285,
+    "lng": 101.66014,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        282
+      ],
+      [
+        "kk8",
+        292
+      ],
+      [
+        "facultyEngineering",
+        293
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "API Blok A",
+    "lat": 3.133,
+    "lng": 101.65775,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk4",
+        639
+      ],
+      [
+        "kk3",
+        648
+      ],
+      [
+        "kk1",
+        848
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 11
+  },
+  {
+    "name": "API Blok B",
+    "lat": 3.13344,
+    "lng": 101.65761,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk4",
+        677
+      ],
+      [
+        "kk3",
+        679
+      ],
+      [
+        "kk1",
+        880
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 12
+  },
+  {
+    "name": "API Blok C",
+    "lat": 3.13314,
+    "lng": 101.65706,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk3",
+        619
+      ],
+      [
+        "kk4",
+        625
+      ],
+      [
+        "kk1",
+        819
+      ]
+    ],
+    "servedBy": "kk3",
+    "walkMinToStop": 11
+  },
+  {
+    "name": "API Blok D",
+    "lat": 3.13243,
+    "lng": 101.65705,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk4",
+        550
+      ],
+      [
+        "kk3",
+        552
+      ],
+      [
+        "kk1",
+        752
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "B",
+    "lat": 3.12108,
+    "lng": 101.6553,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        79
+      ],
+      [
+        "facultyEngineering",
+        317
+      ],
+      [
+        "dewanTunkuCanselor",
+        332
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "B",
+    "lat": 3.10794,
+    "lng": 101.65203,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        294
+      ],
+      [
+        "internationalHouse",
+        811
+      ],
+      [
+        "pantaiPermai",
+        997
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B01",
+    "lat": 3.12183,
+    "lng": 101.65902,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        114
+      ],
+      [
+        "facultyEngineering",
+        207
+      ],
+      [
+        "umCentral",
+        351
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "B02",
+    "lat": 3.12205,
+    "lng": 101.65898,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        129
+      ],
+      [
+        "facultyEngineering",
+        190
+      ],
+      [
+        "umCentral",
+        354
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "B03",
+    "lat": 3.12195,
+    "lng": 101.65864,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        101
+      ],
+      [
+        "facultyEngineering",
+        164
+      ],
+      [
+        "umCentral",
+        315
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "B04",
+    "lat": 3.12208,
+    "lng": 101.65881,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        123
+      ],
+      [
+        "facultyEngineering",
+        171
+      ],
+      [
+        "umCentral",
+        338
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "B05",
+    "lat": 3.12214,
+    "lng": 101.65924,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        156
+      ],
+      [
+        "facultyEngineering",
+        210
+      ],
+      [
+        "umCentral",
+        385
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "B06",
+    "lat": 3.12217,
+    "lng": 101.6586,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        123
+      ],
+      [
+        "facultyEngineering",
+        146
+      ],
+      [
+        "umCentral",
+        321
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "B07 - Bangunan Baru Pusat Asasi Sains",
+    "lat": 3.12233,
+    "lng": 101.65929,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        174
+      ],
+      [
+        "facultyEngineering",
+        208
+      ],
+      [
+        "umCentral",
+        397
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "B08",
+    "lat": 3.12247,
+    "lng": 101.65917,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        181
+      ],
+      [
+        "facultyEngineering",
+        191
+      ],
+      [
+        "umCentral",
+        393
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "B09",
+    "lat": 3.12239,
+    "lng": 101.65857,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        131
+      ],
+      [
+        "dewanTunkuCanselor",
+        146
+      ],
+      [
+        "umCentral",
+        329
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "B10",
+    "lat": 3.12206,
+    "lng": 101.65783,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        100
+      ],
+      [
+        "dewanTunkuCanselor",
+        118
+      ],
+      [
+        "umCentral",
+        240
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "B11",
+    "lat": 3.12291,
+    "lng": 101.65817,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        74
+      ],
+      [
+        "dewanTunkuCanselor",
+        201
+      ],
+      [
+        "umCentral",
+        328
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "B12",
+    "lat": 3.1227,
+    "lng": 101.65922,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        192
+      ],
+      [
+        "dewanTunkuCanselor",
+        204
+      ],
+      [
+        "kk8",
+        376
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "B13",
+    "lat": 3.12288,
+    "lng": 101.6594,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        211
+      ],
+      [
+        "dewanTunkuCanselor",
+        232
+      ],
+      [
+        "kk8",
+        348
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "B14",
+    "lat": 3.12282,
+    "lng": 101.65905,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        172
+      ],
+      [
+        "dewanTunkuCanselor",
+        208
+      ],
+      [
+        "kk8",
+        382
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "B16 - Bangunan PASUM",
+    "lat": 3.12322,
+    "lng": 101.65906,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        176
+      ],
+      [
+        "dewanTunkuCanselor",
+        250
+      ],
+      [
+        "kk8",
+        356
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "B18",
+    "lat": 3.12376,
+    "lng": 101.65903,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        194
+      ],
+      [
+        "dewanTunkuCanselor",
+        306
+      ],
+      [
+        "kk8",
+        332
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "B19",
+    "lat": 3.1237,
+    "lng": 101.65933,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        221
+      ],
+      [
+        "kk8",
+        305
+      ],
+      [
+        "dewanTunkuCanselor",
+        310
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "B20",
+    "lat": 3.12225,
+    "lng": 101.65988,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        217
+      ],
+      [
+        "facultyEngineering",
+        274
+      ],
+      [
+        "kk8",
+        363
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "B21",
+    "lat": 3.12246,
+    "lng": 101.65983,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        227
+      ],
+      [
+        "facultyEngineering",
+        263
+      ],
+      [
+        "kk8",
+        348
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "B22",
+    "lat": 3.12245,
+    "lng": 101.66005,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        245
+      ],
+      [
+        "facultyEngineering",
+        287
+      ],
+      [
+        "kk8",
+        334
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "B23 - Dewan Kuliah Utama",
+    "lat": 3.12237,
+    "lng": 101.66037,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        270
+      ],
+      [
+        "kk8",
+        322
+      ],
+      [
+        "facultyEngineering",
+        324
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B24",
+    "lat": 3.12216,
+    "lng": 101.66034,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        254
+      ],
+      [
+        "facultyEngineering",
+        325
+      ],
+      [
+        "kk8",
+        345
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B25",
+    "lat": 3.12216,
+    "lng": 101.66047,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        268
+      ],
+      [
+        "kk8",
+        338
+      ],
+      [
+        "facultyEngineering",
+        340
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B26",
+    "lat": 3.12236,
+    "lng": 101.66062,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        293
+      ],
+      [
+        "kk8",
+        310
+      ],
+      [
+        "facultyEngineering",
+        351
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B27",
+    "lat": 3.12253,
+    "lng": 101.6606,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk8",
+        295
+      ],
+      [
+        "dewanTunkuCanselor",
+        300
+      ],
+      [
+        "facultyEngineering",
+        346
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B28",
+    "lat": 3.12267,
+    "lng": 101.65998,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        255
+      ],
+      [
+        "facultyEngineering",
+        276
+      ],
+      [
+        "kk8",
+        320
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B29",
+    "lat": 3.12265,
+    "lng": 101.66021,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        273
+      ],
+      [
+        "facultyEngineering",
+        302
+      ],
+      [
+        "kk8",
+        306
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B30",
+    "lat": 3.12265,
+    "lng": 101.66041,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        291
+      ],
+      [
+        "kk8",
+        293
+      ],
+      [
+        "facultyEngineering",
+        324
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B31",
+    "lat": 3.12292,
+    "lng": 101.66017,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk8",
+        285
+      ],
+      [
+        "dewanTunkuCanselor",
+        289
+      ],
+      [
+        "facultyEngineering",
+        296
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B32",
+    "lat": 3.12291,
+    "lng": 101.66044,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk8",
+        267
+      ],
+      [
+        "dewanTunkuCanselor",
+        311
+      ],
+      [
+        "facultyEngineering",
+        326
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B33",
+    "lat": 3.1232,
+    "lng": 101.66037,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk8",
+        247
+      ],
+      [
+        "facultyEngineering",
+        320
+      ],
+      [
+        "dewanTunkuCanselor",
+        327
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B34",
+    "lat": 3.12289,
+    "lng": 101.65969,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        243
+      ],
+      [
+        "dewanTunkuCanselor",
+        251
+      ],
+      [
+        "kk8",
+        323
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "B35",
+    "lat": 3.12293,
+    "lng": 101.6599,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        266
+      ],
+      [
+        "dewanTunkuCanselor",
+        270
+      ],
+      [
+        "kk8",
+        303
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B36",
+    "lat": 3.12336,
+    "lng": 101.65963,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        241
+      ],
+      [
+        "dewanTunkuCanselor",
+        291
+      ],
+      [
+        "kk8",
+        295
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "B37 - Blok Pensyarah Pusat Asasi Sains",
+    "lat": 3.12339,
+    "lng": 101.65991,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk8",
+        268
+      ],
+      [
+        "facultyEngineering",
+        272
+      ],
+      [
+        "dewanTunkuCanselor",
+        311
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B38 - Makmal Kimia Jepun",
+    "lat": 3.12352,
+    "lng": 101.66045,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk8",
+        214
+      ],
+      [
+        "facultyEngineering",
+        334
+      ],
+      [
+        "kk10",
+        345
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "B39 - Makmal Fizik Jepun",
+    "lat": 3.12345,
+    "lng": 101.66024,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk8",
+        237
+      ],
+      [
+        "facultyEngineering",
+        310
+      ],
+      [
+        "dewanTunkuCanselor",
+        338
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "B40",
+    "lat": 3.12269,
+    "lng": 101.6606,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "kk8",
+        279
+      ],
+      [
+        "dewanTunkuCanselor",
+        310
+      ],
+      [
+        "facultyEngineering",
+        344
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B41",
+    "lat": 3.12322,
+    "lng": 101.66015,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "kk8",
+        261
+      ],
+      [
+        "facultyEngineering",
+        296
+      ],
+      [
+        "dewanTunkuCanselor",
+        312
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B42",
+    "lat": 3.12273,
+    "lng": 101.6599,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        253
+      ],
+      [
+        "facultyEngineering",
+        267
+      ],
+      [
+        "kk8",
+        320
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "B43",
+    "lat": 3.12266,
+    "lng": 101.65978,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        238
+      ],
+      [
+        "facultyEngineering",
+        254
+      ],
+      [
+        "kk8",
+        335
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Bangunan Anggerik",
+    "lat": 3.12223,
+    "lng": 101.65119,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        221
+      ],
+      [
+        "lrtUniversiti",
+        342
+      ],
+      [
+        "kk7",
+        476
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Bangunan Azman Hashim",
+    "lat": 3.11945,
+    "lng": 101.65339,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        331
+      ],
+      [
+        "ktmAngkasapuri",
+        426
+      ],
+      [
+        "internationalHouse",
+        526
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Bangunan Bakawali",
+    "lat": 3.12242,
+    "lng": 101.65051,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        197
+      ],
+      [
+        "lrtUniversiti",
+        274
+      ],
+      [
+        "kk7",
+        480
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Bangunan Kompleks Inkubator Inovasi UM",
+    "lat": 3.12327,
+    "lng": 101.66105,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk8",
+        199
+      ],
+      [
+        "kk10",
+        312
+      ],
+      [
+        "dewanTunkuCanselor",
+        389
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Bangunan Mural Ibrahim Hussein",
+    "lat": 3.12013,
+    "lng": 101.65848,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        109
+      ],
+      [
+        "umCentral",
+        288
+      ],
+      [
+        "facultyEngineering",
+        326
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Bangunan Pentadbiran & Kafeteria Rumah Universiti",
+    "lat": 3.12237,
+    "lng": 101.6572,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        67
+      ],
+      [
+        "dewanTunkuCanselor",
+        186
+      ],
+      [
+        "umCentral",
+        211
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Bangunan Penyelidikan Berimpak Tinggi",
+    "lat": 3.12251,
+    "lng": 101.65658,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        110
+      ],
+      [
+        "umCentral",
+        189
+      ],
+      [
+        "dewanTunkuCanselor",
+        246
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Bangunan Peperiksaan",
+    "lat": 3.11519,
+    "lng": 101.6588,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk12",
+        89
+      ],
+      [
+        "kk5",
+        140
+      ],
+      [
+        "kk9",
+        602
+      ]
+    ],
+    "servedBy": "kk12",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Bangunan Seri Jati",
+    "lat": 3.12628,
+    "lng": 101.64999,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        245
+      ],
+      [
+        "lrtUniversiti",
+        250
+      ],
+      [
+        "kk1",
+        371
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Beefit Fitness",
+    "lat": 3.13255,
+    "lng": 101.67059,
+    "kind": "fitness_centre",
+    "nearestStops": [
+      [
+        "shellSek17",
+        851
+      ],
+      [
+        "mrtPhileo",
+        892
+      ],
+      [
+        "kk10",
+        1166
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 14
+  },
+  {
+    "name": "Bengkel Pelajar",
+    "lat": 3.11781,
+    "lng": 101.656,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        343
+      ],
+      [
+        "dewanTunkuCanselor",
+        446
+      ],
+      [
+        "kk12",
+        483
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Berlian",
+    "lat": 3.12672,
+    "lng": 101.6504,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk7",
+        203
+      ],
+      [
+        "lrtUniversiti",
+        316
+      ],
+      [
+        "kk1",
+        322
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Bible College Of Malaysia",
+    "lat": 3.10541,
+    "lng": 101.65335,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        570
+      ],
+      [
+        "internationalHouse",
+        1112
+      ],
+      [
+        "kk12",
+        1163
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "Bilik Bacaan / Bilik Persidangan",
+    "lat": 3.12377,
+    "lng": 101.65053,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        190
+      ],
+      [
+        "ktmAngkasapuri",
+        340
+      ],
+      [
+        "kk7",
+        345
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Bilik Gamelan",
+    "lat": 3.12998,
+    "lng": 101.6487,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        556
+      ],
+      [
+        "kk1",
+        621
+      ],
+      [
+        "lrtUniversiti",
+        632
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "Bilik Rehat Staff",
+    "lat": 3.11788,
+    "lng": 101.65681,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        347
+      ],
+      [
+        "dewanTunkuCanselor",
+        394
+      ],
+      [
+        "kk12",
+        439
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Blok A",
+    "lat": 3.12368,
+    "lng": 101.65018,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        157
+      ],
+      [
+        "ktmAngkasapuri",
+        323
+      ],
+      [
+        "kk7",
+        376
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Blok A",
+    "lat": 3.12468,
+    "lng": 101.64915,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        51
+      ],
+      [
+        "kk7",
+        388
+      ],
+      [
+        "ktmAngkasapuri",
+        437
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 1
+  },
+  {
+    "name": "Blok A",
+    "lat": 3.11502,
+    "lng": 101.655,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        410
+      ],
+      [
+        "kk12",
+        416
+      ],
+      [
+        "kk5",
+        556
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Blok A",
+    "lat": 3.12648,
+    "lng": 101.65006,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk7",
+        238
+      ],
+      [
+        "lrtUniversiti",
+        274
+      ],
+      [
+        "kk1",
+        361
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Blok A",
+    "lat": 3.11735,
+    "lng": 101.65975,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk5",
+        284
+      ],
+      [
+        "kk12",
+        347
+      ],
+      [
+        "kk9",
+        421
+      ]
+    ],
+    "servedBy": "kk5",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Blok A",
+    "lat": 3.118,
+    "lng": 101.65724,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "umCentral",
+        351
+      ],
+      [
+        "dewanTunkuCanselor",
+        364
+      ],
+      [
+        "kk12",
+        431
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Blok A",
+    "lat": 3.13144,
+    "lng": 101.65108,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk3",
+        499
+      ],
+      [
+        "kk1",
+        572
+      ],
+      [
+        "kk7",
+        574
+      ]
+    ],
+    "servedBy": "kk3",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Blok A",
+    "lat": 3.11575,
+    "lng": 101.67032,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "kk13",
+        299
+      ],
+      [
+        "mahsaAvenue",
+        727
+      ],
+      [
+        "kk9",
+        793
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Blok A",
+    "lat": 3.13038,
+    "lng": 101.64972,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk7",
+        521
+      ],
+      [
+        "kk3",
+        558
+      ],
+      [
+        "kk1",
+        562
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Blok A",
+    "lat": 3.12904,
+    "lng": 101.6606,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk8",
+        478
+      ],
+      [
+        "kk10",
+        493
+      ],
+      [
+        "kk4",
+        603
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Blok A (Azalea)",
+    "lat": 3.12781,
+    "lng": 101.65841,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk4",
+        345
+      ],
+      [
+        "kk3",
+        459
+      ],
+      [
+        "kk8",
+        496
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Blok A KK12",
+    "lat": 3.12645,
+    "lng": 101.66091,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk8",
+        199
+      ],
+      [
+        "kk10",
+        265
+      ],
+      [
+        "facultyEngineering",
+        547
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Blok B",
+    "lat": 3.12346,
+    "lng": 101.65063,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        212
+      ],
+      [
+        "ktmAngkasapuri",
+        309
+      ],
+      [
+        "kk7",
+        370
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Blok B",
+    "lat": 3.1306,
+    "lng": 101.65997,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk4",
+        605
+      ],
+      [
+        "kk8",
+        665
+      ],
+      [
+        "kk10",
+        678
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "Blok B",
+    "lat": 3.12448,
+    "lng": 101.64967,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        88
+      ],
+      [
+        "kk7",
+        352
+      ],
+      [
+        "ktmAngkasapuri",
+        409
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Blok B",
+    "lat": 3.11731,
+    "lng": 101.65926,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk5",
+        291
+      ],
+      [
+        "kk12",
+        329
+      ],
+      [
+        "dewanTunkuCanselor",
+        434
+      ]
+    ],
+    "servedBy": "kk5",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Blok B",
+    "lat": 3.11781,
+    "lng": 101.65758,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        374
+      ],
+      [
+        "umCentral",
+        386
+      ],
+      [
+        "kk12",
+        398
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Blok B",
+    "lat": 3.13174,
+    "lng": 101.65151,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk3",
+        491
+      ],
+      [
+        "kk1",
+        583
+      ],
+      [
+        "kk7",
+        598
+      ]
+    ],
+    "servedBy": "kk3",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Blok B",
+    "lat": 3.13052,
+    "lng": 101.64946,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk7",
+        549
+      ],
+      [
+        "kk3",
+        590
+      ],
+      [
+        "kk1",
+        593
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Blok B",
+    "lat": 3.12869,
+    "lng": 101.66092,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk8",
+        432
+      ],
+      [
+        "kk10",
+        442
+      ],
+      [
+        "kk4",
+        631
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Blok B",
+    "lat": 3.1147,
+    "lng": 101.6554,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk12",
+        368
+      ],
+      [
+        "internationalHouse",
+        458
+      ],
+      [
+        "kk5",
+        511
+      ]
+    ],
+    "servedBy": "kk12",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Blok B (Bougainvilla)",
+    "lat": 3.12741,
+    "lng": 101.65865,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk4",
+        374
+      ],
+      [
+        "kk8",
+        447
+      ],
+      [
+        "kk3",
+        493
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Blok B KK12",
+    "lat": 3.12614,
+    "lng": 101.66085,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk8",
+        173
+      ],
+      [
+        "kk10",
+        256
+      ],
+      [
+        "facultyEngineering",
+        517
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Blok C",
+    "lat": 3.12483,
+    "lng": 101.64966,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        103
+      ],
+      [
+        "kk7",
+        331
+      ],
+      [
+        "ktmAngkasapuri",
+        448
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Blok C",
+    "lat": 3.11753,
+    "lng": 101.65934,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk5",
+        312
+      ],
+      [
+        "kk12",
+        355
+      ],
+      [
+        "dewanTunkuCanselor",
+        412
+      ]
+    ],
+    "servedBy": "kk5",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Blok C",
+    "lat": 3.12408,
+    "lng": 101.6504,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        168
+      ],
+      [
+        "kk7",
+        325
+      ],
+      [
+        "ktmAngkasapuri",
+        371
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Blok C",
+    "lat": 3.11811,
+    "lng": 101.65754,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        342
+      ],
+      [
+        "umCentral",
+        353
+      ],
+      [
+        "kk12",
+        432
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Blok C",
+    "lat": 3.1154,
+    "lng": 101.65474,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        382
+      ],
+      [
+        "kk12",
+        454
+      ],
+      [
+        "kk5",
+        588
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Blok C",
+    "lat": 3.13183,
+    "lng": 101.651,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk3",
+        536
+      ],
+      [
+        "kk1",
+        614
+      ],
+      [
+        "kk7",
+        618
+      ]
+    ],
+    "servedBy": "kk3",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Blok C",
+    "lat": 3.12639,
+    "lng": 101.65076,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk7",
+        159
+      ],
+      [
+        "kk1",
+        285
+      ],
+      [
+        "lrtUniversiti",
+        311
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Blok C",
+    "lat": 3.13045,
+    "lng": 101.64919,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk7",
+        561
+      ],
+      [
+        "kk1",
+        611
+      ],
+      [
+        "kk3",
+        615
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "Blok C",
+    "lat": 3.13027,
+    "lng": 101.66057,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk8",
+        612
+      ],
+      [
+        "kk10",
+        614
+      ],
+      [
+        "kk4",
+        646
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "Blok C (Camellia)",
+    "lat": 3.1272,
+    "lng": 101.65825,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk4",
+        334
+      ],
+      [
+        "kk3",
+        455
+      ],
+      [
+        "kk8",
+        469
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Blok C KK12",
+    "lat": 3.12523,
+    "lng": 101.66082,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk8",
+        114
+      ],
+      [
+        "kk10",
+        242
+      ],
+      [
+        "facultyEngineering",
+        450
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Blok D",
+    "lat": 3.11702,
+    "lng": 101.65985,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk5",
+        246
+      ],
+      [
+        "kk12",
+        317
+      ],
+      [
+        "kk9",
+        416
+      ]
+    ],
+    "servedBy": "kk5",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Blok D",
+    "lat": 3.12148,
+    "lng": 101.64573,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        458
+      ],
+      [
+        "lrtUniversiti",
+        471
+      ],
+      [
+        "klGateway",
+        507
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Blok D",
+    "lat": 3.12594,
+    "lng": 101.65082,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk7",
+        162
+      ],
+      [
+        "lrtUniversiti",
+        280
+      ],
+      [
+        "kk1",
+        291
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Blok D",
+    "lat": 3.12537,
+    "lng": 101.64953,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        137
+      ],
+      [
+        "kk7",
+        318
+      ],
+      [
+        "kk1",
+        448
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Blok D",
+    "lat": 3.11763,
+    "lng": 101.65678,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "umCentral",
+        373
+      ],
+      [
+        "kk12",
+        418
+      ],
+      [
+        "dewanTunkuCanselor",
+        421
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Blok D",
+    "lat": 3.1156,
+    "lng": 101.65474,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        384
+      ],
+      [
+        "kk12",
+        459
+      ],
+      [
+        "kk5",
+        591
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Blok D",
+    "lat": 3.13153,
+    "lng": 101.6505,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk3",
+        553
+      ],
+      [
+        "kk7",
+        600
+      ],
+      [
+        "kk1",
+        610
+      ]
+    ],
+    "servedBy": "kk3",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Blok D",
+    "lat": 3.11576,
+    "lng": 101.67068,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "kk13",
+        319
+      ],
+      [
+        "mahsaAvenue",
+        752
+      ],
+      [
+        "kk9",
+        832
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Blok D",
+    "lat": 3.12942,
+    "lng": 101.64903,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk7",
+        486
+      ],
+      [
+        "kk1",
+        556
+      ],
+      [
+        "lrtUniversiti",
+        569
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Blok D",
+    "lat": 3.12995,
+    "lng": 101.66088,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk10",
+        567
+      ],
+      [
+        "kk8",
+        570
+      ],
+      [
+        "kk4",
+        664
+      ]
+    ],
+    "servedBy": "kk10",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "Blok D (Dahlia)",
+    "lat": 3.12688,
+    "lng": 101.65851,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk4",
+        371
+      ],
+      [
+        "kk8",
+        426
+      ],
+      [
+        "facultyEngineering",
+        456
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Blok D KK12",
+    "lat": 3.1249,
+    "lng": 101.66082,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk8",
+        108
+      ],
+      [
+        "kk10",
+        245
+      ],
+      [
+        "facultyEngineering",
+        430
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Blok E",
+    "lat": 3.11704,
+    "lng": 101.65927,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk5",
+        262
+      ],
+      [
+        "kk12",
+        300
+      ],
+      [
+        "dewanTunkuCanselor",
+        463
+      ]
+    ],
+    "servedBy": "kk5",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Blok E",
+    "lat": 3.12171,
+    "lng": 101.64587,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        442
+      ],
+      [
+        "ktmAngkasapuri",
+        447
+      ],
+      [
+        "klGateway",
+        520
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Blok E",
+    "lat": 3.12464,
+    "lng": 101.65044,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        174
+      ],
+      [
+        "kk7",
+        276
+      ],
+      [
+        "kk1",
+        398
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Blok E",
+    "lat": 3.11544,
+    "lng": 101.65445,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        350
+      ],
+      [
+        "kk12",
+        485
+      ],
+      [
+        "bangsarSouth",
+        582
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Blok E",
+    "lat": 3.11741,
+    "lng": 101.65718,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk12",
+        374
+      ],
+      [
+        "umCentral",
+        409
+      ],
+      [
+        "kk5",
+        427
+      ]
+    ],
+    "servedBy": "kk12",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Blok E",
+    "lat": 3.12928,
+    "lng": 101.64927,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk7",
+        455
+      ],
+      [
+        "kk1",
+        525
+      ],
+      [
+        "lrtUniversiti",
+        555
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Blok E (Episcia)",
+    "lat": 3.12672,
+    "lng": 101.65803,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk4",
+        325
+      ],
+      [
+        "facultyEngineering",
+        428
+      ],
+      [
+        "kk3",
+        449
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Blok F",
+    "lat": 3.12142,
+    "lng": 101.64625,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        400
+      ],
+      [
+        "lrtUniversiti",
+        435
+      ],
+      [
+        "klGateway",
+        472
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Blok F",
+    "lat": 3.11565,
+    "lng": 101.65444,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        352
+      ],
+      [
+        "kk12",
+        492
+      ],
+      [
+        "pasum",
+        580
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Blok F",
+    "lat": 3.12935,
+    "lng": 101.64954,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk7",
+        440
+      ],
+      [
+        "kk1",
+        504
+      ],
+      [
+        "kk3",
+        541
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Blok F (Pentadbiran)",
+    "lat": 3.12759,
+    "lng": 101.65798,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk4",
+        298
+      ],
+      [
+        "kk3",
+        415
+      ],
+      [
+        "kk8",
+        518
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Blok G",
+    "lat": 3.11517,
+    "lng": 101.6543,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        333
+      ],
+      [
+        "kk12",
+        495
+      ],
+      [
+        "bangsarSouth",
+        549
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Blok H",
+    "lat": 3.11491,
+    "lng": 101.6543,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        334
+      ],
+      [
+        "kk12",
+        491
+      ],
+      [
+        "bangsarSouth",
+        521
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Blok Kuliah (Auditorium)",
+    "lat": 3.11734,
+    "lng": 101.65406,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        387
+      ],
+      [
+        "umCentral",
+        450
+      ],
+      [
+        "pasum",
+        534
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Blok Mekanikal & Elektrikal",
+    "lat": 3.11754,
+    "lng": 101.65525,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        382
+      ],
+      [
+        "internationalHouse",
+        510
+      ],
+      [
+        "kk12",
+        518
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Blok Pentadbiran",
+    "lat": 3.11882,
+    "lng": 101.65551,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        237
+      ],
+      [
+        "dewanTunkuCanselor",
+        399
+      ],
+      [
+        "facultyEngineering",
+        504
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Blok Pentadbiran",
+    "lat": 3.1176,
+    "lng": 101.65718,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "umCentral",
+        389
+      ],
+      [
+        "kk12",
+        393
+      ],
+      [
+        "dewanTunkuCanselor",
+        408
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Blok Pentadbiran",
+    "lat": 3.13086,
+    "lng": 101.6504,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk3",
+        518
+      ],
+      [
+        "kk7",
+        534
+      ],
+      [
+        "kk1",
+        554
+      ]
+    ],
+    "servedBy": "kk3",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Blok Penyelidikan",
+    "lat": 3.11841,
+    "lng": 101.65621,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        277
+      ],
+      [
+        "dewanTunkuCanselor",
+        378
+      ],
+      [
+        "facultyEngineering",
+        519
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Blok Sri Bakawali",
+    "lat": 3.12089,
+    "lng": 101.64545,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "klGateway",
+        475
+      ],
+      [
+        "ktmAngkasapuri",
+        483
+      ],
+      [
+        "lrtUniversiti",
+        539
+      ]
+    ],
+    "servedBy": "klGateway",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Blok Sri Kemboja",
+    "lat": 3.1206,
+    "lng": 101.64541,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "klGateway",
+        454
+      ],
+      [
+        "ktmAngkasapuri",
+        487
+      ],
+      [
+        "lrtUniversiti",
+        564
+      ]
+    ],
+    "servedBy": "klGateway",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Blok Sri Worawari",
+    "lat": 3.12058,
+    "lng": 101.64588,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "klGateway",
+        417
+      ],
+      [
+        "ktmAngkasapuri",
+        435
+      ],
+      [
+        "lrtUniversiti",
+        532
+      ]
+    ],
+    "servedBy": "klGateway",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Blok Struktur Lanjutan",
+    "lat": 3.1185,
+    "lng": 101.65471,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        303
+      ],
+      [
+        "dewanTunkuCanselor",
+        492
+      ],
+      [
+        "internationalHouse",
+        526
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Blok Tambahan Jabatan Kejuruteraan Kimia",
+    "lat": 3.11716,
+    "lng": 101.65554,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        418
+      ],
+      [
+        "kk12",
+        466
+      ],
+      [
+        "internationalHouse",
+        518
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Blok Ukur",
+    "lat": 3.11664,
+    "lng": 101.65595,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk12",
+        393
+      ],
+      [
+        "umCentral",
+        474
+      ],
+      [
+        "kk5",
+        493
+      ]
+    ],
+    "servedBy": "kk12",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "C",
+    "lat": 3.1073,
+    "lng": 101.65257,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        356
+      ],
+      [
+        "internationalHouse",
+        889
+      ],
+      [
+        "kk12",
+        1042
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "C (Auditorium Kompleks Perdanasiswa)",
+    "lat": 3.12078,
+    "lng": 101.6552,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        90
+      ],
+      [
+        "dewanTunkuCanselor",
+        346
+      ],
+      [
+        "facultyEngineering",
+        347
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "C01 - Bangunan Sultan Azlan Shah",
+    "lat": 3.11748,
+    "lng": 101.66111,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk9",
+        269
+      ],
+      [
+        "kk5",
+        322
+      ],
+      [
+        "kk12",
+        434
+      ]
+    ],
+    "servedBy": "kk9",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "C02",
+    "lat": 3.11771,
+    "lng": 101.66176,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk9",
+        194
+      ],
+      [
+        "kk5",
+        377
+      ],
+      [
+        "kk12",
+        500
+      ]
+    ],
+    "servedBy": "kk9",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "C03 - Dewan Kuliah",
+    "lat": 3.11802,
+    "lng": 101.66061,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk9",
+        320
+      ],
+      [
+        "kk5",
+        364
+      ],
+      [
+        "dewanTunkuCanselor",
+        428
+      ]
+    ],
+    "servedBy": "kk9",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "CAD Computer Lab",
+    "lat": 3.11818,
+    "lng": 101.65597,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        302
+      ],
+      [
+        "dewanTunkuCanselor",
+        414
+      ],
+      [
+        "kk12",
+        518
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Camp5 Climbing Gym KL Eco City",
+    "lat": 3.11923,
+    "lng": 101.67396,
+    "kind": "sports_centre",
+    "nearestStops": [
+      [
+        "shellSek17",
+        756
+      ],
+      [
+        "kk13",
+        845
+      ],
+      [
+        "mahsaAvenue",
+        862
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 13
+  },
+  {
+    "name": "Church of St Francis Xavier",
+    "lat": 3.10863,
+    "lng": 101.65239,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        211
+      ],
+      [
+        "internationalHouse",
+        740
+      ],
+      [
+        "kk12",
+        949
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Civil Engineering Labs",
+    "lat": 3.11798,
+    "lng": 101.65448,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        365
+      ],
+      [
+        "internationalHouse",
+        469
+      ],
+      [
+        "dewanTunkuCanselor",
+        547
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Cooling Tower 4",
+    "lat": 3.12047,
+    "lng": 101.6552,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        100
+      ],
+      [
+        "dewanTunkuCanselor",
+        351
+      ],
+      [
+        "facultyEngineering",
+        371
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "D",
+    "lat": 3.12058,
+    "lng": 101.65551,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        64
+      ],
+      [
+        "dewanTunkuCanselor",
+        314
+      ],
+      [
+        "facultyEngineering",
+        339
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "D' Klasik Cafe & Bistro",
+    "lat": 3.12086,
+    "lng": 101.65257,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        308
+      ],
+      [
+        "umCentral",
+        380
+      ],
+      [
+        "lrtUniversiti",
+        558
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "D25 - Balai Ungku Aziz",
+    "lat": 3.11611,
+    "lng": 101.66,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk5",
+        145
+      ],
+      [
+        "kk12",
+        238
+      ],
+      [
+        "kk9",
+        436
+      ]
+    ],
+    "servedBy": "kk5",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Dapur",
+    "lat": 3.11802,
+    "lng": 101.65692,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        335
+      ],
+      [
+        "dewanTunkuCanselor",
+        374
+      ],
+      [
+        "kk12",
+        448
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Dataran Dayasari",
+    "lat": 3.1275,
+    "lng": 101.65834,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk4",
+        339
+      ],
+      [
+        "kk3",
+        457
+      ],
+      [
+        "kk8",
+        480
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Dataran Siswa",
+    "lat": 3.12097,
+    "lng": 101.65237,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        285
+      ],
+      [
+        "umCentral",
+        403
+      ],
+      [
+        "lrtUniversiti",
+        533
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Department of Biomedical Science",
+    "lat": 3.11532,
+    "lng": 101.65195,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        73
+      ],
+      [
+        "pasum",
+        326
+      ],
+      [
+        "klGateway",
+        484
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Department of Pharmaceutical Chemistry",
+    "lat": 3.11518,
+    "lng": 101.65185,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        60
+      ],
+      [
+        "pasum",
+        324
+      ],
+      [
+        "klGateway",
+        483
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 1
+  },
+  {
+    "name": "Dewan",
+    "lat": 3.12945,
+    "lng": 101.66076,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk8",
+        519
+      ],
+      [
+        "kk10",
+        524
+      ],
+      [
+        "kk4",
+        633
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Dewan Kolej Kediaman Ke-6",
+    "lat": 3.11449,
+    "lng": 101.65433,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        346
+      ],
+      [
+        "bangsarSouth",
+        478
+      ],
+      [
+        "kk12",
+        484
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Dewan Kuliah",
+    "lat": 3.11766,
+    "lng": 101.66066,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk9",
+        316
+      ],
+      [
+        "kk5",
+        326
+      ],
+      [
+        "kk12",
+        422
+      ]
+    ],
+    "servedBy": "kk9",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Dewan Kuliah",
+    "lat": 3.1188,
+    "lng": 101.65394,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        326
+      ],
+      [
+        "internationalHouse",
+        496
+      ],
+      [
+        "ktmAngkasapuri",
+        510
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Dewan Kuliah",
+    "lat": 3.12844,
+    "lng": 101.64995,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        337
+      ],
+      [
+        "kk1",
+        414
+      ],
+      [
+        "lrtUniversiti",
+        474
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Dewan Kuliah 1 (DK1)",
+    "lat": 3.11883,
+    "lng": 101.65506,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        253
+      ],
+      [
+        "dewanTunkuCanselor",
+        439
+      ],
+      [
+        "facultyEngineering",
+        527
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Dewan Kuliah Angsana",
+    "lat": 3.12272,
+    "lng": 101.65114,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        260
+      ],
+      [
+        "lrtUniversiti",
+        303
+      ],
+      [
+        "kk7",
+        425
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Dewan Kuliah Beringin",
+    "lat": 3.1229,
+    "lng": 101.65103,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        270
+      ],
+      [
+        "lrtUniversiti",
+        283
+      ],
+      [
+        "kk7",
+        410
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Dewan Makan",
+    "lat": 3.12389,
+    "lng": 101.65084,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        220
+      ],
+      [
+        "kk7",
+        317
+      ],
+      [
+        "ktmAngkasapuri",
+        362
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Dewan Tunku Canselor",
+    "lat": 3.12146,
+    "lng": 101.65656,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        88
+      ],
+      [
+        "facultyEngineering",
+        190
+      ],
+      [
+        "dewanTunkuCanselor",
+        197
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "E",
+    "lat": 3.12043,
+    "lng": 101.65574,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        60
+      ],
+      [
+        "dewanTunkuCanselor",
+        294
+      ],
+      [
+        "facultyEngineering",
+        337
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 1
+  },
+  {
+    "name": "F",
+    "lat": 3.12028,
+    "lng": 101.65614,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        71
+      ],
+      [
+        "dewanTunkuCanselor",
+        256
+      ],
+      [
+        "facultyEngineering",
+        328
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "F02 - Clinical Skills Unit",
+    "lat": 3.11538,
+    "lng": 101.65377,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        274
+      ],
+      [
+        "pasum",
+        514
+      ],
+      [
+        "bangsarSouth",
+        555
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "F04",
+    "lat": 3.11517,
+    "lng": 101.65373,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        269
+      ],
+      [
+        "pasum",
+        516
+      ],
+      [
+        "bangsarSouth",
+        531
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "F05",
+    "lat": 3.11497,
+    "lng": 101.65339,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        233
+      ],
+      [
+        "pasum",
+        489
+      ],
+      [
+        "bangsarSouth",
+        502
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "F13",
+    "lat": 3.11411,
+    "lng": 101.6535,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        272
+      ],
+      [
+        "bangsarSouth",
+        410
+      ],
+      [
+        "pasum",
+        542
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "F20 - Blok A",
+    "lat": 3.11137,
+    "lng": 101.6528,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        96
+      ],
+      [
+        "internationalHouse",
+        457
+      ],
+      [
+        "pasum",
+        699
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "F21 - Blok B",
+    "lat": 3.11136,
+    "lng": 101.65328,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        115
+      ],
+      [
+        "internationalHouse",
+        479
+      ],
+      [
+        "kk12",
+        690
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "F22 - Menara Pakar Pergigian & Penyelidikan (Blok C)",
+    "lat": 3.11147,
+    "lng": 101.65363,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        149
+      ],
+      [
+        "internationalHouse",
+        488
+      ],
+      [
+        "kk12",
+        650
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "F23 - Blok D",
+    "lat": 3.11096,
+    "lng": 101.65283,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        52
+      ],
+      [
+        "internationalHouse",
+        501
+      ],
+      [
+        "pasum",
+        739
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 1
+  },
+  {
+    "name": "F38",
+    "lat": 3.11434,
+    "lng": 101.65364,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        277
+      ],
+      [
+        "bangsarSouth",
+        439
+      ],
+      [
+        "pasum",
+        543
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Faculty of Creative Arts",
+    "lat": 3.12106,
+    "lng": 101.65695,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        107
+      ],
+      [
+        "dewanTunkuCanselor",
+        149
+      ],
+      [
+        "facultyEngineering",
+        213
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Fakulti Alam Bina",
+    "lat": 3.11633,
+    "lng": 101.6552,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk12",
+        443
+      ],
+      [
+        "internationalHouse",
+        450
+      ],
+      [
+        "umCentral",
+        516
+      ]
+    ],
+    "servedBy": "kk12",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Fakulti Bahasa & Linguistik",
+    "lat": 3.12243,
+    "lng": 101.65092,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        219
+      ],
+      [
+        "lrtUniversiti",
+        305
+      ],
+      [
+        "kk7",
+        463
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Fakulti Farmasi",
+    "lat": 3.11529,
+    "lng": 101.65187,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        64
+      ],
+      [
+        "pasum",
+        320
+      ],
+      [
+        "klGateway",
+        478
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Fakulti Kejuruteraan",
+    "lat": 3.11747,
+    "lng": 101.6551,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        393
+      ],
+      [
+        "internationalHouse",
+        492
+      ],
+      [
+        "kk12",
+        525
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Fakulti Pendidikan",
+    "lat": 3.12014,
+    "lng": 101.65239,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        296
+      ],
+      [
+        "umCentral",
+        409
+      ],
+      [
+        "pasum",
+        522
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Fakulti Pergigian",
+    "lat": 3.11123,
+    "lng": 101.65319,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        98
+      ],
+      [
+        "internationalHouse",
+        488
+      ],
+      [
+        "kk12",
+        705
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Fakulti Perniagaan & Ekonomi",
+    "lat": 3.1186,
+    "lng": 101.65275,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        409
+      ],
+      [
+        "internationalHouse",
+        411
+      ],
+      [
+        "umCentral",
+        441
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Fakulti Perubatan",
+    "lat": 3.11519,
+    "lng": 101.65286,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        173
+      ],
+      [
+        "pasum",
+        425
+      ],
+      [
+        "bangsarSouth",
+        521
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Fakulti Sains",
+    "lat": 3.12411,
+    "lng": 101.65381,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "kk1",
+        304
+      ],
+      [
+        "kk7",
+        311
+      ],
+      [
+        "facultyEngineering",
+        431
+      ]
+    ],
+    "servedBy": "kk1",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Fakulti Seni & Sains Sosial",
+    "lat": 3.12109,
+    "lng": 101.65185,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        229
+      ],
+      [
+        "umCentral",
+        461
+      ],
+      [
+        "lrtUniversiti",
+        484
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Fakulti Seni Kreatif",
+    "lat": 3.12114,
+    "lng": 101.657,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        114
+      ],
+      [
+        "dewanTunkuCanselor",
+        144
+      ],
+      [
+        "facultyEngineering",
+        203
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Fakulti Undang-Undang",
+    "lat": 3.11799,
+    "lng": 101.66122,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "kk9",
+        253
+      ],
+      [
+        "kk5",
+        379
+      ],
+      [
+        "dewanTunkuCanselor",
+        473
+      ]
+    ],
+    "servedBy": "kk9",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Falkulti Sains Komputer & Teknologi Maklumat",
+    "lat": 3.12841,
+    "lng": 101.65049,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        292
+      ],
+      [
+        "kk1",
+        359
+      ],
+      [
+        "kk3",
+        422
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Fasiliti Tanaman Biotek",
+    "lat": 3.12232,
+    "lng": 101.66104,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk8",
+        299
+      ],
+      [
+        "dewanTunkuCanselor",
+        333
+      ],
+      [
+        "happyMansion",
+        364
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Flat Penyelia",
+    "lat": 3.12424,
+    "lng": 101.65007,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        129
+      ],
+      [
+        "kk7",
+        337
+      ],
+      [
+        "ktmAngkasapuri",
+        383
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Flat Penyelia",
+    "lat": 3.12452,
+    "lng": 101.65026,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        152
+      ],
+      [
+        "kk7",
+        300
+      ],
+      [
+        "ktmAngkasapuri",
+        416
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Forensic",
+    "lat": 3.11409,
+    "lng": 101.65277,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        204
+      ],
+      [
+        "bangsarSouth",
+        399
+      ],
+      [
+        "pasum",
+        475
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "G",
+    "lat": 3.12021,
+    "lng": 101.65651,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        95
+      ],
+      [
+        "dewanTunkuCanselor",
+        221
+      ],
+      [
+        "facultyEngineering",
+        318
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "G26 - Mercu Alam Bina",
+    "lat": 3.11619,
+    "lng": 101.65516,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk12",
+        440
+      ],
+      [
+        "internationalHouse",
+        442
+      ],
+      [
+        "umCentral",
+        532
+      ]
+    ],
+    "servedBy": "kk12",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Gelanggang Badminton",
+    "lat": 3.12388,
+    "lng": 101.65029,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        161
+      ],
+      [
+        "ktmAngkasapuri",
+        346
+      ],
+      [
+        "kk7",
+        351
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Gelanggang Bola Baling",
+    "lat": 3.12942,
+    "lng": 101.64854,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk7",
+        527
+      ],
+      [
+        "lrtUniversiti",
+        570
+      ],
+      [
+        "kk1",
+        603
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Gelanggang Bola Jaring",
+    "lat": 3.12323,
+    "lng": 101.65085,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        247
+      ],
+      [
+        "ktmAngkasapuri",
+        294
+      ],
+      [
+        "kk7",
+        383
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Gelanggang Bola Jaring",
+    "lat": 3.13066,
+    "lng": 101.64932,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk7",
+        571
+      ],
+      [
+        "kk3",
+        612
+      ],
+      [
+        "kk1",
+        616
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "Gelanggang Bola Keranjang",
+    "lat": 3.12932,
+    "lng": 101.64848,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk7",
+        525
+      ],
+      [
+        "lrtUniversiti",
+        560
+      ],
+      [
+        "kk1",
+        603
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Gelanggang Bola Tampar",
+    "lat": 3.1247,
+    "lng": 101.64977,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        106
+      ],
+      [
+        "kk7",
+        329
+      ],
+      [
+        "ktmAngkasapuri",
+        433
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Gelanggang Bola Tampar",
+    "lat": 3.12794,
+    "lng": 101.65806,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk4",
+        306
+      ],
+      [
+        "kk3",
+        419
+      ],
+      [
+        "kk8",
+        535
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Gelanggang Bola Tampar",
+    "lat": 3.1298,
+    "lng": 101.64877,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk7",
+        536
+      ],
+      [
+        "kk1",
+        603
+      ],
+      [
+        "lrtUniversiti",
+        611
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Gelanggang Bola Tampar Pantai",
+    "lat": 3.11909,
+    "lng": 101.65917,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        243
+      ],
+      [
+        "umCentral",
+        405
+      ],
+      [
+        "facultyEngineering",
+        462
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Gelanggang Floorball 1",
+    "lat": 3.11849,
+    "lng": 101.66155,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk9",
+        226
+      ],
+      [
+        "kk5",
+        445
+      ],
+      [
+        "dewanTunkuCanselor",
+        462
+      ]
+    ],
+    "servedBy": "kk9",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Gelanggang Futsal",
+    "lat": 3.12917,
+    "lng": 101.64881,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk7",
+        486
+      ],
+      [
+        "lrtUniversiti",
+        541
+      ],
+      [
+        "kk1",
+        563
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Gelanggang Futsal 1",
+    "lat": 3.11909,
+    "lng": 101.66133,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk9",
+        275
+      ],
+      [
+        "dewanTunkuCanselor",
+        403
+      ],
+      [
+        "happyMansion",
+        454
+      ]
+    ],
+    "servedBy": "kk9",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Gelanggang Futsal 2",
+    "lat": 3.11847,
+    "lng": 101.66139,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk9",
+        242
+      ],
+      [
+        "kk5",
+        436
+      ],
+      [
+        "dewanTunkuCanselor",
+        450
+      ]
+    ],
+    "servedBy": "kk9",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Gelanggang Futsal 3",
+    "lat": 3.11908,
+    "lng": 101.66118,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk9",
+        288
+      ],
+      [
+        "dewanTunkuCanselor",
+        391
+      ],
+      [
+        "happyMansion",
+        467
+      ]
+    ],
+    "servedBy": "kk9",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Gelanggang Petanque",
+    "lat": 3.11888,
+    "lng": 101.65916,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        264
+      ],
+      [
+        "umCentral",
+        416
+      ],
+      [
+        "kk5",
+        462
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Gelanggang Sukan",
+    "lat": 3.12486,
+    "lng": 101.65039,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        177
+      ],
+      [
+        "kk7",
+        263
+      ],
+      [
+        "kk1",
+        388
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Gelanggang Tenggayung",
+    "lat": 3.117,
+    "lng": 101.65652,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk12",
+        377
+      ],
+      [
+        "umCentral",
+        437
+      ],
+      [
+        "kk5",
+        457
+      ]
+    ],
+    "servedBy": "kk12",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Gelanggang Tenis",
+    "lat": 3.12365,
+    "lng": 101.65103,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        246
+      ],
+      [
+        "kk7",
+        332
+      ],
+      [
+        "ktmAngkasapuri",
+        344
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Gelanggang Tenis",
+    "lat": 3.12845,
+    "lng": 101.66041,
+    "kind": "roof",
+    "nearestStops": [
+      [
+        "kk8",
+        423
+      ],
+      [
+        "kk10",
+        453
+      ],
+      [
+        "kk4",
+        572
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Gelanggang Tenis",
+    "lat": 3.11698,
+    "lng": 101.65682,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk12",
+        354
+      ],
+      [
+        "kk5",
+        427
+      ],
+      [
+        "umCentral",
+        445
+      ]
+    ],
+    "servedBy": "kk12",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Gelanggang Tenis",
+    "lat": 3.11662,
+    "lng": 101.65679,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk12",
+        325
+      ],
+      [
+        "kk5",
+        410
+      ],
+      [
+        "umCentral",
+        483
+      ]
+    ],
+    "servedBy": "kk12",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Gelanggang Tenis",
+    "lat": 3.12915,
+    "lng": 101.64941,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk7",
+        434
+      ],
+      [
+        "kk1",
+        504
+      ],
+      [
+        "lrtUniversiti",
+        541
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Gereja Parish of St Peter",
+    "lat": 3.12547,
+    "lng": 101.67241,
+    "kind": "church",
+    "nearestStops": [
+      [
+        "shellSek17",
+        253
+      ],
+      [
+        "mrtPhileo",
+        535
+      ],
+      [
+        "mahsaAvenue",
+        832
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "H12 - Blok E",
+    "lat": 3.11887,
+    "lng": 101.65188,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        315
+      ],
+      [
+        "pasum",
+        382
+      ],
+      [
+        "internationalHouse",
+        413
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Hotel Rumah Universiti",
+    "lat": 3.12239,
+    "lng": 101.65757,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        57
+      ],
+      [
+        "dewanTunkuCanselor",
+        164
+      ],
+      [
+        "umCentral",
+        240
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 1
+  },
+  {
+    "name": "Hub Penyelidikan Fakulti Pendidikan",
+    "lat": 3.11976,
+    "lng": 101.65168,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        239
+      ],
+      [
+        "pasum",
+        439
+      ],
+      [
+        "klGateway",
+        439
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "I01 - Siswarama",
+    "lat": 3.12185,
+    "lng": 101.65247,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        318
+      ],
+      [
+        "umCentral",
+        405
+      ],
+      [
+        "lrtUniversiti",
+        481
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "I02 - Sejarah",
+    "lat": 3.1215,
+    "lng": 101.65247,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        306
+      ],
+      [
+        "umCentral",
+        397
+      ],
+      [
+        "lrtUniversiti",
+        504
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "I03 - Dewan Kuliah F",
+    "lat": 3.1215,
+    "lng": 101.65199,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        254
+      ],
+      [
+        "umCentral",
+        450
+      ],
+      [
+        "lrtUniversiti",
+        462
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "I04 - Blok Tambahan Fakulti Sastera dan Sains Sosial",
+    "lat": 3.121,
+    "lng": 101.65205,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        251
+      ],
+      [
+        "umCentral",
+        438
+      ],
+      [
+        "lrtUniversiti",
+        507
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "I04A",
+    "lat": 3.12113,
+    "lng": 101.65225,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        273
+      ],
+      [
+        "umCentral",
+        417
+      ],
+      [
+        "lrtUniversiti",
+        512
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "I04B",
+    "lat": 3.12127,
+    "lng": 101.65223,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        274
+      ],
+      [
+        "umCentral",
+        420
+      ],
+      [
+        "lrtUniversiti",
+        500
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "I06 - Dewan Kuliah D",
+    "lat": 3.12117,
+    "lng": 101.65254,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        306
+      ],
+      [
+        "umCentral",
+        385
+      ],
+      [
+        "lrtUniversiti",
+        533
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "I06 - Dewan Kuliah E",
+    "lat": 3.12132,
+    "lng": 101.65254,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        309
+      ],
+      [
+        "umCentral",
+        387
+      ],
+      [
+        "lrtUniversiti",
+        522
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "I07 - Dewan Kuliah A",
+    "lat": 3.12124,
+    "lng": 101.65306,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        328
+      ],
+      [
+        "ktmAngkasapuri",
+        365
+      ],
+      [
+        "facultyEngineering",
+        525
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "I07 - Dewan Kuliah B",
+    "lat": 3.12124,
+    "lng": 101.65292,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        344
+      ],
+      [
+        "ktmAngkasapuri",
+        349
+      ],
+      [
+        "facultyEngineering",
+        541
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "I07 - Dewan Kuliah C",
+    "lat": 3.12125,
+    "lng": 101.65278,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        334
+      ],
+      [
+        "umCentral",
+        359
+      ],
+      [
+        "lrtUniversiti",
+        548
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "I08 - Anjung Ilmu Fakulti Sastera dan Sains Sosial",
+    "lat": 3.12065,
+    "lng": 101.65087,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        119
+      ],
+      [
+        "klGateway",
+        434
+      ],
+      [
+        "lrtUniversiti",
+        461
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "I09 - Blok A",
+    "lat": 3.12045,
+    "lng": 101.65292,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        346
+      ],
+      [
+        "ktmAngkasapuri",
+        348
+      ],
+      [
+        "facultyEngineering",
+        577
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "I10 - Blok B",
+    "lat": 3.12012,
+    "lng": 101.6529,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        352
+      ],
+      [
+        "umCentral",
+        355
+      ],
+      [
+        "pasum",
+        558
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "I11 - Blok C",
+    "lat": 3.12033,
+    "lng": 101.65247,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        300
+      ],
+      [
+        "umCentral",
+        397
+      ],
+      [
+        "pasum",
+        543
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "I12 - Blok E",
+    "lat": 3.12064,
+    "lng": 101.65249,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        298
+      ],
+      [
+        "umCentral",
+        391
+      ],
+      [
+        "klGateway",
+        568
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "I13 - Menara Pendidikan (Blok G)",
+    "lat": 3.12027,
+    "lng": 101.6531,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        329
+      ],
+      [
+        "ktmAngkasapuri",
+        370
+      ],
+      [
+        "facultyEngineering",
+        569
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "I14 - Blok D",
+    "lat": 3.12007,
+    "lng": 101.65215,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        272
+      ],
+      [
+        "umCentral",
+        437
+      ],
+      [
+        "pasum",
+        499
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "I15 - Auditorium",
+    "lat": 3.12001,
+    "lng": 101.65253,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        315
+      ],
+      [
+        "umCentral",
+        397
+      ],
+      [
+        "pasum",
+        522
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "I16 - Pusat Pencetus Bakat & Latihan Industri (CITra)",
+    "lat": 3.121,
+    "lng": 101.65145,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        184
+      ],
+      [
+        "lrtUniversiti",
+        463
+      ],
+      [
+        "umCentral",
+        505
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "I17 - Blok Pentadbiran Fakulti Pendidikan (Blok F)",
+    "lat": 3.12058,
+    "lng": 101.65159,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        200
+      ],
+      [
+        "klGateway",
+        485
+      ],
+      [
+        "umCentral",
+        490
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "IMEC Education Group",
+    "lat": 3.11511,
+    "lng": 101.66919,
+    "kind": "educational_institution",
+    "nearestStops": [
+      [
+        "kk13",
+        201
+      ],
+      [
+        "kk9",
+        704
+      ],
+      [
+        "mahsaAvenue",
+        724
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Impulse",
+    "lat": 3.13241,
+    "lng": 101.67105,
+    "kind": "fitness_centre",
+    "nearestStops": [
+      [
+        "shellSek17",
+        840
+      ],
+      [
+        "mrtPhileo",
+        898
+      ],
+      [
+        "kk10",
+        1193
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 14
+  },
+  {
+    "name": "Institusi Asia Eropah",
+    "lat": 3.12536,
+    "lng": 101.65927,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk8",
+        285
+      ],
+      [
+        "facultyEngineering",
+        336
+      ],
+      [
+        "kk10",
+        414
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Institut Kong Zi",
+    "lat": 3.1252,
+    "lng": 101.65885,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        297
+      ],
+      [
+        "kk8",
+        328
+      ],
+      [
+        "dewanTunkuCanselor",
+        460
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Institut Pendidikan Guru Kampus Bahasa Antarabangsa",
+    "lat": 3.12141,
+    "lng": 101.66423,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "happyMansion",
+        54
+      ],
+      [
+        "mahsaAvenue",
+        245
+      ],
+      [
+        "kk9",
+        398
+      ]
+    ],
+    "servedBy": "happyMansion",
+    "walkMinToStop": 1
+  },
+  {
+    "name": "Institut Pendidikan Guru Kampus Bahasa Melayu",
+    "lat": 3.12195,
+    "lng": 101.6628,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "happyMansion",
+        166
+      ],
+      [
+        "kk8",
+        346
+      ],
+      [
+        "kk10",
+        373
+      ]
+    ],
+    "servedBy": "happyMansion",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Institut Pengajian Termaju",
+    "lat": 3.12457,
+    "lng": 101.65947,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "kk8",
+        261
+      ],
+      [
+        "facultyEngineering",
+        286
+      ],
+      [
+        "kk10",
+        400
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Institut Sains Biologi",
+    "lat": 3.12296,
+    "lng": 101.65458,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "umCentral",
+        277
+      ],
+      [
+        "facultyEngineering",
+        323
+      ],
+      [
+        "kk1",
+        450
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "J01 - Pejabat Dekan Fakulti Sains",
+    "lat": 3.12228,
+    "lng": 101.65384,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        284
+      ],
+      [
+        "facultyEngineering",
+        412
+      ],
+      [
+        "ktmAngkasapuri",
+        477
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "J02 - Dewan Kuliah 2",
+    "lat": 3.12237,
+    "lng": 101.65376,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        297
+      ],
+      [
+        "facultyEngineering",
+        418
+      ],
+      [
+        "ktmAngkasapuri",
+        473
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "J03 - Dewan Kuliah 4",
+    "lat": 3.12206,
+    "lng": 101.65374,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        282
+      ],
+      [
+        "facultyEngineering",
+        427
+      ],
+      [
+        "ktmAngkasapuri",
+        459
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "J04 - Dewan Kuliah 3",
+    "lat": 3.12201,
+    "lng": 101.65401,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        253
+      ],
+      [
+        "facultyEngineering",
+        399
+      ],
+      [
+        "ktmAngkasapuri",
+        486
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "J05 - New Chemistry (D)",
+    "lat": 3.122,
+    "lng": 101.65464,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        194
+      ],
+      [
+        "facultyEngineering",
+        332
+      ],
+      [
+        "dewanTunkuCanselor",
+        418
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "J06 - Old Chemistry (A)",
+    "lat": 3.12221,
+    "lng": 101.65449,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        221
+      ],
+      [
+        "facultyEngineering",
+        342
+      ],
+      [
+        "dewanTunkuCanselor",
+        440
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "J07 - MUCED Block",
+    "lat": 3.12211,
+    "lng": 101.65538,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        150
+      ],
+      [
+        "facultyEngineering",
+        251
+      ],
+      [
+        "dewanTunkuCanselor",
+        343
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "J08 - Chemicals & Technology (B)",
+    "lat": 3.1225,
+    "lng": 101.65504,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        207
+      ],
+      [
+        "facultyEngineering",
+        276
+      ],
+      [
+        "dewanTunkuCanselor",
+        394
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "J09 - Dewan Kuliah 1",
+    "lat": 3.12258,
+    "lng": 101.65451,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        249
+      ],
+      [
+        "facultyEngineering",
+        334
+      ],
+      [
+        "dewanTunkuCanselor",
+        452
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "J10 - Blok iSains",
+    "lat": 3.12265,
+    "lng": 101.65404,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        292
+      ],
+      [
+        "facultyEngineering",
+        385
+      ],
+      [
+        "kk7",
+        463
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "J11",
+    "lat": 3.12306,
+    "lng": 101.65447,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        294
+      ],
+      [
+        "facultyEngineering",
+        337
+      ],
+      [
+        "kk1",
+        435
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "J11 - Botany & Zoology",
+    "lat": 3.12294,
+    "lng": 101.65492,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        256
+      ],
+      [
+        "facultyEngineering",
+        286
+      ],
+      [
+        "dewanTunkuCanselor",
+        426
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "J12 - Bangunan Baru Fakulti Sains",
+    "lat": 3.12317,
+    "lng": 101.65395,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        340
+      ],
+      [
+        "facultyEngineering",
+        395
+      ],
+      [
+        "kk7",
+        408
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "J13 - Botanical Science (Zoology)",
+    "lat": 3.12348,
+    "lng": 101.65433,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        341
+      ],
+      [
+        "facultyEngineering",
+        358
+      ],
+      [
+        "kk1",
+        386
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "J14 - Muzium Zoologi Institut Sains Biologi",
+    "lat": 3.12377,
+    "lng": 101.6547,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        325
+      ],
+      [
+        "umCentral",
+        350
+      ],
+      [
+        "kk1",
+        371
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "J15 - Institut Sains Matematik",
+    "lat": 3.12402,
+    "lng": 101.65432,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk1",
+        329
+      ],
+      [
+        "kk7",
+        354
+      ],
+      [
+        "facultyEngineering",
+        373
+      ]
+    ],
+    "servedBy": "kk1",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "J16 - Bioinformatic",
+    "lat": 3.12409,
+    "lng": 101.65356,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        298
+      ],
+      [
+        "kk1",
+        303
+      ],
+      [
+        "umCentral",
+        445
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "J17 - Block C",
+    "lat": 3.12346,
+    "lng": 101.6534,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        352
+      ],
+      [
+        "kk1",
+        371
+      ],
+      [
+        "umCentral",
+        405
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "J18 - Block B",
+    "lat": 3.12332,
+    "lng": 101.65305,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        355
+      ],
+      [
+        "kk1",
+        388
+      ],
+      [
+        "umCentral",
+        423
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "J19 - Block A",
+    "lat": 3.12309,
+    "lng": 101.65318,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        383
+      ],
+      [
+        "umCentral",
+        397
+      ],
+      [
+        "kk1",
+        412
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "J20 - Low Dimensional Materials Research Centre (LDMRC)",
+    "lat": 3.12286,
+    "lng": 101.65201,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        336
+      ],
+      [
+        "lrtUniversiti",
+        380
+      ],
+      [
+        "kk7",
+        393
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "J21 - New Geology",
+    "lat": 3.12223,
+    "lng": 101.65179,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        272
+      ],
+      [
+        "lrtUniversiti",
+        395
+      ],
+      [
+        "kk7",
+        465
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "J22 - Geology",
+    "lat": 3.12228,
+    "lng": 101.65228,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        320
+      ],
+      [
+        "lrtUniversiti",
+        437
+      ],
+      [
+        "umCentral",
+        440
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "J30 - Bunker",
+    "lat": 3.12268,
+    "lng": 101.65573,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        197
+      ],
+      [
+        "umCentral",
+        200
+      ],
+      [
+        "dewanTunkuCanselor",
+        335
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "J32 - Tandas Fakulti Sains",
+    "lat": 3.12259,
+    "lng": 101.65364,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        322
+      ],
+      [
+        "facultyEngineering",
+        430
+      ],
+      [
+        "kk7",
+        452
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "J33 - Bangunan Makmal Kimia",
+    "lat": 3.12617,
+    "lng": 101.65401,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk1",
+        105
+      ],
+      [
+        "kk7",
+        202
+      ],
+      [
+        "kk4",
+        230
+      ]
+    ],
+    "servedBy": "kk1",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "J35 - Gas Room",
+    "lat": 3.12309,
+    "lng": 101.65193,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        347
+      ],
+      [
+        "lrtUniversiti",
+        362
+      ],
+      [
+        "kk7",
+        369
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "J36 - Gas Store",
+    "lat": 3.12641,
+    "lng": 101.65358,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk1",
+        53
+      ],
+      [
+        "kk7",
+        152
+      ],
+      [
+        "kk3",
+        225
+      ]
+    ],
+    "servedBy": "kk1",
+    "walkMinToStop": 1
+  },
+  {
+    "name": "J38 - Electric Centre Building",
+    "lat": 3.12616,
+    "lng": 101.65361,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk1",
+        78
+      ],
+      [
+        "kk7",
+        158
+      ],
+      [
+        "kk3",
+        249
+      ]
+    ],
+    "servedBy": "kk1",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "J43",
+    "lat": 3.12244,
+    "lng": 101.65205,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        308
+      ],
+      [
+        "lrtUniversiti",
+        406
+      ],
+      [
+        "kk7",
+        441
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "J44",
+    "lat": 3.12212,
+    "lng": 101.65206,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        290
+      ],
+      [
+        "lrtUniversiti",
+        426
+      ],
+      [
+        "umCentral",
+        458
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "J48 - Pump House (Zoology Museum)",
+    "lat": 3.12394,
+    "lng": 101.6547,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        331
+      ],
+      [
+        "kk1",
+        354
+      ],
+      [
+        "umCentral",
+        367
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "J49 - Nurseries",
+    "lat": 3.1229,
+    "lng": 101.65538,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        233
+      ],
+      [
+        "facultyEngineering",
+        235
+      ],
+      [
+        "dewanTunkuCanselor",
+        381
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "J50 - Nurseries",
+    "lat": 3.12312,
+    "lng": 101.65583,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        186
+      ],
+      [
+        "umCentral",
+        247
+      ],
+      [
+        "dewanTunkuCanselor",
+        354
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Jabatan Antropologi dan Sosiologi",
+    "lat": 3.12081,
+    "lng": 101.65053,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        81
+      ],
+      [
+        "klGateway",
+        425
+      ],
+      [
+        "lrtUniversiti",
+        427
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Jabatan Ekonomi & Pentadbiran",
+    "lat": 3.11881,
+    "lng": 101.65266,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        386
+      ],
+      [
+        "internationalHouse",
+        428
+      ],
+      [
+        "umCentral",
+        438
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Jabatan Fizik",
+    "lat": 3.123,
+    "lng": 101.65314,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "kk7",
+        392
+      ],
+      [
+        "umCentral",
+        393
+      ],
+      [
+        "kk1",
+        422
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Jabatan Geografi",
+    "lat": 3.12094,
+    "lng": 101.65253,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        303
+      ],
+      [
+        "umCentral",
+        385
+      ],
+      [
+        "lrtUniversiti",
+        549
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Jabatan Geologi",
+    "lat": 3.1223,
+    "lng": 101.65237,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        330
+      ],
+      [
+        "umCentral",
+        431
+      ],
+      [
+        "lrtUniversiti",
+        444
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Jabatan Inggeris",
+    "lat": 3.12093,
+    "lng": 101.653,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "umCentral",
+        332
+      ],
+      [
+        "ktmAngkasapuri",
+        355
+      ],
+      [
+        "facultyEngineering",
+        545
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Jabatan Kejuruteraan Awam",
+    "lat": 3.11861,
+    "lng": 101.65483,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "umCentral",
+        285
+      ],
+      [
+        "dewanTunkuCanselor",
+        474
+      ],
+      [
+        "internationalHouse",
+        545
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Jabatan Kejuruteraan Bioperubatan",
+    "lat": 3.11883,
+    "lng": 101.65554,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "umCentral",
+        236
+      ],
+      [
+        "dewanTunkuCanselor",
+        397
+      ],
+      [
+        "facultyEngineering",
+        502
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Jabatan Kejuruteraan Elektrik",
+    "lat": 3.11619,
+    "lng": 101.65592,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "kk12",
+        367
+      ],
+      [
+        "kk5",
+        478
+      ],
+      [
+        "umCentral",
+        523
+      ]
+    ],
+    "servedBy": "kk12",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Jabatan Kejuruteraan Kimia",
+    "lat": 3.11784,
+    "lng": 101.65562,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "umCentral",
+        343
+      ],
+      [
+        "dewanTunkuCanselor",
+        469
+      ],
+      [
+        "kk12",
+        513
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Jabatan Kejuruteraan Kimia",
+    "lat": 3.11723,
+    "lng": 101.65475,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        431
+      ],
+      [
+        "internationalHouse",
+        444
+      ],
+      [
+        "kk12",
+        539
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Jabatan Kimia",
+    "lat": 3.12203,
+    "lng": 101.65459,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "umCentral",
+        200
+      ],
+      [
+        "facultyEngineering",
+        336
+      ],
+      [
+        "dewanTunkuCanselor",
+        424
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Jabatan Pengajian Asia Tenggara",
+    "lat": 3.12103,
+    "lng": 101.65208,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        254
+      ],
+      [
+        "umCentral",
+        435
+      ],
+      [
+        "lrtUniversiti",
+        507
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Jabatan Pengajian Asia Tenggara",
+    "lat": 3.12071,
+    "lng": 101.65119,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        154
+      ],
+      [
+        "klGateway",
+        463
+      ],
+      [
+        "lrtUniversiti",
+        473
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Jabatan Pengajian Asia Timur",
+    "lat": 3.12182,
+    "lng": 101.6524,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        310
+      ],
+      [
+        "umCentral",
+        412
+      ],
+      [
+        "lrtUniversiti",
+        476
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Jabatan Pengajian Cina",
+    "lat": 3.12102,
+    "lng": 101.65205,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        250
+      ],
+      [
+        "umCentral",
+        439
+      ],
+      [
+        "lrtUniversiti",
+        505
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Jabatan Pengajian India",
+    "lat": 3.12102,
+    "lng": 101.65206,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        252
+      ],
+      [
+        "umCentral",
+        437
+      ],
+      [
+        "lrtUniversiti",
+        506
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Jabatan Pengajian Media dan Komunikasi",
+    "lat": 3.1208,
+    "lng": 101.65049,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        76
+      ],
+      [
+        "klGateway",
+        422
+      ],
+      [
+        "lrtUniversiti",
+        426
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Jabatan Pengajian Sains & Teknologi",
+    "lat": 3.12224,
+    "lng": 101.65377,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "umCentral",
+        288
+      ],
+      [
+        "facultyEngineering",
+        420
+      ],
+      [
+        "ktmAngkasapuri",
+        469
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Jabatan Pentadbiran dan Keadilan Sosial",
+    "lat": 3.12069,
+    "lng": 101.65122,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        158
+      ],
+      [
+        "klGateway",
+        464
+      ],
+      [
+        "lrtUniversiti",
+        476
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Jabatan Perubatan Molekule",
+    "lat": 3.11493,
+    "lng": 101.65282,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        171
+      ],
+      [
+        "pasum",
+        433
+      ],
+      [
+        "bangsarSouth",
+        492
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Jabatan Sains Kejururawatan",
+    "lat": 3.11454,
+    "lng": 101.65282,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        183
+      ],
+      [
+        "bangsarSouth",
+        449
+      ],
+      [
+        "pasum",
+        452
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Jabatan Sejarah",
+    "lat": 3.12148,
+    "lng": 101.65259,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        319
+      ],
+      [
+        "umCentral",
+        383
+      ],
+      [
+        "lrtUniversiti",
+        515
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Kafa Madrasah An-Nur",
+    "lat": 3.10945,
+    "lng": 101.66979,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "kk13",
+        433
+      ],
+      [
+        "kk9",
+        1170
+      ],
+      [
+        "kk5",
+        1239
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Kafe Buana",
+    "lat": 3.12877,
+    "lng": 101.65115,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "kk7",
+        288
+      ],
+      [
+        "kk1",
+        324
+      ],
+      [
+        "kk3",
+        353
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Kantin Fakulti Kejuruteraan",
+    "lat": 3.11819,
+    "lng": 101.65637,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        304
+      ],
+      [
+        "dewanTunkuCanselor",
+        388
+      ],
+      [
+        "kk12",
+        494
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Kawasan Lapang A",
+    "lat": 3.12972,
+    "lng": 101.6585,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk4",
+        414
+      ],
+      [
+        "kk3",
+        492
+      ],
+      [
+        "kk8",
+        649
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Kawasan Lapang B",
+    "lat": 3.12941,
+    "lng": 101.65582,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk4",
+        188
+      ],
+      [
+        "kk3",
+        209
+      ],
+      [
+        "kk1",
+        403
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Kawasan Lapang C",
+    "lat": 3.12877,
+    "lng": 101.6587,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk4",
+        392
+      ],
+      [
+        "kk3",
+        491
+      ],
+      [
+        "kk8",
+        550
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Kolam Renang Pusat Sukan (P02)",
+    "lat": 3.12882,
+    "lng": 101.65958,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk4",
+        488
+      ],
+      [
+        "kk8",
+        501
+      ],
+      [
+        "kk10",
+        545
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Kompleks Dewan Kuliah Fakulti Sains",
+    "lat": 3.12524,
+    "lng": 101.65415,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk1",
+        197
+      ],
+      [
+        "kk7",
+        251
+      ],
+      [
+        "kk4",
+        312
+      ]
+    ],
+    "servedBy": "kk1",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Kompleks Sukan Astaka",
+    "lat": 3.10636,
+    "lng": 101.64325,
+    "kind": "sports_centre",
+    "nearestStops": [
+      [
+        "pantaiPermai",
+        923
+      ],
+      [
+        "bangsarSouth",
+        1146
+      ],
+      [
+        "pasum",
+        1322
+      ]
+    ],
+    "servedBy": "pantaiPermai",
+    "walkMinToStop": 15
+  },
+  {
+    "name": "Kompleks Sukan Bangsar",
+    "lat": 3.13346,
+    "lng": 101.66785,
+    "kind": "sports_centre",
+    "nearestStops": [
+      [
+        "mrtPhileo",
+        929
+      ],
+      [
+        "shellSek17",
+        986
+      ],
+      [
+        "kk10",
+        1054
+      ]
+    ],
+    "servedBy": "mrtPhileo",
+    "walkMinToStop": 16
+  },
+  {
+    "name": "Kompleks Sukan Vista Angkasa",
+    "lat": 3.11426,
+    "lng": 101.66197,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "kk5",
+        226
+      ],
+      [
+        "kk12",
+        363
+      ],
+      [
+        "kk9",
+        438
+      ]
+    ],
+    "servedBy": "kk5",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Kuil Sri Maha Kaliamman",
+    "lat": 3.10867,
+    "lng": 101.67377,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "kk13",
+        722
+      ],
+      [
+        "kk9",
+        1533
+      ],
+      [
+        "mahsaAvenue",
+        1596
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 12
+  },
+  {
+    "name": "Kuil Sri Muneswarar TNB Bangsar",
+    "lat": 3.12065,
+    "lng": 101.6709,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "shellSek17",
+        479
+      ],
+      [
+        "mahsaAvenue",
+        501
+      ],
+      [
+        "mrtPhileo",
+        615
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Kuil Sri Muthu Mariamman",
+    "lat": 3.11515,
+    "lng": 101.6719,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "kk13",
+        363
+      ],
+      [
+        "mahsaAvenue",
+        891
+      ],
+      [
+        "kk9",
+        981
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "M15 - Blok B",
+    "lat": 3.12845,
+    "lng": 101.65017,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        319
+      ],
+      [
+        "kk1",
+        392
+      ],
+      [
+        "kk3",
+        458
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "M16 - Blok A",
+    "lat": 3.12824,
+    "lng": 101.65068,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        265
+      ],
+      [
+        "kk1",
+        331
+      ],
+      [
+        "kk3",
+        401
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Madrasah Abdaiah",
+    "lat": 3.10821,
+    "lng": 101.67058,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "kk13",
+        586
+      ],
+      [
+        "kk9",
+        1333
+      ],
+      [
+        "kk5",
+        1384
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "Madrasah Al-Insaniyah",
+    "lat": 3.10911,
+    "lng": 101.67233,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "kk13",
+        581
+      ],
+      [
+        "kk9",
+        1384
+      ],
+      [
+        "mahsaAvenue",
+        1476
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "Madrasah An-Nur",
+    "lat": 3.10921,
+    "lng": 101.66977,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "kk13",
+        459
+      ],
+      [
+        "kk9",
+        1190
+      ],
+      [
+        "kk5",
+        1249
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Madrasah Ar-Shadiah",
+    "lat": 3.10979,
+    "lng": 101.66904,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "kk13",
+        390
+      ],
+      [
+        "kk9",
+        1091
+      ],
+      [
+        "kk5",
+        1147
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "MAHSA Avenue International College",
+    "lat": 3.11828,
+    "lng": 101.64905,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "klGateway",
+        105
+      ],
+      [
+        "pasum",
+        188
+      ],
+      [
+        "ktmAngkasapuri",
+        292
+      ]
+    ],
+    "servedBy": "klGateway",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Makmal-Makmal Kejuruteraan Awam",
+    "lat": 3.11846,
+    "lng": 101.65517,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        286
+      ],
+      [
+        "dewanTunkuCanselor",
+        454
+      ],
+      [
+        "facultyEngineering",
+        557
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Malaysian Paintball Academy",
+    "lat": 3.10635,
+    "lng": 101.64204,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "pantaiPermai",
+        973
+      ],
+      [
+        "bangsarSouth",
+        1270
+      ],
+      [
+        "pasum",
+        1396
+      ]
+    ],
+    "servedBy": "pantaiPermai",
+    "walkMinToStop": 16
+  },
+  {
+    "name": "Marist Educate Centre",
+    "lat": 3.10679,
+    "lng": 101.65149,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        434
+      ],
+      [
+        "internationalHouse",
+        935
+      ],
+      [
+        "pantaiPermai",
+        1053
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Masjid Al-Ikhlasiah",
+    "lat": 3.10752,
+    "lng": 101.66726,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "kk13",
+        677
+      ],
+      [
+        "kk5",
+        1142
+      ],
+      [
+        "kk12",
+        1219
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 12
+  },
+  {
+    "name": "Masjid Ar-Rahah",
+    "lat": 3.11371,
+    "lng": 101.66896,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "kk13",
+        52
+      ],
+      [
+        "kk9",
+        764
+      ],
+      [
+        "mahsaAvenue",
+        858
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 1
+  },
+  {
+    "name": "Masjid Ar-Rahman",
+    "lat": 3.11792,
+    "lng": 101.66277,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "kk9",
+        81
+      ],
+      [
+        "kk5",
+        463
+      ],
+      [
+        "happyMansion",
+        473
+      ]
+    ],
+    "servedBy": "kk9",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Masjid Jamek Abdullah Hukum",
+    "lat": 3.12076,
+    "lng": 101.67482,
+    "kind": "mosque",
+    "nearestStops": [
+      [
+        "shellSek17",
+        688
+      ],
+      [
+        "mahsaAvenue",
+        935
+      ],
+      [
+        "mrtPhileo",
+        935
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 12
+  },
+  {
+    "name": "Masjid Muhammadi Angkasapuri",
+    "lat": 3.1117,
+    "lng": 101.67282,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "kk13",
+        440
+      ],
+      [
+        "kk9",
+        1244
+      ],
+      [
+        "mahsaAvenue",
+        1256
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Masjid Saidina Abu Bakar As-Siddiq",
+    "lat": 3.12954,
+    "lng": 101.67189,
+    "kind": "mosque",
+    "nearestStops": [
+      [
+        "shellSek17",
+        548
+      ],
+      [
+        "mrtPhileo",
+        685
+      ],
+      [
+        "kk10",
+        1093
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Mechanical Engineering Labs",
+    "lat": 3.1176,
+    "lng": 101.65612,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        367
+      ],
+      [
+        "kk12",
+        456
+      ],
+      [
+        "dewanTunkuCanselor",
+        458
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Mechanical Engineering Labs",
+    "lat": 3.1175,
+    "lng": 101.65555,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        381
+      ],
+      [
+        "kk12",
+        490
+      ],
+      [
+        "dewanTunkuCanselor",
+        503
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Mechanical Engineering Labs",
+    "lat": 3.11796,
+    "lng": 101.65477,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        354
+      ],
+      [
+        "internationalHouse",
+        491
+      ],
+      [
+        "dewanTunkuCanselor",
+        525
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Menara Kejuruteraan (Sayap Makmal)",
+    "lat": 3.1179,
+    "lng": 101.65521,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        344
+      ],
+      [
+        "dewanTunkuCanselor",
+        494
+      ],
+      [
+        "internationalHouse",
+        527
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Menara Kejuruteraan (Sayap Pentadbiran)",
+    "lat": 3.11787,
+    "lng": 101.65563,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        339
+      ],
+      [
+        "dewanTunkuCanselor",
+        465
+      ],
+      [
+        "kk12",
+        514
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Monarchy MMA Gym",
+    "lat": 3.13158,
+    "lng": 101.67181,
+    "kind": "fitness_centre",
+    "nearestStops": [
+      [
+        "shellSek17",
+        764
+      ],
+      [
+        "mrtPhileo",
+        859
+      ],
+      [
+        "kk10",
+        1202
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 13
+  },
+  {
+    "name": "Musolla Al-Majid",
+    "lat": 3.12166,
+    "lng": 101.65232,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        295
+      ],
+      [
+        "umCentral",
+        416
+      ],
+      [
+        "lrtUniversiti",
+        480
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Musolla Saidina Umar Al-Khatab",
+    "lat": 3.12616,
+    "lng": 101.66086,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "kk8",
+        175
+      ],
+      [
+        "kk10",
+        256
+      ],
+      [
+        "facultyEngineering",
+        520
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Nimblebee",
+    "lat": 3.13396,
+    "lng": 101.67078,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "shellSek17",
+        1008
+      ],
+      [
+        "mrtPhileo",
+        1046
+      ],
+      [
+        "kk10",
+        1293
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 17
+  },
+  {
+    "name": "Nursery",
+    "lat": 3.12892,
+    "lng": 101.65652,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk4",
+        184
+      ],
+      [
+        "kk3",
+        256
+      ],
+      [
+        "kk1",
+        428
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Outdoor Gym",
+    "lat": 3.12999,
+    "lng": 101.66004,
+    "kind": "fitness_centre",
+    "nearestStops": [
+      [
+        "kk4",
+        580
+      ],
+      [
+        "kk8",
+        598
+      ],
+      [
+        "kk10",
+        616
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "P01, Block A",
+    "lat": 3.13003,
+    "lng": 101.65973,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk4",
+        551
+      ],
+      [
+        "kk8",
+        615
+      ],
+      [
+        "kk3",
+        633
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Padang Astaka",
+    "lat": 3.10667,
+    "lng": 101.64325,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "pantaiPermai",
+        890
+      ],
+      [
+        "bangsarSouth",
+        1132
+      ],
+      [
+        "pasum",
+        1292
+      ]
+    ],
+    "servedBy": "pantaiPermai",
+    "walkMinToStop": 15
+  },
+  {
+    "name": "Padang B",
+    "lat": 3.13271,
+    "lng": 101.65868,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk4",
+        661
+      ],
+      [
+        "kk3",
+        689
+      ],
+      [
+        "kk1",
+        887
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 11
+  },
+  {
+    "name": "Padang C",
+    "lat": 3.12028,
+    "lng": 101.66021,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        230
+      ],
+      [
+        "facultyEngineering",
+        418
+      ],
+      [
+        "kk9",
+        451
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Pantai Maha Kaliamman Temple",
+    "lat": 3.10759,
+    "lng": 101.6719,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "kk13",
+        702
+      ],
+      [
+        "kk9",
+        1477
+      ],
+      [
+        "kk5",
+        1545
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 12
+  },
+  {
+    "name": "Pejabat",
+    "lat": 3.12952,
+    "lng": 101.66054,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk8",
+        532
+      ],
+      [
+        "kk10",
+        543
+      ],
+      [
+        "kk4",
+        611
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Pejabat Keselamatan",
+    "lat": 3.12066,
+    "lng": 101.65701,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        115
+      ],
+      [
+        "dewanTunkuCanselor",
+        150
+      ],
+      [
+        "facultyEngineering",
+        254
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Pencawang Elektrik Ekonomi Baru, Fakulti Ekonomi",
+    "lat": 3.11858,
+    "lng": 101.65156,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        314
+      ],
+      [
+        "pasum",
+        333
+      ],
+      [
+        "klGateway",
+        374
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Pencawang Elektrik Fakulti Bahasa & Linguistik",
+    "lat": 3.12269,
+    "lng": 101.65089,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        242
+      ],
+      [
+        "lrtUniversiti",
+        283
+      ],
+      [
+        "kk7",
+        437
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Pencawang Elektrik Fakulti Sains Komputer & Teknologi Maklumat Baru",
+    "lat": 3.12865,
+    "lng": 101.65038,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        321
+      ],
+      [
+        "kk1",
+        384
+      ],
+      [
+        "kk3",
+        437
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Pencawang Elektrik Fakulti Sains Komputer & Teknologi Maklumat Lama",
+    "lat": 3.1286,
+    "lng": 101.65071,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        295
+      ],
+      [
+        "kk1",
+        350
+      ],
+      [
+        "kk3",
+        400
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Perpustakaan",
+    "lat": 3.12276,
+    "lng": 101.65051,
+    "kind": "library",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        232
+      ],
+      [
+        "lrtUniversiti",
+        247
+      ],
+      [
+        "kk7",
+        445
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Perpustakaan Alam Bina",
+    "lat": 3.11617,
+    "lng": 101.65544,
+    "kind": "library",
+    "nearestStops": [
+      [
+        "kk12",
+        412
+      ],
+      [
+        "internationalHouse",
+        471
+      ],
+      [
+        "kk5",
+        529
+      ]
+    ],
+    "servedBy": "kk12",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Perpustakaan Fakulti Pendidikan",
+    "lat": 3.12034,
+    "lng": 101.65236,
+    "kind": "library",
+    "nearestStops": [
+      [
+        "ktmAngkasapuri",
+        289
+      ],
+      [
+        "umCentral",
+        408
+      ],
+      [
+        "pasum",
+        537
+      ]
+    ],
+    "servedBy": "ktmAngkasapuri",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Perpustakaan Peringatan Za'ba",
+    "lat": 3.11865,
+    "lng": 101.65357,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        367
+      ],
+      [
+        "internationalHouse",
+        459
+      ],
+      [
+        "ktmAngkasapuri",
+        481
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Perpustakaan Undang-undang Tan Sri Profesor Ahmad Ibrahim",
+    "lat": 3.11771,
+    "lng": 101.66174,
+    "kind": "library",
+    "nearestStops": [
+      [
+        "kk9",
+        196
+      ],
+      [
+        "kk5",
+        376
+      ],
+      [
+        "kk12",
+        499
+      ]
+    ],
+    "servedBy": "kk9",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Perpustakaan Utama",
+    "lat": 3.12036,
+    "lng": 101.65406,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "umCentral",
+        223
+      ],
+      [
+        "facultyEngineering",
+        475
+      ],
+      [
+        "ktmAngkasapuri",
+        475
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "PJ Church of Christ",
+    "lat": 3.10772,
+    "lng": 101.65403,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        342
+      ],
+      [
+        "internationalHouse",
+        885
+      ],
+      [
+        "kk12",
+        905
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Pondok Pengawal",
+    "lat": 3.12462,
+    "lng": 101.65081,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        215
+      ],
+      [
+        "kk7",
+        251
+      ],
+      [
+        "kk1",
+        367
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Pondok Pengawal Keselamatan",
+    "lat": 3.12688,
+    "lng": 101.65933,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk8",
+        351
+      ],
+      [
+        "kk10",
+        443
+      ],
+      [
+        "kk4",
+        459
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Postgraduate Rooms",
+    "lat": 3.11843,
+    "lng": 101.65569,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        277
+      ],
+      [
+        "dewanTunkuCanselor",
+        415
+      ],
+      [
+        "facultyEngineering",
+        536
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Prana World Malaysia",
+    "lat": 3.10653,
+    "lng": 101.66572,
+    "kind": "fitness_centre",
+    "nearestStops": [
+      [
+        "kk13",
+        846
+      ],
+      [
+        "kk5",
+        1117
+      ],
+      [
+        "kk12",
+        1171
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 14
+  },
+  {
+    "name": "Pusat Aktiviti Alam Sekitar Stanton",
+    "lat": 3.12911,
+    "lng": 101.65565,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk4",
+        150
+      ],
+      [
+        "kk3",
+        174
+      ],
+      [
+        "kk1",
+        365
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Pusat Asasi Sains Universiti Malaya",
+    "lat": 3.12284,
+    "lng": 101.65887,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        152
+      ],
+      [
+        "dewanTunkuCanselor",
+        203
+      ],
+      [
+        "umCentral",
+        385
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Pusat Konvensyen TM",
+    "lat": 3.11585,
+    "lng": 101.66676,
+    "kind": "civic",
+    "nearestStops": [
+      [
+        "kk13",
+        391
+      ],
+      [
+        "kk9",
+        428
+      ],
+      [
+        "mahsaAvenue",
+        574
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Pusat Rekreasi RTM",
+    "lat": 3.1108,
+    "lng": 101.67197,
+    "kind": "commercial",
+    "nearestStops": [
+      [
+        "kk13",
+        414
+      ],
+      [
+        "kk9",
+        1227
+      ],
+      [
+        "mahsaAvenue",
+        1291
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Pusat Sukan & Sains Eksesais",
+    "lat": 3.13004,
+    "lng": 101.6597,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk4",
+        548
+      ],
+      [
+        "kk8",
+        617
+      ],
+      [
+        "kk3",
+        629
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Pusat Sukan Universiti Malaya",
+    "lat": 3.13016,
+    "lng": 101.65927,
+    "kind": "sports_centre",
+    "nearestStops": [
+      [
+        "kk4",
+        512
+      ],
+      [
+        "kk3",
+        589
+      ],
+      [
+        "kk8",
+        648
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Pusat Teknologi Maklumat",
+    "lat": 3.12327,
+    "lng": 101.65156,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        316
+      ],
+      [
+        "ktmAngkasapuri",
+        336
+      ],
+      [
+        "kk7",
+        355
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Pustaka KL @ Lembah Pantai",
+    "lat": 3.10637,
+    "lng": 101.66992,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "kk13",
+        774
+      ],
+      [
+        "kk5",
+        1446
+      ],
+      [
+        "kk9",
+        1466
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 13
+  },
+  {
+    "name": "Q12 - Jabatan Pembangunan dan Penyelenggaraan Harta Benda",
+    "lat": 3.12754,
+    "lng": 101.66043,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk8",
+        330
+      ],
+      [
+        "kk10",
+        378
+      ],
+      [
+        "kk4",
+        570
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Rumah Contoh (Penyelidikan) Kos Rendah Berteknologi Hijau",
+    "lat": 3.11873,
+    "lng": 101.656,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        241
+      ],
+      [
+        "dewanTunkuCanselor",
+        367
+      ],
+      [
+        "facultyEngineering",
+        493
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Rumah Pengetua",
+    "lat": 3.1239,
+    "lng": 101.65002,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        131
+      ],
+      [
+        "ktmAngkasapuri",
+        345
+      ],
+      [
+        "kk7",
+        369
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Rumah Pengetua",
+    "lat": 3.12535,
+    "lng": 101.6489,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        116
+      ],
+      [
+        "kk7",
+        384
+      ],
+      [
+        "kk1",
+        514
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Rumah Pengetua",
+    "lat": 3.11744,
+    "lng": 101.65794,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk12",
+        348
+      ],
+      [
+        "kk5",
+        372
+      ],
+      [
+        "dewanTunkuCanselor",
+        408
+      ]
+    ],
+    "servedBy": "kk12",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Rumah Pengetua",
+    "lat": 3.12573,
+    "lng": 101.65098,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        154
+      ],
+      [
+        "lrtUniversiti",
+        280
+      ],
+      [
+        "kk1",
+        284
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Rumah Pengetua",
+    "lat": 3.11695,
+    "lng": 101.65876,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk5",
+        275
+      ],
+      [
+        "kk12",
+        283
+      ],
+      [
+        "dewanTunkuCanselor",
+        464
+      ]
+    ],
+    "servedBy": "kk5",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Rumah Pengetua",
+    "lat": 3.13103,
+    "lng": 101.65112,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk3",
+        465
+      ],
+      [
+        "kk7",
+        528
+      ],
+      [
+        "kk1",
+        528
+      ]
+    ],
+    "servedBy": "kk3",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Rumah Pengetua Kolej Kediaman Ibnu Sina",
+    "lat": 3.11498,
+    "lng": 101.65625,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk12",
+        279
+      ],
+      [
+        "kk5",
+        416
+      ],
+      [
+        "internationalHouse",
+        550
+      ]
+    ],
+    "servedBy": "kk12",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Rumah Pengetua Kolej Kinabalu",
+    "lat": 3.12898,
+    "lng": 101.65023,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk7",
+        360
+      ],
+      [
+        "kk1",
+        418
+      ],
+      [
+        "kk3",
+        458
+      ]
+    ],
+    "servedBy": "kk7",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Rumah Rehat Pekerja",
+    "lat": 3.11734,
+    "lng": 101.6603,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk5",
+        284
+      ],
+      [
+        "kk9",
+        360
+      ],
+      [
+        "kk12",
+        371
+      ]
+    ],
+    "servedBy": "kk5",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Rumah Rehat Pekerja",
+    "lat": 3.12713,
+    "lng": 101.65773,
+    "kind": "dormitory",
+    "nearestStops": [
+      [
+        "kk4",
+        279
+      ],
+      [
+        "kk3",
+        401
+      ],
+      [
+        "facultyEngineering",
+        471
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Sayap Kanan",
+    "lat": 3.11904,
+    "lng": 101.65346,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        349
+      ],
+      [
+        "ktmAngkasapuri",
+        450
+      ],
+      [
+        "internationalHouse",
+        489
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Sayap Kiri",
+    "lat": 3.11918,
+    "lng": 101.6539,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        301
+      ],
+      [
+        "ktmAngkasapuri",
+        489
+      ],
+      [
+        "internationalHouse",
+        528
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Sekolah Kebangsaan Alam Shah",
+    "lat": 3.11148,
+    "lng": 101.64692,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "pantaiPermai",
+        341
+      ],
+      [
+        "pasum",
+        627
+      ],
+      [
+        "internationalHouse",
+        638
+      ]
+    ],
+    "servedBy": "pantaiPermai",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Sekolah Kebangsaan Bangsar",
+    "lat": 3.11606,
+    "lng": 101.67031,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "kk13",
+        330
+      ],
+      [
+        "mahsaAvenue",
+        700
+      ],
+      [
+        "kk9",
+        783
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Sekolah Kebangsaan Bukit Pantai",
+    "lat": 3.12862,
+    "lng": 101.66636,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "mrtPhileo",
+        414
+      ],
+      [
+        "kk10",
+        524
+      ],
+      [
+        "shellSek17",
+        593
+      ]
+    ],
+    "servedBy": "mrtPhileo",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Sekolah Kebangsaan Methodist",
+    "lat": 3.10983,
+    "lng": 101.6562,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        395
+      ],
+      [
+        "kk12",
+        578
+      ],
+      [
+        "kk5",
+        694
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Sekolah Menengah Jenis Kebangsaan Katholik",
+    "lat": 3.10782,
+    "lng": 101.65155,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        324
+      ],
+      [
+        "internationalHouse",
+        821
+      ],
+      [
+        "pantaiPermai",
+        970
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Sekolah Menengah Kebangsaan (L) Bukit Bintang",
+    "lat": 3.10798,
+    "lng": 101.64131,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "pantaiPermai",
+        855
+      ],
+      [
+        "bangsarSouth",
+        1295
+      ],
+      [
+        "pasum",
+        1306
+      ]
+    ],
+    "servedBy": "pantaiPermai",
+    "walkMinToStop": 14
+  },
+  {
+    "name": "Sekolah Menengah Kebangsaan Seri Pantai",
+    "lat": 3.11155,
+    "lng": 101.66437,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "kk13",
+        570
+      ],
+      [
+        "kk5",
+        605
+      ],
+      [
+        "kk12",
+        705
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "Sekolah Menengah Kebangsaan Sultan Abdul Samad",
+    "lat": 3.1173,
+    "lng": 101.64439,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "pantaiPermai",
+        363
+      ],
+      [
+        "klGateway",
+        436
+      ],
+      [
+        "pasum",
+        550
+      ]
+    ],
+    "servedBy": "pantaiPermai",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Sekolah Rendah Agama Ar-Rahah",
+    "lat": 3.1136,
+    "lng": 101.66854,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "kk13",
+        80
+      ],
+      [
+        "kk9",
+        735
+      ],
+      [
+        "mahsaAvenue",
+        856
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Sidang Injil Borneo KL",
+    "lat": 3.12788,
+    "lng": 101.64335,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        733
+      ],
+      [
+        "kk7",
+        996
+      ],
+      [
+        "ktmAngkasapuri",
+        1064
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 12
+  },
+  {
+    "name": "Sivan Temple",
+    "lat": 3.12793,
+    "lng": 101.66078,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "kk8",
+        355
+      ],
+      [
+        "kk10",
+        382
+      ],
+      [
+        "kk4",
+        608
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Sri Camelia International School",
+    "lat": 3.12991,
+    "lng": 101.67324,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "shellSek17",
+        651
+      ],
+      [
+        "mrtPhileo",
+        823
+      ],
+      [
+        "kk10",
+        1246
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 11
+  },
+  {
+    "name": "Sri Dasmesh International School",
+    "lat": 3.11565,
+    "lng": 101.6692,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "kk13",
+        261
+      ],
+      [
+        "mahsaAvenue",
+        671
+      ],
+      [
+        "kk9",
+        680
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Sri Kasi Visalatchi Sametha Sri Kasi Visvanathan Swamy Thirukovil",
+    "lat": 3.11528,
+    "lng": 101.67307,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "kk13",
+        482
+      ],
+      [
+        "mahsaAvenue",
+        976
+      ],
+      [
+        "kk9",
+        1101
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "St Paul's Church",
+    "lat": 3.10721,
+    "lng": 101.64598,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "pantaiPermai",
+        789
+      ],
+      [
+        "bangsarSouth",
+        830
+      ],
+      [
+        "internationalHouse",
+        1066
+      ]
+    ],
+    "servedBy": "pantaiPermai",
+    "walkMinToStop": 13
+  },
+  {
+    "name": "Stadium Hoki Kementerian Pendidikan Malaysia",
+    "lat": 3.11991,
+    "lng": 101.66439,
+    "kind": "stadium",
+    "nearestStops": [
+      [
+        "happyMansion",
+        221
+      ],
+      [
+        "kk9",
+        244
+      ],
+      [
+        "mahsaAvenue",
+        254
+      ]
+    ],
+    "servedBy": "happyMansion",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Stadium Hoki Kuala Lumpur",
+    "lat": 3.11914,
+    "lng": 101.66488,
+    "kind": "stadium",
+    "nearestStops": [
+      [
+        "kk9",
+        206
+      ],
+      [
+        "mahsaAvenue",
+        266
+      ],
+      [
+        "happyMansion",
+        313
+      ]
+    ],
+    "servedBy": "kk9",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Stor",
+    "lat": 3.1172,
+    "lng": 101.66028,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk5",
+        268
+      ],
+      [
+        "kk12",
+        357
+      ],
+      [
+        "kk9",
+        365
+      ]
+    ],
+    "servedBy": "kk5",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Stor Barang",
+    "lat": 3.12395,
+    "lng": 101.65103,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        239
+      ],
+      [
+        "kk7",
+        302
+      ],
+      [
+        "ktmAngkasapuri",
+        375
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "STRONG",
+    "lat": 3.12782,
+    "lng": 101.67431,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "shellSek17",
+        560
+      ],
+      [
+        "mrtPhileo",
+        804
+      ],
+      [
+        "mahsaAvenue",
+        1160
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "Studio Seni Visual Pusat Kebudayaan",
+    "lat": 3.11863,
+    "lng": 101.65329,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        393
+      ],
+      [
+        "internationalHouse",
+        440
+      ],
+      [
+        "ktmAngkasapuri",
+        456
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Surau",
+    "lat": 3.11707,
+    "lng": 101.65921,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "kk5",
+        267
+      ],
+      [
+        "kk12",
+        302
+      ],
+      [
+        "dewanTunkuCanselor",
+        459
+      ]
+    ],
+    "servedBy": "kk5",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Surau",
+    "lat": 3.11523,
+    "lng": 101.65264,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        148
+      ],
+      [
+        "pasum",
+        400
+      ],
+      [
+        "bangsarSouth",
+        526
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "Surau",
+    "lat": 3.12022,
+    "lng": 101.65641,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "umCentral",
+        88
+      ],
+      [
+        "dewanTunkuCanselor",
+        231
+      ],
+      [
+        "facultyEngineering",
+        321
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Surau",
+    "lat": 3.1248,
+    "lng": 101.64917,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        62
+      ],
+      [
+        "kk7",
+        381
+      ],
+      [
+        "ktmAngkasapuri",
+        450
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Surau Addeeniah",
+    "lat": 3.11231,
+    "lng": 101.65469,
+    "kind": "mosque",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        299
+      ],
+      [
+        "internationalHouse",
+        495
+      ],
+      [
+        "kk12",
+        502
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Surau Al-Hidayah",
+    "lat": 3.11362,
+    "lng": 101.66131,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "kk5",
+        195
+      ],
+      [
+        "kk12",
+        302
+      ],
+      [
+        "kk9",
+        534
+      ]
+    ],
+    "servedBy": "kk5",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Surau Al-Hijrah",
+    "lat": 3.11189,
+    "lng": 101.66144,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "kk5",
+        360
+      ],
+      [
+        "kk12",
+        412
+      ],
+      [
+        "kk9",
+        706
+      ]
+    ],
+    "servedBy": "kk5",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "Surau API",
+    "lat": 3.13286,
+    "lng": 101.65732,
+    "kind": "yes",
+    "nearestStops": [
+      [
+        "kk4",
+        606
+      ],
+      [
+        "kk3",
+        608
+      ],
+      [
+        "kk1",
+        808
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "Surau Darul Hijrah",
+    "lat": 3.12971,
+    "lng": 101.66071,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "kk8",
+        548
+      ],
+      [
+        "kk10",
+        552
+      ],
+      [
+        "kk4",
+        636
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Surau Fakulti Sains",
+    "lat": 3.12206,
+    "lng": 101.65364,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "umCentral",
+        292
+      ],
+      [
+        "facultyEngineering",
+        438
+      ],
+      [
+        "ktmAngkasapuri",
+        448
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Surau PASUM",
+    "lat": 3.1234,
+    "lng": 101.65963,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "facultyEngineering",
+        243
+      ],
+      [
+        "kk8",
+        292
+      ],
+      [
+        "dewanTunkuCanselor",
+        295
+      ]
+    ],
+    "servedBy": "facultyEngineering",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Surau Perpustkaaan",
+    "lat": 3.1201,
+    "lng": 101.65415,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "umCentral",
+        224
+      ],
+      [
+        "dewanTunkuCanselor",
+        474
+      ],
+      [
+        "facultyEngineering",
+        485
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 4
+  },
+  {
+    "name": "Swarupa",
+    "lat": 3.13121,
+    "lng": 101.67058,
+    "kind": "fitness_centre",
+    "nearestStops": [
+      [
+        "shellSek17",
+        702
+      ],
+      [
+        "mrtPhileo",
+        755
+      ],
+      [
+        "kk10",
+        1067
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 12
+  },
+  {
+    "name": "T.J. Danaraj Medical Library",
+    "lat": 3.11433,
+    "lng": 101.65341,
+    "kind": "library",
+    "nearestStops": [
+      [
+        "internationalHouse",
+        253
+      ],
+      [
+        "bangsarSouth",
+        432
+      ],
+      [
+        "pasum",
+        521
+      ]
+    ],
+    "servedBy": "internationalHouse",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Taska Montessori Saya",
+    "lat": 3.1303,
+    "lng": 101.67026,
+    "kind": "school",
+    "nearestStops": [
+      [
+        "shellSek17",
+        600
+      ],
+      [
+        "mrtPhileo",
+        649
+      ],
+      [
+        "kk10",
+        979
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 10
+  },
+  {
+    "name": "Tenaga National Sports Complex",
+    "lat": 3.11815,
+    "lng": 101.67011,
+    "kind": "sports_centre",
+    "nearestStops": [
+      [
+        "mahsaAvenue",
+        520
+      ],
+      [
+        "kk13",
+        548
+      ],
+      [
+        "kk9",
+        734
+      ]
+    ],
+    "servedBy": "mahsaAvenue",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "Tennis Town Academy",
+    "lat": 3.12792,
+    "lng": 101.65951,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk8",
+        421
+      ],
+      [
+        "kk4",
+        467
+      ],
+      [
+        "kk10",
+        485
+      ]
+    ],
+    "servedBy": "kk8",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "The Cube @ Astar",
+    "lat": 3.11702,
+    "lng": 101.65985,
+    "kind": "library",
+    "nearestStops": [
+      [
+        "kk5",
+        247
+      ],
+      [
+        "kk12",
+        318
+      ],
+      [
+        "kk9",
+        416
+      ]
+    ],
+    "servedBy": "kk5",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "The Unit",
+    "lat": 3.13255,
+    "lng": 101.67184,
+    "kind": "fitness_centre",
+    "nearestStops": [
+      [
+        "shellSek17",
+        870
+      ],
+      [
+        "mrtPhileo",
+        952
+      ],
+      [
+        "kk10",
+        1270
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 15
+  },
+  {
+    "name": "Trinity Methodist Church",
+    "lat": 3.11104,
+    "lng": 101.65588,
+    "kind": "place_of_worship",
+    "nearestStops": [
+      [
+        "bangsarSouth",
+        357
+      ],
+      [
+        "kk12",
+        487
+      ],
+      [
+        "kk5",
+        619
+      ]
+    ],
+    "servedBy": "bangsarSouth",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "UM Arena",
+    "lat": 3.13095,
+    "lng": 101.65883,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "kk4",
+        526
+      ],
+      [
+        "kk3",
+        583
+      ],
+      [
+        "kk8",
+        749
+      ]
+    ],
+    "servedBy": "kk4",
+    "walkMinToStop": 9
+  },
+  {
+    "name": "UM Park",
+    "lat": 3.11905,
+    "lng": 101.66001,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        296
+      ],
+      [
+        "kk9",
+        408
+      ],
+      [
+        "kk5",
+        472
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 5
+  },
+  {
+    "name": "Universiti Islam Malaysia",
+    "lat": 3.1192,
+    "lng": 101.64188,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "pantaiPermai",
+        690
+      ],
+      [
+        "klGateway",
+        731
+      ],
+      [
+        "pasum",
+        872
+      ]
+    ],
+    "servedBy": "pantaiPermai",
+    "walkMinToStop": 12
+  },
+  {
+    "name": "Universiti Malaya",
+    "lat": 3.12431,
+    "lng": 101.65003,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "lrtUniversiti",
+        125
+      ],
+      [
+        "kk7",
+        334
+      ],
+      [
+        "ktmAngkasapuri",
+        391
+      ]
+    ],
+    "servedBy": "lrtUniversiti",
+    "walkMinToStop": 3
+  },
+  {
+    "name": "University of Malaya Graduate School of Business",
+    "lat": 3.11938,
+    "lng": 101.65326,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "umCentral",
+        347
+      ],
+      [
+        "ktmAngkasapuri",
+        415
+      ],
+      [
+        "internationalHouse",
+        513
+      ]
+    ],
+    "servedBy": "umCentral",
+    "walkMinToStop": 6
+  },
+  {
+    "name": "University Of Tsukuba, Malaysia",
+    "lat": 3.11672,
+    "lng": 101.66727,
+    "kind": "college",
+    "nearestStops": [
+      [
+        "kk13",
+        437
+      ],
+      [
+        "kk9",
+        438
+      ],
+      [
+        "mahsaAvenue",
+        485
+      ]
+    ],
+    "servedBy": "kk13",
+    "walkMinToStop": 8
+  },
+  {
+    "name": "Varsiti Green",
+    "lat": 3.12046,
+    "lng": 101.65909,
+    "kind": "pitch",
+    "nearestStops": [
+      [
+        "dewanTunkuCanselor",
+        112
+      ],
+      [
+        "facultyEngineering",
+        323
+      ],
+      [
+        "umCentral",
+        346
+      ]
+    ],
+    "servedBy": "dewanTunkuCanselor",
+    "walkMinToStop": 2
+  },
+  {
+    "name": "Water Heroes Swimming Academy",
+    "lat": 3.12308,
+    "lng": 101.67356,
+    "kind": "sports_centre",
+    "nearestStops": [
+      [
+        "shellSek17",
+        424
+      ],
+      [
+        "mrtPhileo",
+        698
+      ],
+      [
+        "mahsaAvenue",
+        827
+      ]
+    ],
+    "servedBy": "shellSek17",
+    "walkMinToStop": 7
+  },
+  {
+    "name": "Wisma R&D Universiti Malaya",
+    "lat": 3.11692,
+    "lng": 101.66698,
+    "kind": "university",
+    "nearestStops": [
+      [
+        "kk9",
+        401
+      ],
+      [
+        "mahsaAvenue",
+        457
+      ],
+      [
+        "kk13",
+        472
+      ]
+    ],
+    "servedBy": "kk9",
+    "walkMinToStop": 7
+  }
+]
