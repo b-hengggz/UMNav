@@ -663,3 +663,28 @@ button { font-family: inherit; }
   color: var(--text);
 }
 .arrive-toggle input { accent-color: var(--accent); }
+
+/* Map */
+.journey-card__map-btn {
+  margin-top: 10px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.journey-card__map-btn:active { background: var(--accent-light); }
+.map-panel { position: relative; }
+.map-panel__offline { margin: 8px 12px; }
+.map-marker {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+.leaflet-popup-content { color: #12315c; }

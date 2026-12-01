@@ -392,8 +392,33 @@ var UMApp = (function () {
       tl.appendChild(arrive);
 
       card.appendChild(tl);
+
+      var mapBtn = document.createElement("button");
+      mapBtn.type = "button";
+      mapBtn.className = "journey-card__map-btn";
+      mapBtn.textContent = "Show on map";
+      mapBtn.addEventListener("click", function () {
+        showJourneyOnMap(j);
+      });
+      card.appendChild(mapBtn);
+
       list.appendChild(card);
     });
+  }
+
+  function showJourneyOnMap(journey) {
+    var panel = $("map-panel");
+    if (typeof UMMap === "undefined" || !UMMap.isReady()) {
+      if (panel) {
+        panel.hidden = false;
+        var note = panel.querySelector(".map-panel__offline");
+        if (note) note.hidden = false;
+      }
+      return;
+    }
+    panel.hidden = false;
+    UMMap.showJourney(journey.legs);
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function planJourney(e) {
@@ -580,6 +605,7 @@ var UMApp = (function () {
     var back = $("back-btn");
     if (back) back.addEventListener("click", function () {
       $("results-panel").hidden = true;
+      $("map-panel").hidden = true;
       setBanner(null);
     });
 
