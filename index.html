@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Bum — UM Campus Bus Route Planner</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="">
+</head>
+<body>
+
+  <!-- Page 1: Get Started (shown when not "signed in") -->
+  <section id="page-onboarding" class="page page--onboarding" hidden>
+    <div class="onboarding__hero">
+      <div class="onboarding__logo">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21l-2-4M16 21l2-4M7.5 14.5h.01M16.5 14.5h.01"/></svg>
+      </div>
+      <h1 class="onboarding__title">Bum</h1>
+      <p class="onboarding__subtitle">Find the shortest way around campus.</p>
+    </div>
+    <div class="onboarding__bullets">
+      <div class="bullet">
+        <span class="bullet__icon">⏱</span>
+        <span>Ranked journeys with live ETAs</span>
+      </div>
+      <div class="bullet">
+        <span class="bullet__icon">🔁</span>
+        <span>Direct or one transfer via UM Central</span>
+      </div>
+      <div class="bullet">
+        <span class="bullet__icon">🚌</span>
+        <span>Weekend &amp; break RapidKL fallback</span>
+      </div>
+    </div>
+    <div class="onboarding__actions">
+      <button id="get-started-btn" class="btn btn--primary" type="button">
+        Get started
+      </button>
+      <button id="have-account-btn" class="btn btn--ghost" type="button">
+        Already have an account? Sign in
+      </button>
+    </div>
+  </section>
+
+  <!-- Page 2: Sign In (visual mock — zero-backend app) -->
+  <section id="page-signin" class="page page--signin" hidden>
+    <div class="signin__hero">
+      <div class="onboarding__logo onboarding__logo--small">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21l-2-4M16 21l2-4M7.5 14.5h.01M16.5 14.5h.01"/></svg>
+      </div>
+      <h1 class="signin__title">Welcome back</h1>
+      <p class="signin__subtitle">Sign in to plan your next trip.</p>
+    </div>
+    <form id="signin-form" class="signin__form" autocomplete="off">
+      <div class="field">
+        <label class="field__label" for="signin-email">Email</label>
+        <input id="signin-email" class="input" type="email"
+               placeholder="you@um.edu.my" required>
+      </div>
+      <div class="field">
+        <label class="field__label" for="signin-password">Password</label>
+        <input id="signin-password" class="input" type="password"
+               placeholder="••••••••" required>
+      </div>
+      <p id="signin-error" class="signin__error" hidden></p>
+      <button id="signin-btn" class="btn btn--primary" type="submit">
+        Sign in
+      </button>
+    </form>
+    <button id="signin-back-btn" class="btn btn--ghost" type="button">
+      ← Back
+    </button>
+  </section>
+
+  <!-- App (shown after "sign in" / get started) -->
+  <div id="app" class="app" hidden>
+
+    <header class="app-header">
+      <div class="app-header__brand">
+        <span class="app-header__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21l-2-4M16 21l2-4M7.5 14.5h.01M16.5 14.5h.01"/></svg>
+        </span>
+        <span class="app-header__name">Bum</span>
+      </div>
+      <span class="app-header__tag">UM students</span>
+    </header>
+
+    <!-- Service notice banner (break/weekend/fallback text comes from UM_ENGINE) -->
+    <div id="banner" class="banner banner--hidden" role="status" aria-live="polite"></div>
+
+    <main class="app-main">
+
+      <!-- Page 3: Plan trip -->
+      <section id="page-plan" class="page page--plan" hidden>
+        <h1 class="page-title">Your next stop?</h1>
+        <p class="page-subtitle">Find the shortest way around campus.</p>
+
+        <form id="search-form" class="card search-card" autocomplete="off">
+          <div class="search-row">
+            <span class="search-row__label">FROM</span>
+            <div class="stop-picker">
+              <input id="stop-from" class="stop-picker__input" type="text"
+                     placeholder="Current location" role="combobox"
+                     aria-expanded="false" aria-controls="stop-from-list">
+              <ul id="stop-from-list" class="stop-picker__list" role="listbox" hidden></ul>
+            </div>
+          </div>
+          <button id="swap-btn" class="swap-btn" type="button"
+                  aria-label="Swap start and destination">⇅</button>
+          <div class="search-row">
+            <span class="search-row__label">TO</span>
+            <div class="stop-picker">
+              <input id="stop-to" class="stop-picker__input" type="text"
+                     placeholder="Where do you want to go?" role="combobox"
+                     aria-expanded="false" aria-controls="stop-to-list">
+              <ul id="stop-to-list" class="stop-picker__list" role="listbox" hidden></ul>
+            </div>
+          </div>
+          <button id="plan-btn" class="btn btn--primary search-card__submit" type="submit" disabled>
+            Find shortest route
+          </button>
+        </form>
+
+        <div id="recent-searches" class="recent-searches" hidden>
+          <h2 class="section-title">Recent</h2>
+          <ul id="recent-searches-list" class="recent-searches__list"></ul>
+        </div>
+
+        <!-- Results (populated by app.js from UM_ENGINE) -->
+        <section id="results-panel" class="results-panel" hidden>
+          <button id="back-btn" class="back-btn" type="button">← New search</button>
+          <div id="results-list" class="results-list"></div>
+          <p id="no-route-msg" class="no-route-msg" hidden>
+            No route found between these stops.
+          </p>
+        </section>
+      </section>
+
+      <!-- Page 4: Bus routes -->
+      <section id="page-routes" class="page page--routes" hidden>
+        <h1 class="page-title">Bus routes</h1>
+        <p class="page-subtitle">Know your bus before you go.</p>
+
+        <div class="card routes-search">
+          <input id="routes-search-input" class="input input--search" type="text"
+                 placeholder="Search a bus or stop" aria-label="Search a bus or stop">
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title">Available services</h2>
+          <span class="section-tag">DEMO DATA</span>
+        </div>
+        <div id="routes-list" class="routes-list"></div>
+        <p class="disclaimer">Example routes only until UM_DATA lands.</p>
+      </section>
+
+      <!-- Page 5: Saved -->
+      <section id="page-saved" class="page page--saved" hidden>
+        <h1 class="page-title">Saved</h1>
+        <p class="page-subtitle">Your places, one tap away.</p>
+        <div id="saved-list" class="saved-list"></div>
+        <p id="saved-empty" class="disclaimer">Nothing saved yet — plan a trip and tap ⭐ to save it.</p>
+      </section>
+
+      <!-- Map panel (per-journey, shown on demand) -->
+      <section id="map-panel" class="panel map-panel" hidden>
+        <div id="map" class="map-canvas" role="application" aria-label="Route map"></div>
+      </section>
+    </main>
+
+    <!-- Bottom navigation -->
+    <nav class="bottom-nav" role="tablist" aria-label="App navigation">
+      <button id="nav-plan" class="bottom-nav__btn" type="button" role="tab" aria-selected="true">
+        <span class="bottom-nav__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+        </span>
+        <span class="bottom-nav__label">Plan trip</span>
+      </button>
+      <button id="nav-routes" class="bottom-nav__btn" type="button" role="tab" aria-selected="false">
+        <span class="bottom-nav__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16M8 21l-2-4M16 21l2-4M7.5 14.5h.01M16.5 14.5h.01"/></svg>
+        </span>
+        <span class="bottom-nav__label">Bus routes</span>
+      </button>
+      <button id="nav-saved" class="bottom-nav__btn" type="button" role="tab" aria-selected="false">
+        <span class="bottom-nav__icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4.5L6 21z"/></svg>
+        </span>
+        <span class="bottom-nav__label">Saved</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Demo time simulator (pitch-critical) -->
+  <div id="time-pill" class="time-pill" hidden>
+    <span id="time-pill-label" class="time-pill__label">Now</span>
+    <select id="time-pill-select" class="time-pill__select" aria-label="Simulated time">
+      <option value="now">Now</option>
+      <option value="tue-0815">Tue 8:15 AM</option>
+      <option value="fri-1300">Fri 1:00 PM</option>
+      <option value="sun">Sunday</option>
+    </select>
+  </div>
+
+  <!-- Contract load order: data → engine → map → app (CONTRACT.md §3) -->
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
