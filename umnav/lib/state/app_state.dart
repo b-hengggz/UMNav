@@ -1,0 +1,123 @@
+// Shared app state — search inputs, demo clock, results, recents and saved
+// trips. UI recomputes nothing: results come straight from Planner.plan
+// (contract §3). Screens rebuild by listening to this notifier.
+
+import 'package:material_ui/material_ui.dart';
+import '../data/stops.dart';
+import '../engine/planner.dart';
+
+class DemoPreset {
+  final String label;
+  final DateTime? time; // null = use the real clock
+  const DemoPreset(this.label, this.time);
+}
+
+/// A FROM → TO pair, used for recent searches and saved trips.
+class TripPair {
+  final String fromId;
+  final String toId;
+  const TripPair(this.fromId, this.toId);
+
+  String get label =>
+      '${stops[fromId]?.name ?? fromId} → ${stops[toId]?.name ?? toId}';
+
+  @override
+  bool operator ==(Object other) =>
+      other is TripPair && other.fromId == fromId && other.toId == toId;
+  @override
+  int get hashCode => Object.hash(fromId, toId);
+}
+
+/// Demo time simulator presets (pitch-critical), same as the web pill.
+List<DemoPreset> demoPresets([DateTime? now]) {
+  now ??= DateTime.now();
+  DateTime next(int weekday, int hour, int minute) {
+    final d = DateTime(now!.year, now.month, now.day, hour, minute);
+    return d.add(Duration(days: (weekday - d.weekday + 7) % 7));
+  }
+
+  return [
+    const DemoPreset('Now', null),
+    DemoPreset('Tue 8:15 AM', next(DateTime.tuesday, 8, 15)),
+    DemoPreset('Fri 1:00 PM', next(DateTime.friday, 13, 0)),
+    DemoPreset('Sunday', next(DateTime.sunday, 13, 0)),
+  ];
+}
+
+class AppState extends ChangeNotifier {
+  bool signedIn = false;
+
+  String? fromId;
+  String? toId;
+  DateTime? arriveBy; // engine supports it; the Figma screens don't expose it
+  DemoPreset demo = const DemoPreset('Now', null);
+
+  /// null = no search run yet (results panel hidden).
+  List<Journey>? results;
+  String? banner;
+
+  final List<TripPair> recent = [];
+  final List<TripPair> saved = [];
+
+  DateTime get when => demo.time ?? DateTime.now();
+  bool get canSearch => fromId != null && toId != null;
+
+  void signIn() {
+    signedIn = true;
+    notifyListeners();
+  }
+
+  void setFrom(String? id) {
+    fromId = id;
+    notifyListeners();
+  }
+
+  void setTo(String? id) {
+    toId = id;
+    notifyListeners();
+  }
+
+  void swap() {
+    final f = fromId;
+    fromId = toId;
+    toId = f;
+    notifyListeners();
+  }
+
+  void setDemo(DemoPreset preset) {
+    demo = preset;
+    if (results != null) search(); // keep results in step with the clock
+    notifyListeners();
+  }
+
+  void search() {
+    if (!canSearch) return;
+    results = Planner.plan(fromId!, toId!, when, arriveBy: arriveBy);
+    banner = results!.isNotEmpty ? results!.first.notice : null;
+    final pair = TripPair(fromId!, toId!);
+    recent
+      ..remove(pair)
+      ..insert(0, pair);
+    if (recent.length > 3) recent.removeLast();
+    notifyListeners();
+  }
+
+  void clearResults() {
+    results = null;
+    banner = null;
+    notifyListeners();
+  }
+
+  void usePair(TripPair p) {
+    fromId = p.fromId;
+    toId = p.toId;
+    search();
+  }
+
+  bool isSaved(TripPair p) => saved.contains(p);
+
+  void toggleSaved(TripPair p) {
+    if (!saved.remove(p)) saved.insert(0, p);
+    notifyListeners();
+  }
+}
