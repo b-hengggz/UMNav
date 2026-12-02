@@ -95,8 +95,25 @@ class JourneyStopMark {
   const JourneyStopMark(this.number, this.stopId, this.color);
 }
 
+/// Footpath points for the walks at each end of a journey (start walk
+/// first), each at least two points.
+List<List<LatLng>> walkLines(Journey j) => [
+  for (final w in [j.walkFrom, j.walkTo])
+    if (w != null && w.path.length >= 4)
+      [
+        for (var i = 0; i + 1 < w.path.length; i += 2)
+          LatLng(w.path[i], w.path[i + 1]),
+      ],
+];
+
+/// Colour of walk lines and of the start/end place markers.
+const walkColor = Color(0xFF5B6B80);
+
 List<JourneyStopMark> journeyStopMarks(Journey j) {
   final marks = <JourneyStopMark>[];
+  if (j.walkFrom case final w?) {
+    marks.add(JourneyStopMark(1, w.fromId, walkColor));
+  }
   for (final leg in j.legs) {
     final board = leg.boardStop;
     if (board != null) {
@@ -114,6 +131,10 @@ List<JourneyStopMark> journeyStopMarks(Journey j) {
         _routeColor(last.route),
       ),
     );
+  }
+  if (j.walkTo case final w?) {
+    if (j.legs.isEmpty) marks.add(JourneyStopMark(1, w.fromId, walkColor));
+    marks.add(JourneyStopMark(marks.length + 1, w.toId, walkColor));
   }
   return marks;
 }
@@ -194,12 +215,19 @@ class _JourneyMapState extends State<JourneyMap> {
             color: _routeColor(leg.route).withValues(alpha: 0.85),
             strokeWidth: 5,
           ),
+      for (final pts in walkLines(j))
+        Polyline(
+          points: pts,
+          color: walkColor,
+          strokeWidth: 4,
+          pattern: StrokePattern.dotted(),
+        ),
     ];
     final marks = journeyStopMarks(j);
     final allPoints = [
       for (final l in lines) ...l.points,
       for (final m in marks)
-        if (stops[m.stopId] case final s?) LatLng(s.lat, s.lng),
+        if (Planner.coords(m.stopId) case final s?) LatLng(s.$1, s.$2),
     ];
 
     if (_tiles && map3dSupported && !_map3dFailed) {
@@ -255,9 +283,9 @@ class _JourneyMapState extends State<JourneyMap> {
               MarkerLayer(
                 markers: [
                   for (final m in marks)
-                    if (stops[m.stopId] case final s?)
+                    if (Planner.coords(m.stopId) case final s?)
                       Marker(
-                        point: LatLng(s.lat, s.lng),
+                        point: LatLng(s.$1, s.$2),
                         width: 26,
                         height: 26,
                         child: _StopMarker(mark: m),

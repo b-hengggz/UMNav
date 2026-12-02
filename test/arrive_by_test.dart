@@ -31,7 +31,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).at(1), 'Engin');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Faculty of Engineering').last);
+    // the bus stop is listed ahead of the faculty building (a place)
+    await tester.tap(find.text('Faculty of Engineering').first);
     await tester.pumpAndSettle();
 
     // Leave now is the default; switching suggests the next whole hour,
@@ -57,22 +58,26 @@ void main() {
     // Expected answer straight from the engine, on the preset's Tuesday.
     final tue = demoPresets()[1].time!;
     final by = DateTime(tue.year, tue.month, tue.day, 9, 0);
-    final expected = Planner.plan(
+    final expected = Planner.planTrip(
       'kk3',
       'facultyEngineering',
       tue,
       arriveBy: by,
     );
     expect(expected, hasLength(1));
-    final first = expected.single.legs.first;
-    final last = expected.single.legs.last;
-    final arrive = last.startTime.add(Duration(minutes: last.rideMin));
+    final j = expected.single;
+    final leave = j.walkFrom?.startTime ??
+        (j.legs.isEmpty ? j.walkTo!.startTime : j.legs.first.startTime);
+    final w = j.walkTo;
+    final arrive = w != null
+        ? w.startTime.add(Duration(minutes: w.minutes))
+        : j.legs.last.startTime.add(Duration(minutes: j.legs.last.rideMin));
     expect(arrive.isAfter(by), isFalse);
-    expect(first.startTime.day, by.day);
+    expect(leave.day, by.day);
 
     expect(find.text('Latest departure'), findsOneWidget);
-    expect(find.text('Leave by ${clockOf(first.startTime)}'), findsOneWidget);
-    expect(find.text(clockOf(first.startTime)), findsWidgets); // leg row
+    expect(find.text('Leave by ${clockOf(leave)}'), findsOneWidget);
+    expect(find.text(clockOf(leave)), findsWidgets); // first timeline row
     expect(find.text(clockOf(arrive)), findsOneWidget); // Arrive row
     expect(find.text('Arrive Faculty of Engineering'), findsOneWidget);
 

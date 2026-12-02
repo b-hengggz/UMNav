@@ -37,12 +37,24 @@ class JourneyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final transfers = journey.legs.length - 1;
     final last = journey.legs.isEmpty ? null : journey.legs.last;
-    final arrival = last?.startTime.add(Duration(minutes: last.rideMin));
-    final departure =
-        journey.legs.isEmpty ? null : journey.legs.first.startTime;
-    final transferText = transfers <= 0
-        ? 'No transfers'
-        : '$transfers transfer${transfers > 1 ? 's' : ''}';
+    final walkTo = journey.walkTo;
+    final walkFrom = journey.walkFrom;
+    final arrival = walkTo != null
+        ? walkTo.startTime.add(Duration(minutes: walkTo.minutes))
+        : last?.startTime.add(Duration(minutes: last.rideMin));
+    final departure = walkFrom?.startTime ??
+        (journey.legs.isEmpty
+            ? walkTo?.startTime
+            : journey.legs.first.startTime);
+    final walkMin = (walkFrom?.minutes ?? 0) + (walkTo?.minutes ?? 0);
+    final transferText = journey.legs.isEmpty
+        ? 'Walk only'
+        : [
+            transfers <= 0
+                ? 'No transfers'
+                : '$transfers transfer${transfers > 1 ? 's' : ''}',
+            if (walkMin > 0) '$walkMin min walk',
+          ].join(' · ');
 
     return AppCard(
       child: Column(
@@ -61,7 +73,12 @@ class JourneyCard extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                       color: AppColors.accent)),
               const Spacer(),
-              Text(journey.fallback ? 'RAPIDKL FALLBACK' : 'UM SHUTTLE',
+              Text(
+                  journey.legs.isEmpty
+                      ? 'WALK'
+                      : journey.fallback
+                          ? 'RAPIDKL FALLBACK'
+                          : 'UM SHUTTLE',
                   style: TextStyle(
                       fontSize: 11,
                       letterSpacing: 0.6,
@@ -122,8 +139,10 @@ class JourneyCard extends StatelessWidget {
               ],
             ),
           const SizedBox(height: 10),
+          if (walkFrom != null) WalkRow(walk: walkFrom),
           for (var i = 0; i < journey.legs.length; i++)
             _LegRow(leg: journey.legs[i]),
+          if (walkTo != null) WalkRow(walk: walkTo),
           _TimelineRow(
             time: arrival == null ? '' : clockOf(arrival),
             marker: const Icon(Icons.flag_rounded,
@@ -159,6 +178,55 @@ class JourneyCard extends StatelessWidget {
   }
 }
 
+/// A walk in the timeline: "Walk 6 min to KK1 bus stop", with the
+/// turn-by-turn steps behind a tap.
+class WalkRow extends StatefulWidget {
+  final Walk walk;
+  const WalkRow({super.key, required this.walk});
+
+  @override
+  State<WalkRow> createState() => _WalkRowState();
+}
+
+class _WalkRowState extends State<WalkRow> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final w = widget.walk;
+    final steps = w.steps;
+    return InkWell(
+      onTap: steps.length > 1 ? () => setState(() => _open = !_open) : null,
+      child: _TimelineRow(
+        time: clockOf(w.startTime),
+        marker: const SizedBox(
+          width: 42,
+          height: 26,
+          child: Icon(Icons.directions_walk_rounded,
+              size: 22, color: AppColors.navy),
+        ),
+        title: 'Walk ${w.minutes} min to ${_stopName(w.toId)}',
+        detail: [
+          '${w.metres} m${w.estimated ? ' (approx.)' : ''}',
+          if (steps.length > 1) _open ? 'Hide directions' : 'Show directions',
+        ].join(' · '),
+        extra: _open
+            ? [
+                for (final st in steps)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 3),
+                    child: Text('• $st',
+                        style: const TextStyle(
+                            fontSize: 12.5, color: AppColors.navy)),
+                  ),
+              ]
+            : const [],
+        connector: true,
+      ),
+    );
+  }
+}
+
 class _LegRow extends StatelessWidget {
   final Leg leg;
   const _LegRow({required this.leg});
@@ -182,11 +250,13 @@ class _TimelineRow extends StatelessWidget {
   final String? detail;
   final Color titleColor;
   final bool connector;
+  final List<Widget> extra;
   const _TimelineRow({
     required this.time,
     required this.marker,
     required this.title,
     this.detail,
+    this.extra = const [],
     this.titleColor = AppColors.navy,
     required this.connector,
   });
@@ -241,6 +311,7 @@ class _TimelineRow extends StatelessWidget {
                         style: const TextStyle(
                             fontSize: 12.5, color: AppColors.textDim)),
                   ],
+                  ...extra,
                 ],
               ),
             ),

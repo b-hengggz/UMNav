@@ -15,7 +15,7 @@ import 'package:latlong2/latlong.dart' as ll;
 import 'package:maplibre_gl/maplibre_gl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../data/stops.dart';
+import '../engine/planner.dart';
 import 'journey_map.dart' show JourneyStopMark;
 import 'theme.dart';
 
@@ -193,7 +193,7 @@ class _JourneyMap3dState extends State<JourneyMap3d>
   List<ll.LatLng> get _allPoints => [
     for (final l in widget.legs) ...l.points,
     for (final m in widget.marks)
-      if (stops[m.stopId] case final s?) ll.LatLng(s.lat, s.lng),
+      if (Planner.coords(m.stopId) case final s?) ll.LatLng(s.$1, s.$2),
   ];
 
   Map<String, dynamic> _lineFeature(List<ll.LatLng> pts) => {
@@ -257,13 +257,13 @@ class _JourneyMap3dState extends State<JourneyMap3d>
       'type': 'FeatureCollection',
       'features': [
         for (final m in widget.marks)
-          if (stops[m.stopId] case final s?)
+          if (Planner.coords(m.stopId) case final s?)
             {
               'type': 'Feature',
               'properties': {'n': '${m.number}', 'color': _hex(m.color)},
               'geometry': {
                 'type': 'Point',
-                'coordinates': [s.lng, s.lat],
+                'coordinates': [s.$2, s.$1],
               },
             },
       ],

@@ -24,7 +24,7 @@ class UmRules {
 
 const shuttleRoutes = <BusRoute>[
   BusRoute('AB', 'Route AB (Clockwise)', true,
-      ['umCentral', 'kk3', 'kk4', 'kk7', 'kk8', 'kk10', 'kk5', 'kk12', 'umCentral'],
+      ['umCentral', 'kk3', 'kk4', 'kk7', 'kk8', 'kk10', 'kk5', 'kk12', 'kk1', 'umCentral'],
       30, '07:30', '22:00', '#e63946'),
   BusRoute('BA', 'Route BA (Anti-clockwise)', true,
       ['umCentral', 'kk5', 'kk12', 'kk8', 'kk10', 'kk3', 'kk4', 'kk7', 'facultyEngineering', 'umCentral'],
