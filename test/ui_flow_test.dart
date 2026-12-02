@@ -66,17 +66,14 @@ void main() {
     expect(shuttleRoutes.length + feederRoutes.length, greaterThan(0));
   });
 
-  testWidgets('sign-in mock asks for both fields', (tester) async {
+  testWidgets('no sign-in gate — Get started enters the app directly',
+      (tester) async {
     // Default 800x600 test screen: onboarding must scroll, not overflow.
     await tester.pumpWidget(const UmNavApp());
-    await tester.ensureVisible(find.text('Already have an account? Sign in'));
+    // The sign-in link and mock form are gone (dropped for the hackathon demo).
+    expect(find.text('Already have an account? Sign in'), findsNothing);
+    await tester.tap(find.text('Get started'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Already have an account? Sign in'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Sign in'));
-    await tester.tap(find.text('Sign in'));
-    await tester.pump();
-    expect(find.text('Enter your email and password to continue.'),
-        findsOneWidget);
+    expect(find.text('Your next stop?'), findsOneWidget);
   });
 }
