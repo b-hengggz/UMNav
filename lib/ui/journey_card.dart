@@ -75,22 +75,6 @@ class JourneyCard extends StatelessWidget {
                       color: AppColors.accent),
                   overflow: TextOverflow.ellipsis),
               ),
-              const SizedBox(width: 8),
-              const Spacer(),
-              Text(
-                  journey.legs.isEmpty
-                      ? 'WALK'
-                      : journey.fallback
-                          ? 'RAPIDKL FALLBACK'
-                          : 'UM SHUTTLE',
-                  style: TextStyle(
-                      fontSize: 11,
-                      letterSpacing: 0.6,
-                      fontWeight:
-                          journey.fallback ? FontWeight.w700 : FontWeight.w400,
-                      color: journey.fallback
-                          ? AppColors.accent
-                          : AppColors.textDim)),
             ],
           ),
           const SizedBox(height: 4),
@@ -155,7 +139,6 @@ class JourneyCard extends StatelessWidget {
             titleColor: AppColors.accent,
             connector: false,
           ),
-          const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(
@@ -203,12 +186,8 @@ class _WalkRowState extends State<WalkRow> {
       onTap: steps.length > 1 ? () => setState(() => _open = !_open) : null,
       child: _TimelineRow(
         time: clockOf(w.startTime),
-        marker: const SizedBox(
-          width: 42,
-          height: 26,
-          child: Icon(Icons.directions_walk_rounded,
-              size: 22, color: AppColors.navy),
-        ),
+        marker: const Icon(Icons.directions_walk_rounded,
+            size: 22, color: AppColors.navy),
         title: 'Walk ${w.minutes} min to ${_stopName(w.toId)}',
         detail: '${w.metres} m${steps.length > 1 ? (_open ? ' · Hide directions' : ' · Directions') : ''}',
         extra: _open
@@ -264,6 +243,10 @@ class _TimelineRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Marker column: every marker (route badge, walk icon, flag) centers on
+    // one axis; the connector line drops from that same center so badges,
+    // icon and flag all align vertically. Wide enough for a one-line "T789".
+    const markerColumn = 64.0;
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -280,21 +263,23 @@ class _TimelineRow extends StatelessWidget {
             ),
           ),
           SizedBox(
-            width: 52,
+            width: markerColumn,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 marker,
                 if (connector)
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.only(left: 20, top: 4),
-                      child: Container(width: 2, color: AppColors.border),
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Center(
+                        child: Container(width: 2, color: AppColors.border),
+                      ),
                     ),
                   ),
               ],
             ),
           ),
+          const SizedBox(width: 10),
           Expanded(
             child: Padding(
               padding: EdgeInsets.only(top: 5, bottom: connector ? 12 : 0),
