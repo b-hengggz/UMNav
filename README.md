@@ -6,6 +6,16 @@ UM shuttles run Mon–Fri and pause 12:30–14:30 for lunch and prayers. During 
 
 No backend and no API keys: stops, routes and rules ship inside the app.
 
+## Download the app
+
+Grab the latest Android APK from [the Releases page](https://github.com/b-hengggz/UMNav/releases/latest):
+
+1. Download `UMNav-<version>.apk` to your phone.
+2. Tap the APK and allow "install unknown apps" for your browser/file manager when Android asks.
+3. Open the APK to install, then launch **umnav**.
+
+The release build is signed with the debug key, so it installs without any setup. Internet is only needed for the 3D map tiles; the offline campus map works without it.
+
 ## Run it
 
 Needs the Flutter SDK (stable, Dart ≥ 3.14).
