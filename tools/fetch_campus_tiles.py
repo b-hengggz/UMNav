@@ -27,7 +27,7 @@ OUT = ROOT / "lib" / "data" / "bundled_tiles.dart"
 
 URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 # south, west, north, east: every stop plus a margin
-BBOX = (3.104, 101.638, 3.136, 101.675)
+BBOX = (3.104, 101.630, 3.136, 101.675)
 ZOOMS = range(13, 17)  # 13..16; the journey map fits to at most zoom 16
 
 
