@@ -6,9 +6,7 @@ import '../widgets.dart';
 
 class OnboardingScreen extends StatelessWidget {
   final VoidCallback onGetStarted;
-  final VoidCallback onSignIn;
-  const OnboardingScreen(
-      {super.key, required this.onGetStarted, required this.onSignIn});
+  const OnboardingScreen({super.key, required this.onGetStarted});
 
   @override
   Widget build(BuildContext context) {
@@ -51,9 +49,6 @@ class OnboardingScreen extends StatelessWidget {
           const SizedBox(height: 32),
           const Spacer(),
           PrimaryButton(label: 'Get started', onPressed: onGetStarted),
-          const SizedBox(height: 4),
-          GhostButton(
-              label: 'Already have an account? Sign in', onPressed: onSignIn),
         ],
       ),
     );
