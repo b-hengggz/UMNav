@@ -27,7 +27,6 @@ class _AppShellState extends State<AppShell> {
     return Column(
       children: [
         const _Header(),
-        if (_tab == 0 && st.banner != null) _Banner(text: st.banner!),
         Expanded(
           child: Stack(
             children: [
@@ -86,39 +85,6 @@ class _Header extends StatelessWidget {
                       fontWeight: FontWeight.w700)),
             ),
           ],
-        ),
-      );
-}
-
-/// Amber service-notice banner (web: .banner). Text comes from the engine.
-class _Banner extends StatelessWidget {
-  final String text;
-  const _Banner({required this.text});
-
-  @override
-  Widget build(BuildContext context) => Container(
-        margin: const EdgeInsets.fromLTRB(AppSizes.gap, AppSizes.gap, AppSizes.gap, 0),
-        decoration: BoxDecoration(
-          color: AppColors.bannerBg,
-          borderRadius: BorderRadius.circular(AppSizes.radiusSm),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Container(width: 4, color: AppColors.bannerEdge),
-              Expanded(
-                child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  child: Text(text,
-                      style: const TextStyle(
-                          color: AppColors.bannerText, fontSize: 14.5)),
-                ),
-              ),
-            ],
-          ),
         ),
       );
 }

@@ -176,7 +176,8 @@ class FieldLabel extends StatelessWidget {
 }
 
 /// Coloured route badge (.journey-leg__badge). Colour comes from the data.
-/// RapidKL feeders get a dashed-style outline ring to stand apart.
+/// RapidKL feeders get a thin outline ring to stand apart. The text never
+/// wraps ("T789" stays on one line) and the marker column is sized to fit.
 class RouteBadge extends StatelessWidget {
   final String routeId;
   const RouteBadge(this.routeId, {super.key});
@@ -187,13 +188,13 @@ class RouteBadge extends StatelessWidget {
     final color = route == null ? AppColors.accent : hexColor(route.color);
     final feeder = feederRoutes.any((r) => r.id == routeId);
     final badge = Container(
-      constraints: const BoxConstraints(minWidth: 40),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(8),
       ),
       child: Text(routeId,
+          maxLines: 1,
           textAlign: TextAlign.center,
           style: const TextStyle(
               color: Colors.white,
@@ -205,8 +206,8 @@ class RouteBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.accent, width: 2),
-        borderRadius: BorderRadius.circular(11),
+        border: Border.all(color: AppColors.accent, width: 1.5),
+        borderRadius: BorderRadius.circular(10),
       ),
       child: badge,
     );
