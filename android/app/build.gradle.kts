@@ -33,6 +33,7 @@ android {
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
+            // TODO: set up a real keystore via repo secrets (KEYSTORE_BASE64 etc.) before Play upload.
             signingConfig = signingConfigs.getByName("debug")
         }
     }
