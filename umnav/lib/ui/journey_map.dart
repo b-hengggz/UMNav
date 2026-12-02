@@ -4,6 +4,8 @@
 // Lines follow the roads using shapes baked into data/road_shapes.dart
 // (tools/fetch_road_shapes.py), so they need no network; a stop pair with
 // no shape is drawn straight.
+// On Android, iOS and web the map is the animated 3D one in
+// journey_map_3d.dart; this flat OpenStreetMap map is the fallback.
 // Campus tiles are bundled with the app (ui/campus_tiles.dart), so the street
 // map shows offline too. If other tiles fail to load, the lines and markers
 // still show, with a note under the map.
@@ -17,6 +19,7 @@ import '../data/stop_labels.dart';
 import '../data/stops.dart';
 import '../engine/planner.dart';
 import 'campus_tiles.dart';
+import 'journey_map_3d.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -175,6 +178,7 @@ class JourneyMap extends StatefulWidget {
 
 class _JourneyMapState extends State<JourneyMap> {
   bool _offline = false;
+  bool _map3dFailed = false;
   final _tileProvider = CampusTileProvider();
 
   bool get _tiles => widget.showTiles ?? JourneyMap.tilesEnabled;
@@ -197,6 +201,21 @@ class _JourneyMapState extends State<JourneyMap> {
       for (final m in marks)
         if (stops[m.stopId] case final s?) LatLng(s.lat, s.lng),
     ];
+
+    if (_tiles && map3dSupported && !_map3dFailed) {
+      return Column(
+        children: [
+          Expanded(
+            child: JourneyMap3d(
+              legs: [for (final l in lines) MapLeg(l.points, l.color)],
+              marks: marks,
+              onFailed: () => setState(() => _map3dFailed = true),
+            ),
+          ),
+          _Legend(marks: marks),
+        ],
+      );
+    }
 
     final fit = allPoints.length >= 2
         ? CameraFit.coordinates(
