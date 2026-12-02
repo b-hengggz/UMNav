@@ -18,6 +18,10 @@ class JourneyCard extends StatelessWidget {
   final String toId;
   final bool saved;
   final VoidCallback onToggleSave;
+
+  /// Arrive-by result: headline the latest departure ("Leave by 8:30 AM")
+  /// instead of the trip length.
+  final bool leaveBy;
   const JourneyCard({
     super.key,
     required this.journey,
@@ -26,6 +30,7 @@ class JourneyCard extends StatelessWidget {
     required this.toId,
     required this.saved,
     required this.onToggleSave,
+    this.leaveBy = false,
   });
 
   @override
@@ -33,6 +38,11 @@ class JourneyCard extends StatelessWidget {
     final transfers = journey.legs.length - 1;
     final last = journey.legs.isEmpty ? null : journey.legs.last;
     final arrival = last?.startTime.add(Duration(minutes: last.rideMin));
+    final departure =
+        journey.legs.isEmpty ? null : journey.legs.first.startTime;
+    final transferText = transfers <= 0
+        ? 'No transfers'
+        : '$transfers transfer${transfers > 1 ? 's' : ''}';
 
     return AppCard(
       child: Column(
@@ -40,7 +50,12 @@ class JourneyCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(rank == 0 ? 'Shortest route' : 'Alternative ${rank + 1}',
+              Text(
+                  leaveBy
+                      ? 'Latest departure'
+                      : rank == 0
+                          ? 'Shortest route'
+                          : 'Alternative ${rank + 1}',
                   style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -77,27 +92,35 @@ class JourneyCard extends StatelessWidget {
               ),
             ],
           ),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.baseline,
-            textBaseline: TextBaseline.alphabetic,
-            children: [
-              Text('${journey.totalMin} min',
-                  style: const TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.navy)),
-              const SizedBox(width: 10),
-              Flexible(
-                child: Text(
-                    transfers <= 0
-                        ? 'No transfers'
-                        : '$transfers transfer${transfers > 1 ? 's' : ''}',
-                    overflow: TextOverflow.ellipsis,
+          if (leaveBy && departure != null) ...[
+            // "Leave by 8:30 AM" is too wide to share a line at 375px.
+            Text('Leave by ${clockOf(departure)}',
+                style: const TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w800,
+                    color: AppColors.navy)),
+            Text('${journey.totalMin} min · $transferText',
+                style:
+                    const TextStyle(fontSize: 13.5, color: AppColors.textDim)),
+          ] else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: [
+                Text('${journey.totalMin} min',
                     style: const TextStyle(
-                        fontSize: 13.5, color: AppColors.textDim)),
-              ),
-            ],
-          ),
+                        fontSize: 32,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.navy)),
+                const SizedBox(width: 10),
+                Flexible(
+                  child: Text(transferText,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                          fontSize: 13.5, color: AppColors.textDim)),
+                ),
+              ],
+            ),
           const SizedBox(height: 10),
           for (var i = 0; i < journey.legs.length; i++)
             _LegRow(leg: journey.legs[i]),

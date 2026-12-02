@@ -90,6 +90,7 @@ class _PlanScreenState extends State<PlanScreen> {
                 rank: i,
                 fromId: st.fromId!,
                 toId: st.toId!,
+                leaveBy: st.arriveByTime != null,
                 saved: st.isSaved(TripPair(st.fromId!, st.toId!)),
                 onToggleSave: () =>
                     st.toggleSaved(TripPair(st.fromId!, st.toId!)),
@@ -144,6 +145,8 @@ class _PlanScreenState extends State<PlanScreen> {
                   onChanged: st.setTo)),
               down: false),
           const SizedBox(height: AppSizes.gap),
+          _timeRow(),
+          const SizedBox(height: AppSizes.gap),
           PrimaryButton(
             label: 'Find shortest route',
             onPressed: st.canSearch ? st.search : null,
@@ -151,6 +154,69 @@ class _PlanScreenState extends State<PlanScreen> {
         ],
       ),
     );
+  }
+
+  static const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+  /// "Leave now / Arrive by" toggle; in arrive-by mode a time chip opens the
+  /// time picker. The time lands on the demo clock's day (see AppState).
+  Widget _timeRow() {
+    final by = st.arriveBy;
+    return Row(
+      children: [
+        SegmentedButton<bool>(
+          showSelectedIcon: false,
+          segments: const [
+            ButtonSegment(value: false, label: Text('Leave now')),
+            ButtonSegment(value: true, label: Text('Arrive by')),
+          ],
+          selected: {by != null},
+          onSelectionChanged: (s) =>
+              st.setArriveBy(s.first ? st.defaultArriveBy : null),
+          style: SegmentedButton.styleFrom(
+            visualDensity: VisualDensity.compact,
+            foregroundColor: AppColors.textDim,
+            selectedForegroundColor: AppColors.accent,
+            selectedBackgroundColor: AppColors.accentLight,
+            side: const BorderSide(color: AppColors.border),
+            textStyle:
+                const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+          ),
+        ),
+        const SizedBox(width: 8),
+        if (by != null)
+          Expanded(
+            child: OutlinedButton.icon(
+              key: const Key('arriveByTime'),
+              onPressed: _pickTime,
+              icon: const Icon(Icons.schedule, size: 18),
+              label: Text('${_weekdays[by.weekday - 1]} ${clockOf(by)}',
+                  overflow: TextOverflow.ellipsis),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.navy,
+                side: const BorderSide(color: AppColors.border),
+                visualDensity: VisualDensity.compact,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppSizes.radiusSm)),
+                textStyle: const TextStyle(
+                    fontSize: 13.5, fontWeight: FontWeight.w700),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Future<void> _pickTime() async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: st.arriveByTime ?? st.defaultArriveBy,
+      helpText: 'Arrive by',
+    );
+    // Closing the dialog hands focus back to the last stop field, which
+    // would reopen its suggestion list over this row.
+    FocusManager.instance.primaryFocus?.unfocus();
+    if (picked != null && mounted) st.setArriveBy(picked);
   }
 
   Widget _row(String label, Widget field) => Row(

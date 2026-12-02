@@ -1,0 +1,103 @@
+// Arrive-by on the Plan screen: "reach Faculty of Engineering by 9:00 AM" on
+// the Tue 8:15 AM demo preset shows the latest departure with clock times.
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:umnav/engine/planner.dart';
+import 'package:umnav/main.dart';
+import 'package:umnav/state/app_state.dart';
+import 'package:umnav/ui/theme.dart';
+
+void main() {
+  testWidgets('arrive by 9:00 AM on Tue preset → Leave by headline', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(375, 860);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(const UmNavApp());
+    await tester.tap(find.text('Get started'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Now'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tue 8:15 AM').last);
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField).at(0), 'KK3');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('KK3').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).at(1), 'Engin');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Faculty of Engineering').last);
+    await tester.pumpAndSettle();
+
+    // Leave now is the default; switching suggests the next whole hour,
+    // on the preset's day.
+    expect(find.byKey(const Key('arriveByTime')), findsNothing);
+    await tester.tap(find.text('Arrive by'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tue 9:00 AM'), findsOneWidget);
+
+    // The chip opens the time picker; confirming keeps 9:00.
+    await tester.tap(find.byKey(const Key('arriveByTime')));
+    await tester.pumpAndSettle();
+    expect(find.byType(TimePickerDialog), findsOneWidget);
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tue 9:00 AM'), findsOneWidget);
+
+    await tester.tap(find.text('Find shortest route'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Latest departure'));
+    await tester.pumpAndSettle();
+
+    // Expected answer straight from the engine, on the preset's Tuesday.
+    final tue = demoPresets()[1].time!;
+    final by = DateTime(tue.year, tue.month, tue.day, 9, 0);
+    final expected = Planner.plan(
+      'kk3',
+      'facultyEngineering',
+      tue,
+      arriveBy: by,
+    );
+    expect(expected, hasLength(1));
+    final first = expected.single.legs.first;
+    final last = expected.single.legs.last;
+    final arrive = last.startTime.add(Duration(minutes: last.rideMin));
+    expect(arrive.isAfter(by), isFalse);
+    expect(first.startTime.day, by.day);
+
+    expect(find.text('Latest departure'), findsOneWidget);
+    expect(find.text('Leave by ${clockOf(first.startTime)}'), findsOneWidget);
+    expect(find.text(clockOf(first.startTime)), findsWidgets); // leg row
+    expect(find.text(clockOf(arrive)), findsOneWidget); // Arrive row
+    expect(find.text('Arrive Faculty of Engineering'), findsOneWidget);
+
+    // Back to Leave now: the usual trip-length headline returns.
+    await tester.ensureVisible(find.text('Leave now'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Leave now'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Leave by'), findsNothing);
+    expect(find.text('Shortest route'), findsOneWidget);
+  });
+
+  test('arrive-by time lands on the demo preset day', () {
+    final s = AppState();
+    final tue = demoPresets()[1];
+    s.setDemo(tue);
+    s.setArriveBy(const TimeOfDay(hour: 9, minute: 0));
+    expect(
+      s.arriveBy,
+      DateTime(tue.time!.year, tue.time!.month, tue.time!.day, 9, 0),
+    );
+    // Even an earlier time stays on the preset's day.
+    s.setArriveBy(const TimeOfDay(hour: 7, minute: 10));
+    expect(s.arriveBy!.day, tue.time!.day);
+    s.setArriveBy(null);
+    expect(s.arriveBy, isNull);
+  });
+}
