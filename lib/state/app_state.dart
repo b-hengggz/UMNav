@@ -92,12 +92,16 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Changing an end drops results for the old trip: the Plan page shows
+  // results only for a complete FROM/TO pair.
   void setFrom(String? id) {
+    if (id != fromId) results = banner = null;
     fromId = id;
     notifyListeners();
   }
 
   void setTo(String? id) {
+    if (id != toId) results = banner = null;
     toId = id;
     notifyListeners();
   }
@@ -106,6 +110,7 @@ class AppState extends ChangeNotifier {
     final f = fromId;
     fromId = toId;
     toId = f;
+    if (results != null) search(); // show the reversed trip
     notifyListeners();
   }
 
