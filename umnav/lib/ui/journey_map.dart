@@ -4,8 +4,9 @@
 // Lines follow the roads using shapes baked into data/road_shapes.dart
 // (tools/fetch_road_shapes.py), so they need no network; a stop pair with
 // no shape is drawn straight.
-// If tiles fail to load (offline demo) the lines and markers still show,
-// with a note under the map.
+// Campus tiles are bundled with the app (ui/campus_tiles.dart), so the street
+// map shows offline too. If other tiles fail to load, the lines and markers
+// still show, with a note under the map.
 
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -15,6 +16,7 @@ import '../data/road_shapes.dart';
 import '../data/stop_labels.dart';
 import '../data/stops.dart';
 import '../engine/planner.dart';
+import 'campus_tiles.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -173,6 +175,7 @@ class JourneyMap extends StatefulWidget {
 
 class _JourneyMapState extends State<JourneyMap> {
   bool _offline = false;
+  final _tileProvider = CampusTileProvider();
 
   bool get _tiles => widget.showTiles ?? JourneyMap.tilesEnabled;
 
@@ -220,6 +223,10 @@ class _JourneyMapState extends State<JourneyMap> {
                 TileLayer(
                   urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                   userAgentPackageName: 'my.umnav.umnav',
+                  tileProvider: _tileProvider,
+                  // Bundled campus tiles stop at zoom 16; closer in, they are
+                  // scaled up so the map still works offline.
+                  maxNativeZoom: 16,
                   maxZoom: 19,
                   errorTileCallback: (tile, error, stack) {
                     if (!_offline && mounted) setState(() => _offline = true);
@@ -250,8 +257,11 @@ class _JourneyMapState extends State<JourneyMap> {
             width: double.infinity,
             color: AppColors.card,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            child: const Text(
-              'Map tiles unavailable (offline) — route lines still shown.',
+            child: Text(
+              _tiles
+                  ? 'Offline: showing the saved campus map. '
+                        'Areas further out need internet.'
+                  : 'Map tiles unavailable (offline) — route lines still shown.',
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 12.5, color: AppColors.textDim),
             ),
