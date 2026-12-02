@@ -5,11 +5,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'state/app_state.dart';
 import 'ui/app_shell.dart';
+import 'ui/journey_map_3d.dart';
 import 'ui/screens/onboarding_screen.dart';
 import 'ui/screens/signin_screen.dart';
 import 'ui/theme.dart';
 
-void main() => runApp(const UmNavApp());
+void main() {
+  useBundledMapLibreJs();
+  runApp(const UmNavApp());
+}
 
 class UmNavApp extends StatelessWidget {
   const UmNavApp({super.key});
