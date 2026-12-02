@@ -75,10 +75,19 @@ class Planner {
   static List<BusRoute> _activeServices(ServiceState state) =>
       state == ServiceState.running ? shuttleRoutes : feederRoutes;
 
-  // Ordered slice of route stops from board to alight following the loop direction.
-  // Loop routes are traversable both directions: pick the shorter way around.
-  // Returns null when the route cannot serve the pair.
-  static List<String>? _segmentsOnRoute(BusRoute route, String fromId, String toId) {
+  /// The stop id the planner uses for [id]: ids that share a physical stop
+  /// (stopAliases in routes.dart) map to the shared stop's id.
+  static String canonical(String id) => stopAliases[id] ?? id;
+
+  // Minutes for the gap from route.stops[k] to route.stops[k + 1].
+  static int _gapMin(BusRoute route, int k) =>
+      route.segmentMin?[k] ?? _rideMin;
+
+  // The gaps (indices into route.stops) ridden from board to alight.
+  // Timetabled routes (segmentMin set) run only in the listed direction,
+  // wrapping round on loops. Other loops can be ridden either way: pick the
+  // quicker way round. Returns null when the route cannot serve the pair.
+  static List<int>? _gapsOnRoute(BusRoute route, String fromId, String toId) {
     final seq = route.stops;
     final i = seq.indexOf(fromId);
     final j = seq.indexOf(toId);
@@ -86,21 +95,40 @@ class Planner {
 
     if (route.loop) {
       final n = seq.length - 1; // last element repeats the origin on closed loops
-      final fwd = (j - i + n) % n;
-      final back = (i - j + n) % n;
-      final goForward = fwd <= back;
-      final count = goForward ? fwd : back;
-      var idx = i;
-      final out = <String>[];
-      for (var k = 0; k < count; k++) {
-        idx = goForward ? (idx + 1) % n : (idx - 1 + n) % n;
-        out.add(seq[idx]);
-      }
-      return out;
+      final fwd = [for (var k = 0; k < (j - i + n) % n; k++) (i + k) % n];
+      if (route.segmentMin != null) return fwd;
+      final back = [for (var k = 1; k <= (i - j + n) % n; k++) (i - k + n) % n];
+      int mins(List<int> g) => g.fold(0, (a, k) => a + _gapMin(route, k));
+      return mins(fwd) <= mins(back) ? fwd : back;
     }
     if (j < i) return null; // linear route, wrong direction
-    return seq.sublist(i + 1, j + 1);
+    return [for (var k = i; k < j; k++) k];
   }
+
+  // Ride minutes from board to alight (at least 1), or null.
+  static int? _rideOnRoute(BusRoute route, String fromId, String toId) {
+    final gaps = _gapsOnRoute(route, fromId, toId);
+    if (gaps == null) return null;
+    return math.max(1, gaps.fold<int>(0, (a, k) => a + _gapMin(route, k)));
+  }
+
+  // Minutes from the route's first stop to [stopId] on a timetabled route,
+  // so the wait counts the bus's real arrival there. 0 otherwise.
+  static int _offsetMin(BusRoute route, String stopId) {
+    final seg = route.segmentMin;
+    if (seg == null) return 0;
+    final i = route.stops.indexOf(stopId);
+    var m = 0;
+    for (var k = 0; k < i; k++) {
+      m += seg[k];
+    }
+    return m;
+  }
+
+  // Wait at [stopId] for the next bus on [route] passing it after [when].
+  static int? _waitAt(BusRoute route, String stopId, DateTime when) =>
+      _waitMinutes(
+          route, when.subtract(Duration(minutes: _offsetMin(route, stopId))));
 
   // Wait minutes until the next departure at [when], respecting service hours.
   // Buses pause 12:30–14:30: a departure that would land inside the break window
@@ -146,12 +174,11 @@ class Planner {
       String fromId, String toId, DateTime when, ServiceState state) {
     final results = <Journey>[];
     for (final route in _activeServices(state)) {
-      final segs = _segmentsOnRoute(route, fromId, toId);
-      if (segs == null) continue;
-      final wait = _waitMinutes(route, when);
+      final ride = _rideOnRoute(route, fromId, toId);
+      if (ride == null) continue;
+      final wait = _waitAt(route, fromId, when);
       if (wait == null) continue;
       final start = when.add(Duration(minutes: wait));
-      final ride = segs.length * _rideMin;
       results.add(Journey(
         [_makeLeg(route, fromId, toId, wait, ride, start)],
         wait + ride,
@@ -170,28 +197,27 @@ class Planner {
     for (var a = 0; a < services.length; a++) {
       final r1 = services[a];
       // intermediate stops reachable from fromId on r1
-      final reach = <String, List<String>>{};
+      final reach = <String, int>{}; // stop -> ride minutes
       for (final s in r1.stops) {
         if (s != fromId) {
-          final segs = _segmentsOnRoute(r1, fromId, s);
-          if (segs != null) reach[s] = segs;
+          final ride = _rideOnRoute(r1, fromId, s);
+          if (ride != null) reach[s] = ride;
         }
       }
-      final wait1 = _waitMinutes(r1, when);
+      final wait1 = _waitAt(r1, fromId, when);
       if (wait1 == null) continue;
 
       for (var b = 0; b < services.length; b++) {
         if (a == b) continue;
         final r2 = services[b];
         for (final mid in reach.keys) {
-          final segs2 = _segmentsOnRoute(r2, mid, toId);
-          if (segs2 == null) continue;
-          final ride1 = reach[mid]!.length * _rideMin;
+          final ride2 = _rideOnRoute(r2, mid, toId);
+          if (ride2 == null) continue;
+          final ride1 = reach[mid]!;
           final arrival = wait1 + ride1 + _buffer;
           final wait2 =
-              _waitMinutes(r2, when.add(Duration(minutes: arrival)));
+              _waitAt(r2, mid, when.add(Duration(minutes: arrival)));
           if (wait2 == null) continue;
-          final ride2 = segs2.length * _rideMin;
           final total = arrival + wait2 + ride2;
           final start1 = when.add(Duration(minutes: wait1));
           final start2 = when.add(Duration(minutes: arrival + wait2));
@@ -214,11 +240,10 @@ class Planner {
 
   static List<Journey> plan(String fromId, String toId, DateTime when,
       {DateTime? arriveBy}) {
-    if (!stops.containsKey(fromId) ||
-        !stops.containsKey(toId) ||
-        fromId == toId) {
-      return [];
-    }
+    if (!stops.containsKey(fromId) || !stops.containsKey(toId)) return [];
+    fromId = canonical(fromId);
+    toId = canonical(toId);
+    if (fromId == toId) return [];
 
     if (arriveBy != null) {
       final j = latestDeparture(toId, arriveBy, fromId: fromId);
@@ -251,12 +276,10 @@ class Planner {
           j.legs[0].route != winner.route &&
           (j.legs[0].route == 'AB' || j.legs[0].route == 'BA')).toList();
       if (loser.isNotEmpty) {
-        final wSegs = winner.rideMin ~/ _rideMin;
-        final lSegs = loser[0].legs[0].rideMin ~/ _rideMin;
         final existing = unique[0].notice;
         unique[0] = Journey(unique[0].legs, unique[0].totalMin,
             notice: (existing != null ? '$existing ' : '') +
-                '${winner.route} is the shorter way: $wSegs stops vs $lSegs on ${loser[0].legs[0].route}.',
+                '${winner.route} is the quicker way: ${unique[0].totalMin} min vs ${loser[0].totalMin} min on ${loser[0].legs[0].route}.',
             fallback: unique[0].fallback);
       }
     }
@@ -313,7 +336,7 @@ class Planner {
   // closest stops that a bus serves (baked walks first, then straight-line
   // nearest).
   static List<String> _endStops(String id, {required bool start}) {
-    if (stops.containsKey(id)) return [id];
+    if (stops.containsKey(id)) return [canonical(id)];
     final p = coords(id)!;
     final baked = <String>[
       for (final s in _served)
@@ -353,9 +376,9 @@ class Planner {
     for (final fs in _endStops(fromId, start: true)) {
       for (final ts in _endStops(toId, start: false)) {
         if (fs == ts) continue;
-        final wf = fs == fromId ? null : _walk(fromId, fs, when);
+        final wf = fs == canonical(fromId) ? null : _walk(fromId, fs, when);
         final wfMin = wf?.minutes ?? 0;
-        final wtProbe = ts == toId ? null : _walk(ts, toId, when);
+        final wtProbe = ts == canonical(toId) ? null : _walk(ts, toId, when);
         final wtMin = wtProbe?.minutes ?? 0;
         final List<Journey> bus = arriveBy == null
             ? plan(fs, ts, when.add(Duration(minutes: wfMin)))
@@ -403,6 +426,8 @@ class Planner {
   // Arrive-by mode: latest departure such that arrival ≤ byWhen.
   static Journey? latestDeparture(String toId, DateTime byWhen,
       {String? fromId}) {
+    toId = canonical(toId);
+    if (fromId != null) fromId = canonical(fromId);
     if (fromId == null) {
       // Without a start stop, report the last departure of the day toward toId.
       final st = serviceState(byWhen);

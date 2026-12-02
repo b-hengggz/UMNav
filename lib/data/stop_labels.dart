@@ -10,10 +10,11 @@ const kkNames = <String, String>{
   'kk3': 'Tuanku Kurshiah',
   'kk4': 'Bestari',
   'kk5': 'Dayasari',
-  'kk7': "Za'Ba",
+  'kk7': "Kurshiah / Bestari / Za'ba", // shared KK3/4/7 stop
   'kk8': 'Kinabalu',
   'kk9': 'Tun Syed Zahiruddin',
-  'kk10': 'Tun Ahmad Zaidi',
+  'kk10': 'Kinabalu / Tun Ahmad Zaidi', // shared KK8/10 & FSKTM stop
+  'kk11': 'Ungku Aziz',
   'kk12': 'Raja Dr. Nazrin Shah',
   'kk13': "Pendeta Za'aba",
 };

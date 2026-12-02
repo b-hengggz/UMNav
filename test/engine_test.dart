@@ -26,27 +26,54 @@ void main() {
     expect(Planner.serviceState(at(10, 0, 0)), ServiceState.weekend);
   });
 
-  test('Journey 1 — direct: Faculty of Engineering → KK5 (Tuesday 08:15)', () {
-    final j1 = Planner.plan('facultyEngineering', 'kk5', at(8, 15, 2));
+  test('Journey 1 — direct: API → KK11 on AB (Tuesday 08:15)', () {
+    final j1 = Planner.plan('api', 'kk11', at(8, 15, 2));
     expect(j1, isNotEmpty);
     expect(j1[0].legs.length, 1, reason: legStr(j1[0]));
     final l = j1[0].legs[0];
-    expect(l.rideMin, greaterThan(0));
+    expect(l.route, 'AB');
+    // Infoboard: API at +5 min, KK11 at +7 min after UM Central.
+    expect(l.rideMin, 2);
+    // The 08:30 AB from UM Central reaches API at 08:35.
+    expect(l.startTime, at(8, 35, 2));
     expect(j1[0].totalMin, l.waitMin + l.rideMin);
   });
 
-  test('Journey 1b — AB vs BA loop optimizer: KK5 → KK10 (Tuesday 08:15)', () {
-    final j1b = Planner.plan('kk5', 'kk10', at(8, 15, 2));
+  test('Journey 1b — AB vs BA: KK10 → API rides AB, not round the BA loop', () {
+    final j1b = Planner.plan('kk10', 'api', at(8, 15, 2));
     expect(j1b, isNotEmpty);
-    expect(j1b[0].notice ?? '', contains('stops vs'),
+    expect(j1b[0].legs.single.route, 'AB', reason: legStr(j1b[0]));
+    expect(j1b[0].legs.single.rideMin, 3);
+    expect(j1b[0].notice ?? '', contains('quicker way'),
         reason: j1b[0].notice);
+  });
+
+  test('timetabled shuttles run one way only', () {
+    // Route 13 runs UM Central → KK13 → UM Central: 3 min out, 4 min back.
+    final out = Planner.plan('umCentral', 'kk13', at(9, 0, 2))
+        .firstWhere((j) => j.legs.length == 1 && j.legs[0].route == '13');
+    expect(out.legs[0].rideMin, 3);
+    final back = Planner.plan('kk13', 'umCentral', at(9, 0, 2))
+        .firstWhere((j) => j.legs.length == 1 && j.legs[0].route == '13');
+    expect(back.legs[0].rideMin, 4);
+  });
+
+  test('shared stops: KK3 and KK4 plan from the KK3/4/7 stop', () {
+    for (final id in ['kk3', 'kk4']) {
+      final j = Planner.plan(id, 'api', at(9, 0, 2));
+      expect(j, isNotEmpty, reason: id);
+      expect(j[0].legs.first.boardStop, 'kk7', reason: id);
+    }
+    expect(Planner.plan('kk8', 'kk10', at(9, 0, 2)), isEmpty,
+        reason: 'same physical stop');
   });
 
   test('Journey 2 — one transfer: KK3 → Pantai Permai (Tuesday 09:00)', () {
     final j2 = Planner.plan('kk3', 'pantaiPermai', at(9, 0, 2));
     expect(j2, isNotEmpty);
     expect(j2[0].legs.length, 2, reason: legStr(j2[0]));
-    expect(j2[0].legs[0].alightStop, 'umCentral');
+    expect(j2[0].legs[0].boardStop, 'kk7');
+    expect(j2[0].legs[1].route, 'C');
     final t = j2[0];
     final calc = t.legs[0].waitMin +
         t.legs[0].rideMin +
@@ -124,6 +151,16 @@ void main() {
       }
     }
     expect(shuttleRoutes.length, 6);
+    for (final r in shuttleRoutes) {
+      expect(r.segmentMin?.length, r.stops.length - 1, reason: r.id);
+    }
+    for (final MapEntry(:key, :value) in stopAliases.entries) {
+      expect(stops[key], isNotNull, reason: key);
+      expect(stops[value], isNotNull, reason: value);
+      expect((stops[key]!.lat, stops[key]!.lng),
+          (stops[value]!.lat, stops[value]!.lng),
+          reason: '$key sits on $value');
+    }
     expect(feederRoutes.length, 2);
   });
 }

@@ -25,7 +25,7 @@ void main() {
     await tester.tap(find.text('Get started'));
     await tester.pumpAndSettle();
 
-    await _pick(tester, 0, 'KK10', 'KK10');
+    await _pick(tester, 0, 'KK10', 'KK8 / KK10 / FSKTM');
     await _pick(tester, 1, 'Padang', 'Padang C');
     await tester.tap(find.text('Find shortest route'));
     await tester.pumpAndSettle();

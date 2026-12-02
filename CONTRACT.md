@@ -19,15 +19,20 @@ class BusRoute {
   int headwayMin;
   String firstBus, lastBus;   // 'HH:mm'
   String color;         // '#rrggbb', used for badges and map lines
+  List<int>? segmentMin; // minutes between consecutive stops (infoboard ETAs);
+                         // set = runs only in the listed direction,
+                         // null = rideMinPerSegment per stop, either direction
 }
 const List<BusRoute> shuttleRoutes;     // UM shuttles, Mon–Fri
 const List<BusRoute> feederRoutes;      // RapidKL feeders, daily
+const Map<String, String> stopAliases;  // ids sharing one physical stop, e.g. 'kk3' -> 'kk7';
+                                        // the planner plans from/to the shared stop
 
 class UmRules {
   shuttleDays = [1..5];                 // DateTime.weekday, Mon–Fri
   breakStart = '12:30'; breakEnd = '14:30';
   transferBufferMin = 5;
-  rideMinPerSegment = 4;
+  rideMinPerSegment = 4;                // routes without segmentMin
 }
 ```
 
