@@ -62,7 +62,8 @@ class JourneyCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text(
+              Flexible(
+                child: Text(
                   leaveBy
                       ? 'Latest departure'
                       : rank == 0
@@ -71,7 +72,10 @@ class JourneyCard extends StatelessWidget {
                   style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.accent)),
+                      color: AppColors.accent),
+                  overflow: TextOverflow.ellipsis),
+              ),
+              const SizedBox(width: 8),
               const Spacer(),
               Text(
                   journey.legs.isEmpty

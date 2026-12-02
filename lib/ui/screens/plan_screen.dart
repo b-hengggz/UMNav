@@ -49,7 +49,10 @@ class _PlanScreenState extends State<PlanScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final results = st.results;
+    final from = st.fromId, to = st.toId;
+    // Results belong to a complete FROM/TO pair (AppState drops them when
+    // either end changes); never read them without both ends.
+    final results = from != null && to != null ? st.results : null;
     return ListView(
       padding: const EdgeInsets.fromLTRB(
           AppSizes.gap, AppSizes.gap, AppSizes.gap, 96),
@@ -88,12 +91,11 @@ class _PlanScreenState extends State<PlanScreen> {
               child: JourneyCard(
                 journey: results[i],
                 rank: i,
-                fromId: st.fromId!,
-                toId: st.toId!,
+                fromId: from!,
+                toId: to!,
                 leaveBy: st.arriveByTime != null,
-                saved: st.isSaved(TripPair(st.fromId!, st.toId!)),
-                onToggleSave: () =>
-                    st.toggleSaved(TripPair(st.fromId!, st.toId!)),
+                saved: st.isSaved(TripPair(from, to)),
+                onToggleSave: () => st.toggleSaved(TripPair(from, to)),
               ),
             ),
         ],

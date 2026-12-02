@@ -106,8 +106,11 @@ class _StopFieldState extends State<StopField> {
   void didUpdateWidget(StopField old) {
     super.didUpdateWidget(old);
     // Swap / recent / saved change the stop from outside: show the new name.
-    if (old.stopId != widget.stopId &&
-        _nameOf(widget.stopId) != _ctrl.text) {
+    // A stop cleared by the user's own typing keeps what they typed.
+    if (old.stopId == widget.stopId) return;
+    final typing =
+        widget.stopId == null && _ctrl.text != _nameOf(old.stopId);
+    if (!typing && _nameOf(widget.stopId) != _ctrl.text) {
       _ctrl.text = _nameOf(widget.stopId);
     }
   }
