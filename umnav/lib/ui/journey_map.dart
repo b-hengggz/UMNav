@@ -1,6 +1,9 @@
 // Journey map (web: js/map.js + #map-panel). OpenStreetMap tiles via
 // flutter_map, one polyline per leg in that route's colour (colours always
 // come from the data), numbered stop markers, camera fitted to the journey.
+// Lines follow the roads using shapes baked into data/road_shapes.dart
+// (tools/fetch_road_shapes.py), so they need no network; a stop pair with
+// no shape is drawn straight.
 // If tiles fail to load (offline demo) the lines and markers still show,
 // with a note under the map.
 
@@ -8,6 +11,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/road_shapes.dart';
 import '../data/stop_labels.dart';
 import '../data/stops.dart';
 import '../engine/planner.dart';
@@ -31,11 +35,51 @@ List<String> legStopIds(Leg leg) {
   return [...seq.sublist(start), ...seq.sublist(0, end + 1)];
 }
 
-/// Polyline points for one leg (stops without coordinates are skipped).
-List<LatLng> legPoints(Leg leg) => [
-  for (final id in legStopIds(leg))
-    if (stops[id] case final s?) LatLng(s.lat, s.lng),
-];
+/// Points from stop [from] to stop [to]: the road shape when there is one,
+/// otherwise a straight line. Empty if either stop has no coordinates.
+List<LatLng> segmentPoints(
+  String from,
+  String to, {
+  Map<String, List<double>> shapes = roadShapes,
+}) {
+  final a = stops[from], b = stops[to];
+  if (a == null || b == null) return const [];
+  if (from == to) return [LatLng(a.lat, a.lng)];
+  final flat = shapes['$from>$to'];
+  if (flat == null || flat.length < 4 || flat.length.isOdd) {
+    return [LatLng(a.lat, a.lng), LatLng(b.lat, b.lng)];
+  }
+  return [
+    for (var i = 0; i < flat.length; i += 2) LatLng(flat[i], flat[i + 1]),
+  ];
+}
+
+/// Polyline points for one leg, following the roads between its stops
+/// (stops without coordinates are skipped).
+List<LatLng> legPoints(
+  Leg leg, {
+  Map<String, List<double>> shapes = roadShapes,
+}) {
+  final ids = [
+    for (final id in legStopIds(leg))
+      if (stops.containsKey(id)) id,
+  ];
+  if (ids.length == 1) {
+    final s = stops[ids.first]!;
+    return [LatLng(s.lat, s.lng)];
+  }
+  final pts = <LatLng>[];
+  for (var i = 0; i + 1 < ids.length; i++) {
+    final seg = segmentPoints(ids[i], ids[i + 1], shapes: shapes);
+    // consecutive segments share their joining stop
+    pts.addAll(
+      pts.isNotEmpty && seg.isNotEmpty && seg.first == pts.last
+          ? seg.skip(1)
+          : seg,
+    );
+  }
+  return pts;
+}
 
 /// One numbered marker per stop the rider acts at: each leg's board stop,
 /// then the final alight stop. Colour is the leg's route colour.

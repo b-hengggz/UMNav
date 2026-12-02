@@ -3,7 +3,9 @@
 
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:umnav/data/road_shapes.dart';
 import 'package:umnav/data/stop_labels.dart';
 import 'package:umnav/data/stops.dart';
 import 'package:umnav/engine/planner.dart';
@@ -32,7 +34,10 @@ void main() {
     test('a leg follows the route between board and alight', () {
       final leg = Leg('AB', 'kk3', 'kk8', 0, 12, _t);
       expect(legStopIds(leg), ['kk3', 'kk4', 'kk7', 'kk8']);
-      expect(legPoints(leg).length, 4);
+      final pts = legPoints(leg);
+      expect(pts.first, LatLng(stops['kk3']!.lat, stops['kk3']!.lng));
+      expect(pts.last, LatLng(stops['kk8']!.lat, stops['kk8']!.lng));
+      expect(pts.length, greaterThanOrEqualTo(4));
     });
 
     test('a loop ridden past its end wraps round to the start', () {
@@ -43,6 +48,41 @@ void main() {
         'umCentral',
         'ktmAngkasapuri',
       ]);
+    });
+
+    test('a leg follows the road shape between its stops', () {
+      final leg = Leg('AB', 'kk3', 'kk7', 0, 8, _t);
+      final shapes = {
+        'kk3>kk4': [3.12830, 101.65430, 3.12900, 101.65500, 3.12780, 101.65530],
+      };
+      final pts = legPoints(leg, shapes: shapes);
+      // kk3 -> bend -> kk4 (shared, not repeated) -> kk7 straight
+      expect(pts, [
+        LatLng(3.12830, 101.65430),
+        LatLng(3.12900, 101.65500),
+        LatLng(3.12780, 101.65530),
+        LatLng(3.12640, 101.65220),
+      ]);
+    });
+
+    test('a stop pair with no road shape is drawn straight', () {
+      expect(segmentPoints('kk3', 'kk4', shapes: const {}), [
+        LatLng(3.12830, 101.65430),
+        LatLng(3.12780, 101.65530),
+      ]);
+    });
+
+    test('every baked road shape starts and ends on its stops', () {
+      for (final MapEntry(:key, :value) in roadShapes.entries) {
+        final [from, to] = key.split('>');
+        final a = stops[from], b = stops[to];
+        expect(a, isNotNull, reason: key);
+        expect(b, isNotNull, reason: key);
+        expect(value.length.isEven && value.length >= 4, isTrue, reason: key);
+        expect([value[0], value[1]], [a!.lat, a.lng], reason: key);
+        final n = value.length;
+        expect([value[n - 2], value[n - 1]], [b!.lat, b.lng], reason: key);
+      }
     });
 
     test('unknown route falls back to a straight line', () {
