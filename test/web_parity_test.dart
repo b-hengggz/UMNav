@@ -32,46 +32,47 @@ void main() {
 
   group('journey map geometry', () {
     test('a leg follows the route between board and alight', () {
-      final leg = Leg('AB', 'kk3', 'kk8', 0, 12, _t);
-      expect(legStopIds(leg), ['kk3', 'kk4', 'kk7', 'kk8']);
+      final leg = Leg('AB', 'kk7', 'kk11', 0, 6, _t);
+      expect(legStopIds(leg), ['kk7', 'kk10', 'api', 'kk11']);
       final pts = legPoints(leg);
-      expect(pts.first, LatLng(stops['kk3']!.lat, stops['kk3']!.lng));
-      expect(pts.last, LatLng(stops['kk8']!.lat, stops['kk8']!.lng));
+      expect(pts.first, LatLng(stops['kk7']!.lat, stops['kk7']!.lng));
+      expect(pts.last, LatLng(stops['kk11']!.lat, stops['kk11']!.lng));
       expect(pts.length, greaterThanOrEqualTo(4));
     });
 
     test('a loop ridden past its end wraps round to the start', () {
-      final leg = Leg('C', 'bangsarSouth', 'ktmAngkasapuri', 0, 8, _t);
+      final leg = Leg('C', 'bangsarSouth', 'pasum', 0, 13, _t);
       expect(legStopIds(leg), [
         'bangsarSouth',
+        'facultyEngineering',
         'umCentral',
         'umCentral',
-        'ktmAngkasapuri',
+        'pasum',
       ]);
     });
 
     LatLng at(String id) => LatLng(stops[id]!.lat, stops[id]!.lng);
 
     test('a leg follows the road shape between its stops', () {
-      final leg = Leg('AB', 'kk3', 'kk7', 0, 8, _t);
-      final a = stops['kk3']!, b = stops['kk4']!;
+      final leg = Leg('AB', 'kk7', 'api', 0, 4, _t);
+      final a = stops['kk7']!, b = stops['kk10']!;
       final shapes = {
-        'kk3>kk4': [a.lat, a.lng, 3.13000, 101.65500, b.lat, b.lng],
+        'kk7>kk10': [a.lat, a.lng, 3.13000, 101.65500, b.lat, b.lng],
       };
       final pts = legPoints(leg, shapes: shapes);
-      // kk3 -> bend -> kk4 (shared, not repeated) -> kk7 straight
+      // kk7 -> bend -> kk10 (shared, not repeated) -> api straight
       expect(pts, [
-        at('kk3'),
-        LatLng(3.13000, 101.65500),
-        at('kk4'),
         at('kk7'),
+        LatLng(3.13000, 101.65500),
+        at('kk10'),
+        at('api'),
       ]);
     });
 
     test('a stop pair with no road shape is drawn straight', () {
-      expect(segmentPoints('kk3', 'kk4', shapes: const {}), [
-        at('kk3'),
-        at('kk4'),
+      expect(segmentPoints('kk7', 'kk10', shapes: const {}), [
+        at('kk7'),
+        at('kk10'),
       ]);
     });
 
@@ -89,8 +90,8 @@ void main() {
     });
 
     test('unknown route falls back to a straight line', () {
-      final leg = Leg('ZZ', 'kk3', 'kk8', 0, 4, _t);
-      expect(legStopIds(leg), ['kk3', 'kk8']);
+      final leg = Leg('ZZ', 'kk7', 'kk10', 0, 4, _t);
+      expect(legStopIds(leg), ['kk7', 'kk10']);
     });
 
     test('markers: each board stop, then the final stop, numbered', () {
@@ -101,7 +102,8 @@ void main() {
       expect(marks.map((m) => m.number), [
         for (var i = 1; i <= marks.length; i++) i,
       ]);
-      expect(marks.first.stopId, 'kk3');
+      // KK3 shares the KK3/4/7 stop, so the trip boards at kk7.
+      expect(marks.first.stopId, 'kk7');
       expect(marks.last.stopId, 'pantaiPermai');
     });
   });
@@ -121,7 +123,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Every 30 min · 07:30 – 22:00'), findsOneWidget);
     expect(
-      find.textContaining('(Tuanku Kurshiah)', findRichText: true),
+      find.textContaining('(Kurshiah / Bestari', findRichText: true),
       findsOneWidget,
     );
     expect(
@@ -170,7 +172,10 @@ void main() {
     await tester.pump();
     final layer = tester.widget<PolylineLayer>(find.byType(PolylineLayer));
     expect(layer.polylines.length, j.legs.length);
-    expect(find.text('KK3 (Tuanku Kurshiah)'), findsOneWidget);
+    expect(
+      find.text("KK3 / KK4 / KK7 (Kurshiah / Bestari / Za'ba)"),
+      findsOneWidget,
+    );
     expect(
       find.text('Map tiles unavailable (offline) — route lines still shown.'),
       findsOneWidget,
