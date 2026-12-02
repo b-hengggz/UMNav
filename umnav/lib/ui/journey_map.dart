@@ -1,0 +1,307 @@
+// Journey map (web: js/map.js + #map-panel). OpenStreetMap tiles via
+// flutter_map, one polyline per leg in that route's colour (colours always
+// come from the data), numbered stop markers, camera fitted to the journey.
+// If tiles fail to load (offline demo) the lines and markers still show,
+// with a note under the map.
+
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../data/stop_labels.dart';
+import '../data/stops.dart';
+import '../engine/planner.dart';
+import 'theme.dart';
+import 'widgets.dart';
+
+/// UM campus fallback centre (same as the web map).
+const umCampusCentre = LatLng(3.1209, 101.656);
+
+/// The ordered stops a leg rides through, from its board stop to its alight
+/// stop, so the line follows the route rather than cutting across. Loop
+/// routes ridden past their last listed stop wrap round to the start.
+List<String> legStopIds(Leg leg) {
+  final board = leg.boardStop;
+  if (board == null) return [leg.alightStop];
+  final seq = findRoute(leg.route)?.stops ?? const <String>[];
+  final start = seq.indexOf(board);
+  final end = seq.indexOf(leg.alightStop);
+  if (start == -1 || end == -1) return [board, leg.alightStop];
+  if (end >= start) return seq.sublist(start, end + 1);
+  return [...seq.sublist(start), ...seq.sublist(0, end + 1)];
+}
+
+/// Polyline points for one leg (stops without coordinates are skipped).
+List<LatLng> legPoints(Leg leg) => [
+  for (final id in legStopIds(leg))
+    if (stops[id] case final s?) LatLng(s.lat, s.lng),
+];
+
+/// One numbered marker per stop the rider acts at: each leg's board stop,
+/// then the final alight stop. Colour is the leg's route colour.
+class JourneyStopMark {
+  final int number;
+  final String stopId;
+  final Color color;
+  const JourneyStopMark(this.number, this.stopId, this.color);
+}
+
+List<JourneyStopMark> journeyStopMarks(Journey j) {
+  final marks = <JourneyStopMark>[];
+  for (final leg in j.legs) {
+    final board = leg.boardStop;
+    if (board != null) {
+      marks.add(
+        JourneyStopMark(marks.length + 1, board, _routeColor(leg.route)),
+      );
+    }
+  }
+  if (j.legs.isNotEmpty) {
+    final last = j.legs.last;
+    marks.add(
+      JourneyStopMark(
+        marks.length + 1,
+        last.alightStop,
+        _routeColor(last.route),
+      ),
+    );
+  }
+  return marks;
+}
+
+Color _routeColor(String routeId) {
+  final r = findRoute(routeId);
+  return r == null ? AppColors.accent : hexColor(r.color);
+}
+
+/// Full-screen map for one journey, opened from "Show on map".
+class JourneyMapPage extends StatelessWidget {
+  final Journey journey;
+  final String fromId;
+  final String toId;
+
+  const JourneyMapPage({
+    super.key,
+    required this.journey,
+    required this.fromId,
+    required this.toId,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.bg,
+      appBar: AppBar(
+        backgroundColor: AppColors.card,
+        foregroundColor: AppColors.navy,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        title: Text(
+          '${stopName(fromId)} → ${stopName(toId)}',
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w800,
+            color: AppColors.navy,
+          ),
+        ),
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppSizes.maxWidth),
+          child: JourneyMap(journey: journey),
+        ),
+      ),
+    );
+  }
+}
+
+class JourneyMap extends StatefulWidget {
+  /// Widget tests have no network: they switch tiles off here.
+  static bool tilesEnabled = true;
+
+  final Journey journey;
+  final bool? showTiles; // null = follow [tilesEnabled]
+  const JourneyMap({super.key, required this.journey, this.showTiles});
+
+  @override
+  State<JourneyMap> createState() => _JourneyMapState();
+}
+
+class _JourneyMapState extends State<JourneyMap> {
+  bool _offline = false;
+
+  bool get _tiles => widget.showTiles ?? JourneyMap.tilesEnabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final j = widget.journey;
+    final lines = [
+      for (final leg in j.legs)
+        if (legPoints(leg) case final pts when pts.length >= 2)
+          Polyline(
+            points: pts,
+            color: _routeColor(leg.route).withValues(alpha: 0.85),
+            strokeWidth: 5,
+          ),
+    ];
+    final marks = journeyStopMarks(j);
+    final allPoints = [
+      for (final l in lines) ...l.points,
+      for (final m in marks)
+        if (stops[m.stopId] case final s?) LatLng(s.lat, s.lng),
+    ];
+
+    final fit = allPoints.length >= 2
+        ? CameraFit.coordinates(
+            coordinates: allPoints,
+            padding: const EdgeInsets.all(36),
+            maxZoom: 16,
+          )
+        : null;
+
+    return Column(
+      children: [
+        Expanded(
+          child: FlutterMap(
+            options: MapOptions(
+              initialCenter: allPoints.length == 1
+                  ? allPoints.first
+                  : umCampusCentre,
+              initialZoom: 14,
+              initialCameraFit: fit,
+              backgroundColor: const Color(0xFFE8EEF5),
+            ),
+            children: [
+              if (_tiles)
+                TileLayer(
+                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  userAgentPackageName: 'my.umnav.umnav',
+                  maxZoom: 19,
+                  errorTileCallback: (tile, error, stack) {
+                    if (!_offline && mounted) setState(() => _offline = true);
+                  },
+                ),
+              PolylineLayer(polylines: lines),
+              MarkerLayer(
+                markers: [
+                  for (final m in marks)
+                    if (stops[m.stopId] case final s?)
+                      Marker(
+                        point: LatLng(s.lat, s.lng),
+                        width: 26,
+                        height: 26,
+                        child: _StopMarker(mark: m),
+                      ),
+                ],
+              ),
+              if (_tiles)
+                SimpleAttributionLayer.singleLink(
+                  text: '© OpenStreetMap contributors',
+                ),
+            ],
+          ),
+        ),
+        if (_offline || !_tiles)
+          Container(
+            width: double.infinity,
+            color: AppColors.card,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            child: const Text(
+              'Map tiles unavailable (offline) — route lines still shown.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12.5, color: AppColors.textDim),
+            ),
+          ),
+        _Legend(marks: marks),
+      ],
+    );
+  }
+}
+
+class _StopMarker extends StatelessWidget {
+  final JourneyStopMark mark;
+  const _StopMarker({required this.mark});
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: 'Stop ${mark.number}: ${stopLabel(mark.stopId)}',
+    triggerMode: TooltipTriggerMode.tap,
+    child: Container(
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: mark.color,
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.white, width: 2.5),
+        boxShadow: const [BoxShadow(color: Color(0x4012315C), blurRadius: 4)],
+      ),
+      child: Text(
+        '${mark.number}',
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 11,
+          fontWeight: FontWeight.w800,
+          height: 1,
+        ),
+      ),
+    ),
+  );
+}
+
+/// Numbered stop list under the map, so the markers read without tapping.
+class _Legend extends StatelessWidget {
+  final List<JourneyStopMark> marks;
+  const _Legend({required this.marks});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    decoration: const BoxDecoration(
+      color: AppColors.card,
+      border: Border(top: BorderSide(color: AppColors.border)),
+    ),
+    padding: EdgeInsets.fromLTRB(
+      16,
+      12,
+      16,
+      12 + MediaQuery.paddingOf(context).bottom,
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final m in marks)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: Row(
+              children: [
+                Container(
+                  width: 20,
+                  height: 20,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: m.color,
+                    shape: BoxShape.circle,
+                  ),
+                  child: Text(
+                    '${m.number}',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w800,
+                      height: 1,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    stopLabel(m.stopId),
+                    style: const TextStyle(fontSize: 14, color: AppColors.navy),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    ),
+  );
+}

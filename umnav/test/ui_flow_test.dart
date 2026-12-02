@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:umnav/data/routes.dart';
 import 'package:umnav/main.dart';
+import 'package:umnav/ui/journey_map.dart';
 
 void main() {
   testWidgets('get started → plan → save → saved tab', (tester) async {
@@ -39,6 +40,19 @@ void main() {
     expect(find.text('Shortest route'), findsOneWidget);
     expect(find.text('Arrive UM Central'), findsWidgets);
 
+    // Show on map opens the journey map (tiles off: no network in tests).
+    JourneyMap.tilesEnabled = false;
+    addTearDown(() => JourneyMap.tilesEnabled = true);
+    await tester.ensureVisible(find.text('Show on map').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Show on map').first);
+    await tester.pumpAndSettle();
+    expect(find.text('KK3 (Tuanku Kurshiah)'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.byTooltip('Save trip').first);
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Save trip').first);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Saved'));
