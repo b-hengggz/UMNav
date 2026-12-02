@@ -3,9 +3,9 @@
 route in the Flutter app and save it as Dart data, so the journey map draws
 lines that follow the roads instead of straight stop-to-stop lines.
 
-Reads stops and routes from umnav/lib/data/stops.dart and routes.dart, asks
+Reads stops and routes from lib/data/stops.dart and routes.dart, asks
 the public OSRM demo server (driving profile) for each consecutive stop pair,
-sanity-checks the result, and writes umnav/lib/data/road_shapes.dart.
+sanity-checks the result, and writes lib/data/road_shapes.dart.
 
 The app never calls OSRM itself: the shapes are baked in, so the map works
 offline. A pair that is missing or rejected here is drawn as a straight line.
@@ -32,7 +32,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / "umnav" / "lib" / "data"
+DATA = ROOT / "lib" / "data"
 OUT = DATA / "road_shapes.dart"
 
 OSRM_DEFAULT = "https://router.project-osrm.org"

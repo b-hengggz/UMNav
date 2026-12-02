@@ -1,4 +1,4 @@
-// Features ported from the web prototype (index.html + js/): KK full names,
+// Features ported from the web prototype (retired; removed from the repo): KK full names,
 // journey map paths/markers, pressable route cards, Show on map.
 
 import 'package:flutter_map/flutter_map.dart';
