@@ -3,7 +3,7 @@
 bundle them with the Flutter app, so the journey map shows the street map
 with no internet (offline demo, and preview pages that block outside images).
 
-Writes umnav/assets/tiles/{z}_{x}_{y}.png and umnav/lib/data/bundled_tiles.dart
+Writes assets/tiles/{z}_{x}_{y}.png and lib/data/bundled_tiles.dart
 (the tile ranges the app can serve from its assets). The map uses a bundled
 tile when it has one and the online tile server for everything else.
 
@@ -22,8 +22,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TILES = ROOT / "umnav" / "assets" / "tiles"
-OUT = ROOT / "umnav" / "lib" / "data" / "bundled_tiles.dart"
+TILES = ROOT / "assets" / "tiles"
+OUT = ROOT / "lib" / "data" / "bundled_tiles.dart"
 
 URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 # south, west, north, east: every stop plus a margin

@@ -1,7 +1,25 @@
+# OS / editor
 .DS_Store
 Thumbs.db
 *.log
-.ilmu/
 .vscode/
 .idea/
-node_modules/
+*.iml
+.ilmu/
+.vercel/
+
+# Flutter / Dart build output and machine-local files
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+local.properties
+**/Flutter/ephemeral/
+**/flutter/ephemeral/
+**/Flutter/Generated.xcconfig
+**/Flutter/flutter_export_environment.sh
+**/GeneratedPluginRegistrant.*
+**/generated_plugin_registrant.*
+**/generated_plugins.cmake

@@ -1,4 +1,4 @@
-// Display-only stop labels (ported from the web app's KK_NAMES in js/app.js).
+// Display-only stop labels (KK_NAMES from the retired web prototype).
 // Dev A's stop names in stops.dart stay untouched: this only adds the
 // residential colleges' full names (Kolej Kediaman) for display.
 

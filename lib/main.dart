@@ -1,5 +1,5 @@
 // Bum (UMNav) — Flutter port of the UM Campus Bus Route Planner.
-// UI follows the web app's Figma-based light theme (index.html/styles.css):
+// UI follows the Figma-based light theme first built for the retired web prototype:
 // Get started → Sign in (mock) → Plan trip / Bus routes / Saved.
 
 import 'package:material_ui/material_ui.dart';
