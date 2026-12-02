@@ -13,8 +13,8 @@ offline. A pair that is missing or rejected here is drawn as a straight line.
 Sanity checks (stop coordinates are approximate):
   * a stop that OSRM had to snap more than SNAP_MAX_M metres to reach a road
     is reported, and its pair is skipped;
-  * a road path more than DETOUR_MAX times the straight-line distance is
-    reported and skipped (usually a one-way system or a wrong-side snap).
+  * a road path more than DETOUR_MAX times (and DETOUR_SLACK_M metres
+    longer than) the straight-line distance is reported and skipped (usually a one-way system or a wrong-side snap).
 Review the printed report before committing the generated file.
 
 Usage:  python tools/fetch_road_shapes.py
@@ -38,6 +38,7 @@ OUT = DATA / "road_shapes.dart"
 OSRM_DEFAULT = "https://router.project-osrm.org"
 SNAP_MAX_M = 120
 DETOUR_MAX = 2.5
+DETOUR_SLACK_M = 1500  # short hops on one-way loops may detour a little
 SIMPLIFY_M = 4.0  # Douglas-Peucker tolerance; keeps the file small
 
 
@@ -139,7 +140,7 @@ def main():
             continue
         straight = metres(pa, pb)
         road = res["routes"][0]["distance"]
-        if straight > 0 and road / straight > DETOUR_MAX:
+        if road > DETOUR_MAX * straight and road - straight > DETOUR_SLACK_M:
             problems.append(f"{a}>{b}: road {road:.0f} m vs straight {straight:.0f} m, skipped")
             continue
         line = [(lat, lng) for lng, lat in res["routes"][0]["geometry"]["coordinates"]]

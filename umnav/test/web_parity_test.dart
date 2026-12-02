@@ -50,25 +50,28 @@ void main() {
       ]);
     });
 
+    LatLng at(String id) => LatLng(stops[id]!.lat, stops[id]!.lng);
+
     test('a leg follows the road shape between its stops', () {
       final leg = Leg('AB', 'kk3', 'kk7', 0, 8, _t);
+      final a = stops['kk3']!, b = stops['kk4']!;
       final shapes = {
-        'kk3>kk4': [3.12830, 101.65430, 3.12900, 101.65500, 3.12780, 101.65530],
+        'kk3>kk4': [a.lat, a.lng, 3.13000, 101.65500, b.lat, b.lng],
       };
       final pts = legPoints(leg, shapes: shapes);
       // kk3 -> bend -> kk4 (shared, not repeated) -> kk7 straight
       expect(pts, [
-        LatLng(3.12830, 101.65430),
-        LatLng(3.12900, 101.65500),
-        LatLng(3.12780, 101.65530),
-        LatLng(3.12640, 101.65220),
+        at('kk3'),
+        LatLng(3.13000, 101.65500),
+        at('kk4'),
+        at('kk7'),
       ]);
     });
 
     test('a stop pair with no road shape is drawn straight', () {
       expect(segmentPoints('kk3', 'kk4', shapes: const {}), [
-        LatLng(3.12830, 101.65430),
-        LatLng(3.12780, 101.65530),
+        at('kk3'),
+        at('kk4'),
       ]);
     });
 
