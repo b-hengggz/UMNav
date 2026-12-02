@@ -139,6 +139,7 @@ class JourneyCard extends StatelessWidget {
             titleColor: AppColors.accent,
             connector: false,
           ),
+          const SizedBox(height: 14),
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(
