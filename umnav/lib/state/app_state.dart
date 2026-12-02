@@ -49,7 +49,8 @@ class AppState extends ChangeNotifier {
 
   String? fromId;
   String? toId;
-  DateTime? arriveBy; // engine supports it; the Figma screens don't expose it
+  /// Arrive-by target picked on the Plan screen; null = "Leave now".
+  TimeOfDay? arriveByTime;
   DemoPreset demo = const DemoPreset('Now', null);
 
   /// null = no search run yet (results panel hidden).
@@ -61,6 +62,31 @@ class AppState extends ChangeNotifier {
 
   DateTime get when => demo.time ?? DateTime.now();
   bool get canSearch => fromId != null && toId != null;
+
+  /// The arrive-by deadline on the demo clock's day: with the Tue 8:15 preset,
+  /// 9:00 means Tuesday 9:00. On the real clock a time already past today
+  /// means tomorrow.
+  DateTime? get arriveBy {
+    final t = arriveByTime;
+    if (t == null) return null;
+    final base = when;
+    var d = DateTime(base.year, base.month, base.day, t.hour, t.minute);
+    if (demo.time == null && d.isBefore(base)) {
+      d = DateTime(base.year, base.month, base.day + 1, t.hour, t.minute);
+    }
+    return d;
+  }
+
+  /// Next whole hour on the demo clock (Tue 8:15 AM suggests 9:00 AM).
+  TimeOfDay get defaultArriveBy =>
+      TimeOfDay(hour: (when.hour + 1) % 24, minute: 0);
+
+  /// Switch to arrive-by at [t], or back to leave now (null).
+  void setArriveBy(TimeOfDay? t) {
+    arriveByTime = t;
+    if (results != null) search(); // keep results in step with the mode
+    notifyListeners();
+  }
 
   void signIn() {
     signedIn = true;
