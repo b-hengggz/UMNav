@@ -1,9 +1,9 @@
 // Shared app state — search inputs, demo clock, results, recents and saved
-// trips. UI recomputes nothing: results come straight from Planner.plan
+// trips. UI recomputes nothing: results come straight from Planner.planTrip
 // (contract §3). Screens rebuild by listening to this notifier.
 
 import 'package:material_ui/material_ui.dart';
-import '../data/stops.dart';
+import '../data/stop_labels.dart';
 import '../engine/planner.dart';
 
 class DemoPreset {
@@ -18,8 +18,7 @@ class TripPair {
   final String toId;
   const TripPair(this.fromId, this.toId);
 
-  String get label =>
-      '${stops[fromId]?.name ?? fromId} → ${stops[toId]?.name ?? toId}';
+  String get label => '${stopName(fromId)} → ${stopName(toId)}';
 
   @override
   bool operator ==(Object other) =>
@@ -118,7 +117,7 @@ class AppState extends ChangeNotifier {
 
   void search() {
     if (!canSearch) return;
-    results = Planner.plan(fromId!, toId!, when, arriveBy: arriveBy);
+    results = Planner.planTrip(fromId!, toId!, when, arriveBy: arriveBy);
     banner = results!.isNotEmpty ? results!.first.notice : null;
     final pair = TripPair(fromId!, toId!);
     recent

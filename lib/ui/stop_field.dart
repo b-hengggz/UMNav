@@ -1,30 +1,80 @@
-// FROM/TO stop picker (web: .stop-picker fuzzy combobox). Shows stop names,
-// stores stop IDs. Matching mirrors app.js: prefix, then substring, then
-// every query word present.
+// FROM/TO picker (web: .stop-picker fuzzy combobox). Searches bus stops and
+// campus places (faculties, colleges, food, fields...), shows names, stores
+// stop or place IDs. Matching: prefix, then word prefix, then substring, then
+// every query word present; a place's English alias matches too.
 
 import 'package:material_ui/material_ui.dart';
+import '../data/places.dart';
+import '../data/stop_labels.dart';
 import '../data/stops.dart';
 import 'theme.dart';
 
-List<Stop> fuzzyStops(String query, {int limit = 8}) {
+/// One row in the picker: a stop or a place.
+class SearchOption {
+  final String id;
+  final String name;
+  final String subtitle;
+  final IconData icon;
+  const SearchOption(this.id, this.name, this.subtitle, this.icon);
+}
+
+const _categoryIcon = <PlaceCategory, IconData>{
+  PlaceCategory.faculty: Icons.school_outlined,
+  PlaceCategory.college: Icons.bed_outlined,
+  PlaceCategory.library: Icons.local_library_outlined,
+  PlaceCategory.food: Icons.restaurant_outlined,
+  PlaceCategory.transit: Icons.train_outlined,
+  PlaceCategory.sport: Icons.sports_soccer_outlined,
+  PlaceCategory.facility: Icons.place_outlined,
+};
+
+SearchOption optionFor(String id) {
+  final s = stops[id];
+  if (s != null) {
+    return SearchOption(id, s.name, 'Bus stop', Icons.directions_bus_outlined);
+  }
+  final p = places[id]!;
+  final near = '${p.walkMin} min walk from ${stopName(p.nearestStop)}';
+  return SearchOption(id, p.name,
+      p.alias.isEmpty ? near : '${p.alias} · $near', _categoryIcon[p.category]!);
+}
+
+int? _score(String text, String q) {
+  final t = text.toLowerCase();
+  final idx = t.indexOf(q);
+  if (idx == 0) return 0;
+  if (idx > 0 && RegExp(r'[\s(]').hasMatch(t[idx - 1])) return 1;
+  if (idx > 0) return 2;
+  if (q.split(RegExp(r'\s+')).every(t.contains)) return 3;
+  return null;
+}
+
+/// Stops and places matching [query], best first.
+List<SearchOption> fuzzySearch(String query, {int limit = 8}) {
   final q = query.trim().toLowerCase();
-  final all = stops.values.toList();
-  if (q.isEmpty) return all.take(limit).toList();
-  final scored = <(Stop, int)>[];
-  for (final s in all) {
-    final name = s.name.toLowerCase();
-    final idx = name.indexOf(q);
-    if (idx == 0) {
-      scored.add((s, 0));
-    } else if (idx > 0) {
-      scored.add((s, 1));
-    } else if (q.split(RegExp(r'\s+')).every(name.contains)) {
-      scored.add((s, 2));
+  final ids = [...stops.keys, ...places.keys];
+  if (q.isEmpty) return stops.keys.take(limit).map(optionFor).toList();
+  final scored = <(String, int, int)>[];
+  for (final (i, id) in ids.indexed) {
+    final p = places[id];
+    final scores = [
+      _score(stopName(id), q),
+      if (p != null && p.alias.isNotEmpty) _score(p.alias, q),
+    ].whereType<int>();
+    if (scores.isNotEmpty) {
+      scored.add((id, scores.reduce((a, b) => a < b ? a : b), i));
     }
   }
-  scored.sort((a, b) => a.$2.compareTo(b.$2));
-  return scored.take(limit).map((e) => e.$1).toList();
+  // equal scores keep data order: stops ahead of places
+  scored.sort((a, b) =>
+      a.$2 != b.$2 ? a.$2.compareTo(b.$2) : a.$3.compareTo(b.$3));
+  return scored.take(limit).map((e) => optionFor(e.$1)).toList();
 }
+
+/// Stops only (kept for callers that need a bus stop).
+List<Stop> fuzzyStops(String query, {int limit = 8}) => [
+      for (final o in fuzzySearch(query, limit: 1000)) ?stops[o.id],
+    ].take(limit).toList();
 
 class StopField extends StatefulWidget {
   final String? stopId;
@@ -44,7 +94,7 @@ class _StopFieldState extends State<StopField> {
   late final TextEditingController _ctrl;
   final _focus = FocusNode();
 
-  String _nameOf(String? id) => id == null ? '' : stops[id]?.name ?? id;
+  String _nameOf(String? id) => id == null ? '' : stopName(id);
 
   @override
   void initState() {
@@ -71,11 +121,11 @@ class _StopFieldState extends State<StopField> {
 
   @override
   Widget build(BuildContext context) {
-    return RawAutocomplete<Stop>(
+    return RawAutocomplete<SearchOption>(
       textEditingController: _ctrl,
       focusNode: _focus,
       displayStringForOption: (s) => s.name,
-      optionsBuilder: (v) => fuzzyStops(v.text),
+      optionsBuilder: (v) => fuzzySearch(v.text),
       onSelected: (s) => widget.onChanged(s.id),
       fieldViewBuilder: (context, ctrl, focus, onSubmit) => TextField(
         controller: ctrl,
@@ -103,7 +153,7 @@ class _StopFieldState extends State<StopField> {
               side: const BorderSide(color: AppColors.border),
             ),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 240, maxWidth: 360),
+              constraints: const BoxConstraints(maxHeight: 300, maxWidth: 360),
               child: ListView(
                 padding: const EdgeInsets.all(4),
                 shrinkWrap: true,
@@ -116,8 +166,26 @@ class _StopFieldState extends State<StopField> {
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 12, vertical: 10),
-                        child: Text(s.name,
-                            style: const TextStyle(color: AppColors.navy)),
+                        child: Row(
+                          children: [
+                            Icon(s.icon, size: 18, color: AppColors.accent),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(s.name,
+                                      style: const TextStyle(
+                                          color: AppColors.navy)),
+                                  Text(s.subtitle,
+                                      style: const TextStyle(
+                                          fontSize: 12,
+                                          color: AppColors.textDim)),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                 ],

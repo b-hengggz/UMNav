@@ -1,8 +1,12 @@
 // UMNav routing engine (Dev A) — pure functions, no widget imports.
 // Interface mirrors CONTRACT.md §2: plan(from, to, when, arriveBy).
 
+import 'dart:math' as math;
+
+import '../data/places.dart';
 import '../data/routes.dart';
 import '../data/stops.dart';
+import '../data/walks.dart';
 
 enum ServiceState { running, breakWindow, weekend }
 
@@ -17,12 +21,30 @@ class Leg {
       this.rideMin, this.startTime);
 }
 
+// A walk at either end of a trip (CONTRACT.md §2). fromId/toId are stop or
+// place ids. path is flat [lat, lng, ...]; steps are turn-by-turn lines.
+class Walk {
+  final String fromId;
+  final String toId;
+  final int minutes;
+  final int metres;
+  final DateTime startTime;
+  final List<String> steps;
+  final List<double> path;
+  final bool estimated; // true when no footpath route was baked (straight line)
+  const Walk(this.fromId, this.toId, this.minutes, this.metres, this.startTime,
+      this.steps, this.path, {this.estimated = false});
+}
+
 class Journey {
-  final List<Leg> legs;
-  final int totalMin;
+  final List<Leg> legs; // empty for a walk-only trip (walkTo holds the walk)
+  final int totalMin; // door to door, walks included
   final String? notice;
   final bool fallback; // true when any leg uses a RapidKL feeder due to break/weekend
-  const Journey(this.legs, this.totalMin, {this.notice, this.fallback = false});
+  final Walk? walkFrom; // walk from the start place to the first stop
+  final Walk? walkTo; // walk from the last stop to the destination place
+  const Journey(this.legs, this.totalMin,
+      {this.notice, this.fallback = false, this.walkFrom, this.walkTo});
 }
 
 class Planner {
@@ -240,6 +262,142 @@ class Planner {
     }
 
     return unique.take(5).toList();
+  }
+
+  // ---------- Place-to-place trips (CONTRACT.md §2, planTrip) ----------
+
+  static const int walkOnlyMaxM = 1200; // offer a walk-only trip below this
+  static const int _candidateStops = 3;
+
+  /// Lat/lng of a stop or place id, or null.
+  static (double, double)? coords(String id) {
+    final s = stops[id];
+    if (s != null) return (s.lat, s.lng);
+    final p = places[id];
+    if (p != null) return (p.lat, p.lng);
+    return null;
+  }
+
+  /// Display name of a stop or place id.
+  static String name(String id) => stops[id]?.name ?? places[id]?.name ?? id;
+
+  static double _metres((double, double) a, (double, double) b) {
+    const r = 6371000.0;
+    final p1 = a.$1 * math.pi / 180, p2 = b.$1 * math.pi / 180;
+    final dp = p2 - p1, dl = (b.$2 - a.$2) * math.pi / 180;
+    final h = math.sin(dp / 2) * math.sin(dp / 2) +
+        math.cos(p1) * math.cos(p2) * math.sin(dl / 2) * math.sin(dl / 2);
+    return 2 * r * math.asin(math.sqrt(h));
+  }
+
+  // A walk between two ids starting at [start]: the baked footpath route when
+  // there is one, else a straight-line estimate (x1.3 path factor, 80 m/min).
+  static Walk _walk(String fromId, String toId, DateTime start) {
+    final baked = walkPaths['$fromId>$toId'];
+    if (baked != null) {
+      return Walk(fromId, toId, baked.minutes, baked.metres, start,
+          baked.steps, baked.path);
+    }
+    final a = coords(fromId)!, b = coords(toId)!;
+    final m = (_metres(a, b) * 1.3).round();
+    return Walk(fromId, toId, math.max(1, (m / 80).ceil()), m, start,
+        ['Walk about $m m to ${name(toId)}'], [a.$1, a.$2, b.$1, b.$2],
+        estimated: true);
+  }
+
+  static final Set<String> _served = {
+    for (final r in [...shuttleRoutes, ...feederRoutes]) ...r.stops
+  };
+
+  // Stops to try for an end of the trip: the stop itself, or the place's
+  // closest stops that a bus serves (baked walks first, then straight-line
+  // nearest).
+  static List<String> _endStops(String id, {required bool start}) {
+    if (stops.containsKey(id)) return [id];
+    final p = coords(id)!;
+    final baked = <String>[
+      for (final s in _served)
+        if (walkPaths.containsKey(start ? '$id>$s' : '$s>$id')) s
+    ];
+    if (baked.isNotEmpty) {
+      baked.sort((x, y) => walkPaths[start ? '$id>$x' : '$x>$id']!
+          .minutes
+          .compareTo(walkPaths[start ? '$id>$y' : '$y>$id']!.minutes));
+      return baked.take(_candidateStops).toList();
+    }
+    final all = _served.toList()
+      ..sort((x, y) => _metres(p, coords(x)!).compareTo(_metres(p, coords(y)!)));
+    return all.take(_candidateStops).toList();
+  }
+
+  /// Door-to-door trips where each end is a stop id or a place id. Tries the
+  /// closest stops to each place, adds the walks, and ranks by total minutes.
+  /// Includes a walk-only trip when the two ends are close.
+  static List<Journey> planTrip(String fromId, String toId, DateTime when,
+      {DateTime? arriveBy}) {
+    if (coords(fromId) == null || coords(toId) == null || fromId == toId) {
+      return [];
+    }
+    final out = <Journey>[];
+
+    final straight = _metres(coords(fromId)!, coords(toId)!);
+    if (straight <= walkOnlyMaxM) {
+      final w0 = _walk(fromId, toId, when);
+      final start = arriveBy == null
+          ? when
+          : arriveBy.subtract(Duration(minutes: w0.minutes));
+      final w = _walk(fromId, toId, start);
+      out.add(Journey(const [], w.minutes, walkTo: w));
+    }
+
+    for (final fs in _endStops(fromId, start: true)) {
+      for (final ts in _endStops(toId, start: false)) {
+        if (fs == ts) continue;
+        final wf = fs == fromId ? null : _walk(fromId, fs, when);
+        final wfMin = wf?.minutes ?? 0;
+        final wtProbe = ts == toId ? null : _walk(ts, toId, when);
+        final wtMin = wtProbe?.minutes ?? 0;
+        final List<Journey> bus = arriveBy == null
+            ? plan(fs, ts, when.add(Duration(minutes: wfMin)))
+            : plan(fs, ts, when,
+                arriveBy: arriveBy.subtract(Duration(minutes: wtMin)));
+        for (final j in bus) {
+          if (j.legs.isEmpty || j.legs.first.boardStop == null) continue;
+          final first = j.legs.first, last = j.legs.last;
+          final arrive = last.startTime.add(Duration(minutes: last.rideMin));
+          final walkStart = arriveBy == null
+              ? when
+              : first.startTime.subtract(Duration(minutes: wfMin));
+          final total = arriveBy == null
+              ? wfMin + j.totalMin + wtMin
+              : arrive.difference(walkStart).inMinutes + wtMin;
+          out.add(Journey(j.legs, total,
+              notice: j.notice,
+              fallback: j.fallback,
+              walkFrom: wf == null ? null : _walk(fromId, fs, walkStart),
+              walkTo: wtProbe == null ? null : _walk(ts, toId, arrive)));
+        }
+      }
+    }
+
+    if (arriveBy != null) {
+      // Like plan(): one answer, the latest you can leave and still make it.
+      DateTime leave(Journey j) =>
+          j.walkFrom?.startTime ??
+          (j.legs.isEmpty ? j.walkTo!.startTime : j.legs.first.startTime);
+      out.sort((x, y) => leave(y).compareTo(leave(x)));
+      return out.take(1).toList();
+    }
+    out.sort((x, y) => x.totalMin.compareTo(y.totalMin));
+    final seen = <String>{};
+    return out
+        .where((j) => seen.add([
+              j.walkFrom?.toId,
+              ...j.legs.map((l) => '${l.route}>${l.boardStop}>${l.alightStop}'),
+              j.walkTo?.fromId,
+            ].join('|')))
+        .take(5)
+        .toList();
   }
 
   // Arrive-by mode: latest departure such that arrival ≤ byWhen.

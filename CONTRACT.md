@@ -44,6 +44,24 @@ class Journey {
   int totalMin;
   String? notice;      // banner text, e.g. break or weekend fallback
   bool fallback;       // true when a leg uses a RapidKL feeder
+  Walk? walkFrom;      // planTrip only: walk from the start place to the first stop
+  Walk? walkTo;        // planTrip only: walk from the last stop to the destination
+}                      // legs is empty for a walk-only trip (walkTo holds the walk)
+
+// Door to door: each end may be a stop id or a place id (lib/data/places.dart).
+// Tries each place's 3 closest stops, adds the walks, ranks by total minutes
+// (walks included), and offers a walk-only trip under 1.2 km. With arriveBy,
+// returns the single latest-leaving trip, like plan().
+List<Journey> Planner.planTrip(String fromId, String toId, DateTime when,
+    {DateTime? arriveBy});
+
+class Walk {           // a walk at either end of a trip
+  String fromId, toId; // stop or place ids
+  int minutes, metres;
+  DateTime startTime;
+  List<String> steps;  // turn-by-turn, e.g. 'Turn left onto Lingkungan Budi for 120 m'
+  List<double> path;   // flat [lat, lng, ...] along the footpaths
+  bool estimated;      // true = no baked footpath, straight-line estimate
 }
 
 class Leg {
@@ -64,6 +82,8 @@ class Leg {
 Stable helpers:
 
 ```dart
+(double, double)? Planner.coords(String id);        // stop or place lat/lng
+String Planner.name(String id);                     // stop or place name
 ServiceState Planner.serviceState(DateTime when);   // running | breakWindow | weekend
 Journey? Planner.latestDeparture(String toId, DateTime byWhen, {String? fromId});
 ```

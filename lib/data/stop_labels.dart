@@ -2,6 +2,7 @@
 // Dev A's stop names in stops.dart stay untouched: this only adds the
 // residential colleges' full names (Kolej Kediaman) for display.
 
+import 'places.dart';
 import 'stops.dart';
 
 const kkNames = <String, String>{
@@ -17,8 +18,9 @@ const kkNames = <String, String>{
   'kk13': "Pendeta Za'aba",
 };
 
-/// Stop name as stored in the data, e.g. "KK1".
-String stopName(String? id) => id == null ? '—' : stops[id]?.name ?? id;
+/// Stop or place name as stored in the data, e.g. "KK1" or "Padang C".
+String stopName(String? id) =>
+    id == null ? '—' : stops[id]?.name ?? places[id]?.name ?? id;
 
 /// Stop name with the college's full name in brackets, e.g. "KK1 (Pertama)".
 String stopLabel(String id) {
