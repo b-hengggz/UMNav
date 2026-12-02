@@ -206,10 +206,7 @@ class _WalkRowState extends State<WalkRow> {
               size: 22, color: AppColors.navy),
         ),
         title: 'Walk ${w.minutes} min to ${_stopName(w.toId)}',
-        detail: [
-          '${w.metres} m${w.estimated ? ' (approx.)' : ''}',
-          if (steps.length > 1) _open ? 'Hide directions' : 'Show directions',
-        ].join(' · '),
+        detail: '${w.metres} m${steps.length > 1 ? (_open ? ' · Hide directions' : ' · Directions') : ''}',
         extra: _open
             ? [
                 for (final st in steps)
@@ -236,7 +233,7 @@ class _LegRow extends StatelessWidget {
         time: clockOf(leg.startTime),
         marker: RouteBadge(leg.route),
         title: '${_stopName(leg.boardStop)} → ${_stopName(leg.alightStop)}',
-        detail: 'Wait ${leg.waitMin} min · Ride ${leg.rideMin} min',
+        detail: '${leg.waitMin} min wait · ${leg.rideMin} min ride',
         connector: true,
       );
 }

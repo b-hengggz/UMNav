@@ -19,8 +19,25 @@ const kkNames = <String, String>{
 };
 
 /// Stop or place name as stored in the data, e.g. "KK1" or "Padang C".
-String stopName(String? id) =>
-    id == null ? '—' : stops[id]?.name ?? places[id]?.name ?? id;
+/// Place names are condensed for cards/timelines ("KK8 Kolej Kediaman
+/// Kinabalu" → "KK8 Kinabalu") so journey rows stay scannable.
+String stopName(String? id) {
+  if (id == null) return '—';
+  final stop = stops[id];
+  if (stop != null) return stop.name;
+  final place = places[id];
+  if (place == null) return id;
+  return _condense(place.name);
+}
+
+/// "KK8 Kolej Kediaman Kinabalu" → "KK8 Kinabalu";
+/// other long names keep their head and tail words.
+String _condense(String name) {
+  final parts = name.split(' ');
+  if (parts.length <= 3) return name;
+  final tail = parts.sublist(parts.length - 2).join(' ');
+  return '${parts.first} $tail';
+}
 
 /// Stop name with the college's full name in brackets, e.g. "KK1 (Pertama)".
 String stopLabel(String id) {
