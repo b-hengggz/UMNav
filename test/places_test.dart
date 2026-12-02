@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:umnav/data/places.dart';
 import 'package:umnav/data/stops.dart';
+import 'package:umnav/data/walks.dart';
 
 void main() {
   test('every place points at a real stop', () {
@@ -8,6 +9,16 @@ void main() {
       expect(stops.containsKey(p.nearestStop), isTrue, reason: p.id);
       expect(p.walkMin, greaterThan(0), reason: p.id);
     }
+  });
+
+  test('search hint matches the footpath walk the planner uses', () {
+    // e.g. Padang C: "8 min walk from KK1", same as the trip's walk leg.
+    for (final p in places.values) {
+      final w = walkPaths['${p.id}>${p.nearestStop}'];
+      if (w == null) continue;
+      expect(p.walkMin, w.minutes, reason: p.id);
+    }
+    expect(places['padangC']!.walkMin, walkPaths['padangC>kk1']!.minutes);
   });
 
   test('places sit around UM campus', () {
