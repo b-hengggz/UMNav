@@ -18,6 +18,32 @@ class PlanScreen extends StatefulWidget {
 
 class _PlanScreenState extends State<PlanScreen> {
   int _swapTurns = 0; // swap icon spins half a turn per tap
+  bool _swapping = false; // rows are mid cross-slide
+
+  /// Web swapStops(): both rows slide toward each other and fade out, the
+  /// stops swap while hidden, then the rows slide back in.
+  Future<void> _swap() async {
+    if (_swapping) return;
+    setState(() {
+      _swapTurns++;
+      _swapping = true;
+    });
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    if (!mounted) return;
+    st.swap();
+    setState(() => _swapping = false);
+  }
+
+  Widget _slide(Widget row, {required bool down}) => AnimatedSlide(
+        offset: _swapping ? Offset(0, down ? 0.45 : -0.45) : Offset.zero,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeInOut,
+        child: AnimatedOpacity(
+          opacity: _swapping ? 0 : 1,
+          duration: const Duration(milliseconds: 200),
+          child: row,
+        ),
+      );
 
   AppState get st => widget.state;
 
@@ -78,10 +104,12 @@ class _PlanScreenState extends State<PlanScreen> {
     return AppCard(
       child: Column(
         children: [
-          _row('FROM', StopField(
-              stopId: st.fromId,
-              hint: 'Current location',
-              onChanged: st.setFrom)),
+          _slide(
+              _row('FROM', StopField(
+                  stopId: st.fromId,
+                  hint: 'Current location',
+                  onChanged: st.setFrom)),
+              down: true),
           Align(
             alignment: Alignment.centerLeft,
             child: Padding(
@@ -94,10 +122,7 @@ class _PlanScreenState extends State<PlanScreen> {
                   width: 40,
                   height: 40,
                   child: OutlinedButton(
-                    onPressed: () {
-                      setState(() => _swapTurns++);
-                      st.swap();
-                    },
+                    onPressed: _swap,
                     style: OutlinedButton.styleFrom(
                       padding: EdgeInsets.zero,
                       shape: const CircleBorder(),
@@ -112,10 +137,12 @@ class _PlanScreenState extends State<PlanScreen> {
               ),
             ),
           ),
-          _row('TO', StopField(
-              stopId: st.toId,
-              hint: 'Where do you want to go?',
-              onChanged: st.setTo)),
+          _slide(
+              _row('TO', StopField(
+                  stopId: st.toId,
+                  hint: 'Where do you want to go?',
+                  onChanged: st.setTo)),
+              down: false),
           const SizedBox(height: AppSizes.gap),
           PrimaryButton(
             label: 'Find shortest route',

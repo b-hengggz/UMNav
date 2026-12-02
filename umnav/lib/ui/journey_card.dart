@@ -3,12 +3,13 @@
 // per-leg timeline with clock times ending in an "Arrive" row.
 
 import 'package:material_ui/material_ui.dart';
-import '../data/stops.dart';
+import '../data/stop_labels.dart';
 import '../engine/planner.dart';
+import 'journey_map.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
-String _stopName(String? id) => id == null ? '—' : stops[id]?.name ?? id;
+String _stopName(String? id) => stopName(id);
 
 class JourneyCard extends StatelessWidget {
   final Journey journey;
@@ -107,6 +108,27 @@ class JourneyCard extends StatelessWidget {
             title: 'Arrive ${_stopName(toId)}',
             titleColor: AppColors.accent,
             connector: false,
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => JourneyMapPage(
+                    journey: journey, fromId: fromId, toId: toId),
+              )),
+              icon: const Icon(Icons.map_outlined, size: 18),
+              label: const Text('Show on map'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.accent,
+                side: const BorderSide(color: AppColors.border),
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(AppSizes.radiusSm)),
+                textStyle:
+                    const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+              ),
+            ),
           ),
         ],
       ),
