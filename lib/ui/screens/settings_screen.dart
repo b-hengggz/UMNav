@@ -69,31 +69,6 @@ class SettingsScreen extends StatelessWidget {
             ),
           ),
         const SizedBox(height: AppSizes.gap),
-        _SectionLabel('Appearance'),
-        AppCard(
-          child: Material(
-            color: Colors.transparent,
-            child: SwitchListTile(
-              value: state.darkMode,
-              onChanged: state.setDarkMode,
-              title: const Text('Dark theme',
-                  style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.navy)),
-              subtitle: const Text('Easier on the eyes at night',
-                  style:
-                      TextStyle(fontSize: 12.5, color: AppColors.textDim)),
-              secondary: Icon(
-                  state.darkMode
-                      ? Icons.dark_mode_outlined
-                      : Icons.light_mode_outlined,
-                  color: AppColors.accent),
-              dense: true,
-            ),
-          ),
-        ),
-        const SizedBox(height: AppSizes.gap),
         _SectionLabel('About'),
         AppCard(
           child: Column(

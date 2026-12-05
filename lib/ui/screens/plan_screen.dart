@@ -69,14 +69,20 @@ class _PlanScreenState extends State<PlanScreen> {
         if (results != null) ...[
           Align(
             alignment: Alignment.centerLeft,
-            child: TextButton(
+            child: TextButton.icon(
               onPressed: st.clearResults,
+              icon: const Icon(Icons.refresh, size: 18),
+              label: const Text('New search'),
               style: TextButton.styleFrom(
-                  foregroundColor: AppColors.accent,
-                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  foregroundColor: AppColors.accent2Ink,
+                  backgroundColor: AppColors.accent2Light,
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 10, horizontal: 14),
+                  shape: RoundedRectangleBorder(
+                      borderRadius:
+                          BorderRadius.circular(AppSizes.radiusSm)),
                   textStyle: const TextStyle(
-                      fontSize: 15, fontWeight: FontWeight.w600)),
-              child: const Text('New search'),
+                      fontSize: 15, fontWeight: FontWeight.w700)),
             ),
           ),
           if (results.isEmpty)

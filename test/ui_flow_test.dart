@@ -60,10 +60,8 @@ void main() {
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
     expect(find.text('KK3 → UM Central'), findsOneWidget);
-
-    // Theme switch flips the app to the dark palette.
-    await tester.tap(find.text('Dark theme'));
-    await tester.pumpAndSettle();
+    // The dark-theme switch was removed per demo feedback.
+    expect(find.text('Dark theme'), findsNothing);
 
     await tester.tap(find.text('Bus routes'));
     await tester.pumpAndSettle();

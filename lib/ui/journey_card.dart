@@ -150,8 +150,9 @@ class JourneyCard extends StatelessWidget {
               icon: const Icon(Icons.map_outlined, size: 18),
               label: const Text('Show on map'),
               style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.accent,
-                side: const BorderSide(color: AppColors.border),
+                foregroundColor: AppColors.accent2Ink,
+                backgroundColor: AppColors.accent2Light,
+                side: const BorderSide(color: AppColors.accent2),
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(AppSizes.radiusSm)),

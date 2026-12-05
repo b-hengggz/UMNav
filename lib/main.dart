@@ -20,20 +20,16 @@ class UmNavApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: _rootState,
-      builder: (context, _) => MaterialApp(
-        title: 'Bum — UM Campus Bus Route Planner',
-        debugShowCheckedModeBanner: false,
-        theme: buildTheme(dark: _rootState.darkMode),
-        home: const RootPage(),
-      ),
+    return MaterialApp(
+      title: 'Bum — UM Campus Bus Route Planner',
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(),
+      home: const RootPage(),
     );
   }
 }
 
-/// Single app-level state: the theme switch in Settings rebuilds the
-/// MaterialApp through this.
+/// Single app-level state shared by RootPage and the shell screens.
 final AppState _rootState = AppState();
 
 /// Test hook: widget tests share one process, so the singleton state must
@@ -42,7 +38,6 @@ final AppState _rootState = AppState();
 void resetRootStateForTests() {
   _rootState
     ..signedIn = false
-    ..darkMode = false
     ..fromId = null
     ..toId = null
     ..results = null
