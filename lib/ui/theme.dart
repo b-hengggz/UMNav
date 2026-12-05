@@ -18,6 +18,13 @@ class AppColors {
   static const bannerBg = Color(0xFFFFF7E0);
   static const bannerEdge = Color(0xFFE8B931);
   static const bannerText = Color(0xFF6B5514);
+
+  /// Warm secondary accent (amber) for secondary actions — "Show on map",
+  /// "New search" — so the app isn't all blue. Complements the blue
+  /// primary; same family as the arrival flag's accent gold.
+  static const accent2 = Color(0xFFE8A13C);
+  static const accent2Light = Color(0xFFFDF3E0);
+  static const accent2Ink = Color(0xFF7A5215); // text on amberLight
 }
 
 class AppSizes {
@@ -38,6 +45,19 @@ BoxDecoration cardDecoration({double radius = AppSizes.radius}) => BoxDecoration
       boxShadow: cardShadow,
     );
 
+/// Route colour always comes from the data layer (CONTRACT.md §3).
+Color hexColor(String hex) =>
+    Color(int.parse(hex.replaceFirst('#', ''), radix: 16) | 0xFF000000);
+
+/// 12-hour clock, as on the web UI: "8:15 AM".
+String clockOf(DateTime t) {
+  final h12 = t.hour % 12 == 0 ? 12 : t.hour % 12;
+  final mm = t.minute.toString().padLeft(2, '0');
+  return '$h12:$mm ${t.hour < 12 ? 'AM' : 'PM'}';
+}
+
+/// Light/dark ThemeData for the two modes. `dark` is the on/off flag; the
+/// palette + Material scheme come from it.
 ThemeData buildTheme() {
   final scheme = ColorScheme.fromSeed(
     seedColor: AppColors.accent,
@@ -73,15 +93,4 @@ ThemeData buildTheme() {
           borderSide: const BorderSide(color: AppColors.accent, width: 2)),
     ),
   );
-}
-
-/// Route colour always comes from the data layer (CONTRACT.md §3).
-Color hexColor(String hex) =>
-    Color(int.parse(hex.replaceFirst('#', ''), radix: 16) | 0xFF000000);
-
-/// 12-hour clock, as on the web UI: "8:15 AM".
-String clockOf(DateTime t) {
-  final h12 = t.hour % 12 == 0 ? 12 : t.hour % 12;
-  final mm = t.minute.toString().padLeft(2, '0');
-  return '$h12:$mm ${t.hour < 12 ? 'AM' : 'PM'}';
 }

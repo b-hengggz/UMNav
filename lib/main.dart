@@ -29,6 +29,22 @@ class UmNavApp extends StatelessWidget {
   }
 }
 
+/// Single app-level state shared by RootPage and the shell screens.
+final AppState _rootState = AppState();
+
+/// Test hook: widget tests share one process, so the singleton state must
+/// be reset between tests (the previous test may have signed in).
+@visibleForTesting
+void resetRootStateForTests() {
+  _rootState
+    ..signedIn = false
+    ..fromId = null
+    ..toId = null
+    ..results = null
+    ..recent.clear()
+    ..saved.clear();
+}
+
 class RootPage extends StatefulWidget {
   const RootPage({super.key});
   @override
@@ -36,13 +52,7 @@ class RootPage extends StatefulWidget {
 }
 
 class _RootPageState extends State<RootPage> {
-  final _state = AppState();
-
-  @override
-  void dispose() {
-    _state.dispose();
-    super.dispose();
-  }
+  AppState get _state => _rootState;
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +72,7 @@ class _RootPageState extends State<RootPage> {
                 // gate, matching the demo-simplification decision on web.
                 page = SafeArea(
                   key: const ValueKey('onboarding'),
-                  child: OnboardingScreen(onGetStarted: _state.signIn),
+                  child: OnboardingScreen(onEnter: _state.signIn),
                 );
               }
               return AnimatedSwitcher(
