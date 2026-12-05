@@ -14,7 +14,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(const UmNavApp());
-    expect(find.text('Swipe to enter'), findsOneWidget);
+    expect(find.byIcon(Icons.arrow_forward_ios_rounded), findsOneWidget);
 
     await swipeToEnter(tester);
     expect(find.text('Your next stop?'), findsOneWidget);

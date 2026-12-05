@@ -163,20 +163,8 @@ class _SwipeToEnterState extends State<SwipeToEnter> {
                   child: AnimatedOpacity(
                     opacity: (1 - progress * 1.4).clamp(0.0, 1.0),
                     duration: const Duration(milliseconds: 120),
-                    child: const Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.chevron_right,
-                            size: 18, color: AppColors.textDim),
-                        Text('Swipe to enter',
-                            style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.textDim)),
-                        Icon(Icons.chevron_right,
-                            size: 18, color: AppColors.textDim),
-                      ],
-                    ),
+                    child: const Icon(Icons.chevron_right,
+                        size: 20, color: AppColors.textDim),
                   ),
                 ),
               ),
