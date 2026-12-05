@@ -158,14 +158,10 @@ class _SwipeToEnterState extends State<SwipeToEnter> {
               Positioned(
                 left: 4,
                 top: 4,
-                right: 20,
-                child: Center(
-                  child: AnimatedOpacity(
-                    opacity: (1 - progress * 1.4).clamp(0.0, 1.0),
-                    duration: const Duration(milliseconds: 120),
-                    child: const Icon(Icons.chevron_right,
-                        size: 20, color: AppColors.textDim),
-                  ),
+                right: 4,
+                child: IgnorePointer(
+                  // purely decorative: the blue fill that grows with the drag
+                  child: SizedBox(height: 52),
                 ),
               ),
               Positioned(
