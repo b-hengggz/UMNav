@@ -72,7 +72,7 @@ class _RootPageState extends State<RootPage> {
                 // gate, matching the demo-simplification decision on web.
                 page = SafeArea(
                   key: const ValueKey('onboarding'),
-                  child: OnboardingScreen(onGetStarted: _state.signIn),
+                  child: OnboardingScreen(onEnter: _state.signIn),
                 );
               }
               return AnimatedSwitcher(

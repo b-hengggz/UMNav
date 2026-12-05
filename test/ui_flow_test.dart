@@ -8,16 +8,15 @@ import 'package:umnav/main.dart';
 import 'package:umnav/ui/journey_map.dart';
 
 void main() {
-  testWidgets('get started → plan → save → settings tab', (tester) async {
+  testWidgets('swipe to enter → plan → save → settings tab', (tester) async {
     tester.view.physicalSize = const Size(400, 860);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(const UmNavApp());
-    expect(find.text('Get started'), findsOneWidget);
+    expect(find.text('Swipe to enter'), findsOneWidget);
 
-    await tester.tap(find.text('Get started'));
-    await tester.pumpAndSettle();
+    await swipeToEnter(tester);
     expect(find.text('Your next stop?'), findsOneWidget);
 
     // Demo clock row (was the floating pill): pick Tuesday morning so the
@@ -70,16 +69,37 @@ void main() {
     expect(shuttleRoutes.length + feederRoutes.length, greaterThan(0));
   });
 
-  testWidgets('no sign-in gate — Get started enters the app directly',
+  testWidgets('no sign-in gate — swipe unlocks the app directly',
       (tester) async {
-    // Default 800x600 test screen: onboarding must scroll, not overflow.
+    // The default 800x600 screen puts the slider below the fold where the
+    // drag gesture can't reach it; use a phone-sized screen like test one.
+    tester.view.physicalSize = const Size(400, 860);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     // Reset the shared app state: the previous test left it signed in.
     resetRootStateForTests();
     await tester.pumpWidget(const UmNavApp());
     // The sign-in link and mock form are gone (dropped for the hackathon demo).
     expect(find.text('Already have an account? Sign in'), findsNothing);
-    await tester.tap(find.text('Get started'));
-    await tester.pumpAndSettle();
+    await swipeToEnter(tester);
     expect(find.text('Your next stop?'), findsOneWidget);
   });
+}
+
+/// Drags the swipe-to-enter thumb fully right like a user unlocking, then
+/// waits out the 900ms logo splash before the app opens. No pumps between
+/// the moves: a mid-drag pump lets the outer scroll view steal the gesture.
+Future<void> swipeToEnter(WidgetTester tester) async {
+  final thumb = find.byIcon(Icons.arrow_forward_ios_rounded);
+  await tester.ensureVisible(thumb.first);
+  await tester.pumpAndSettle();
+  final center = tester.getCenter(thumb.first);
+  final gesture = await tester.startGesture(center);
+  for (var i = 0; i < 9; i++) {
+    await gesture.moveBy(const Offset(40, 0));
+  }
+  await gesture.up();
+  await tester.pump(); // unlock registers
+  await tester.pump(const Duration(milliseconds: 1000)); // splash plays out
+  await tester.pumpAndSettle();
 }

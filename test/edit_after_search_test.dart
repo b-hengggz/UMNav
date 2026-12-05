@@ -22,7 +22,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(const UmNavApp());
-    await tester.tap(find.text('Get started'));
+    await swipeToEnter(tester);
     await tester.pumpAndSettle();
 
     await _pick(tester, 0, 'KK10', 'KK8 / KK10 / FSKTM');
@@ -61,4 +61,23 @@ void main() {
     expect(s.results, isNotNull);
     expect(s.recent.first.fromId, 'padangC');
   });
+
+}
+
+/// Drags the swipe-to-enter thumb fully right like a user unlocking, then
+/// waits out the 900ms logo splash before the app opens. No pumps between
+/// the moves: a mid-drag pump lets the outer scroll view steal the gesture.
+Future<void> swipeToEnter(WidgetTester tester) async {
+  final thumb = find.byIcon(Icons.arrow_forward_ios_rounded);
+  await tester.ensureVisible(thumb.first);
+  await tester.pumpAndSettle();
+  final center = tester.getCenter(thumb.first);
+  final gesture = await tester.startGesture(center);
+  for (var i = 0; i < 9; i++) {
+    await gesture.moveBy(const Offset(40, 0));
+  }
+  await gesture.up();
+  await tester.pump(); // unlock registers
+  await tester.pump(const Duration(milliseconds: 1000)); // splash plays out
+  await tester.pumpAndSettle();
 }
