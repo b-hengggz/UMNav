@@ -52,6 +52,9 @@ class AppState extends ChangeNotifier {
   TimeOfDay? arriveByTime;
   DemoPreset demo = const DemoPreset('Now', null);
 
+  /// Theme chosen in Settings; null = follow the system.
+  bool darkMode = false;
+
   /// null = no search run yet (results panel hidden).
   List<Journey>? results;
   String? banner;
@@ -117,6 +120,11 @@ class AppState extends ChangeNotifier {
   void setDemo(DemoPreset preset) {
     demo = preset;
     if (results != null) search(); // keep results in step with the clock
+    notifyListeners();
+  }
+
+  void setDarkMode(bool dark) {
+    darkMode = dark;
     notifyListeners();
   }
 

@@ -1,5 +1,5 @@
 // UI smoke test: onboarding → app shell → plan a trip → journey card shows,
-// save it, find it on the Saved tab; Bus routes lists every route.
+// save it, find it in Settings; Bus routes lists every route.
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,7 +8,7 @@ import 'package:umnav/main.dart';
 import 'package:umnav/ui/journey_map.dart';
 
 void main() {
-  testWidgets('get started → plan → save → saved tab', (tester) async {
+  testWidgets('get started → plan → save → settings tab', (tester) async {
     tester.view.physicalSize = const Size(400, 860);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -20,7 +20,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Your next stop?'), findsOneWidget);
 
-    // Pin the clock to a Tuesday morning so the shuttles are running.
+    // Demo clock row (was the floating pill): pick Tuesday morning so the
+    // shuttles are running.
     await tester.tap(find.text('Now'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tue 8:15 AM').last);
@@ -55,9 +56,14 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Save trip').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Saved'));
+    // Saved trips now live inside the Settings tab.
+    await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
     expect(find.text('KK3 → UM Central'), findsOneWidget);
+
+    // Theme switch flips the app to the dark palette.
+    await tester.tap(find.text('Dark theme'));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Bus routes'));
     await tester.pumpAndSettle();
@@ -69,6 +75,8 @@ void main() {
   testWidgets('no sign-in gate — Get started enters the app directly',
       (tester) async {
     // Default 800x600 test screen: onboarding must scroll, not overflow.
+    // Reset the shared app state: the previous test left it signed in.
+    resetRootStateForTests();
     await tester.pumpWidget(const UmNavApp());
     // The sign-in link and mock form are gone (dropped for the hackathon demo).
     expect(find.text('Already have an account? Sign in'), findsNothing);

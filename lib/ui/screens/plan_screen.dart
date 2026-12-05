@@ -61,6 +61,7 @@ class _PlanScreenState extends State<PlanScreen> {
             title: 'Your next stop?',
             subtitle: 'Find the shortest way around campus.'),
         _searchCard(),
+        _demoClockRow(),
         if (results == null && st.recent.isNotEmpty) ...[
           const SectionHead(title: 'Recent'),
           for (final p in st.recent) _PairTile(pair: p, onTap: () => st.usePair(p)),
@@ -75,7 +76,7 @@ class _PlanScreenState extends State<PlanScreen> {
                   padding: const EdgeInsets.symmetric(vertical: 10),
                   textStyle: const TextStyle(
                       fontSize: 15, fontWeight: FontWeight.w600)),
-              child: const Text('← New search'),
+              child: const Text('New search'),
             ),
           ),
           if (results.isEmpty)
@@ -159,6 +160,51 @@ class _PlanScreenState extends State<PlanScreen> {
   }
 
   static const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
+  /// Demo clock (was the floating pill): judges pick a simulated time to
+  /// see break/weekend fallback logic live. Inline and quiet.
+  Widget _demoClockRow() {
+    final presets = demoPresets();
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSizes.gap),
+      child: Row(
+        children: [
+          const Icon(Icons.schedule_outlined,
+              size: 16, color: AppColors.textDim),
+          const SizedBox(width: 6),
+          const Text('Time',
+              style: TextStyle(
+                  fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textDim)),
+          const SizedBox(width: 8),
+          Expanded(
+            child: SizedBox(
+              height: 34,
+              child: SegmentedButton<int>(
+                showSelectedIcon: false,
+                segments: [
+                  for (var i = 0; i < presets.length; i++)
+                    ButtonSegment(value: i, label: Text(presets[i].label)),
+                ],
+                selected: {
+                  presets.indexWhere((p) => p.label == st.demo.label)
+                },
+                onSelectionChanged: (s) => st.setDemo(presets[s.first]),
+                style: SegmentedButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  foregroundColor: AppColors.textDim,
+                  selectedForegroundColor: AppColors.accent,
+                  selectedBackgroundColor: AppColors.accentLight,
+                  side: const BorderSide(color: AppColors.border),
+                  textStyle: const TextStyle(
+                      fontSize: 12, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   /// "Leave now / Arrive by" toggle; in arrive-by mode a time chip opens the
   /// time picker. The time lands on the demo clock's day (see AppState).

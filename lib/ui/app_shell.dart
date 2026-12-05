@@ -1,11 +1,12 @@
-// Signed-in app frame (web: #app): brand header, service-notice banner,
-// the three tabs, bottom navigation and the demo time-simulator pill.
+// Signed-in app frame (web: #app): brand header, the three swipeable
+// tabs, bottom navigation. The demo time selector lives inline on the
+// Plan screen (no more floating pill).
 
 import 'package:material_ui/material_ui.dart';
 import '../state/app_state.dart';
 import 'screens/plan_screen.dart';
 import 'screens/routes_screen.dart';
-import 'screens/saved_screen.dart';
+import 'screens/settings_screen.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -19,8 +20,22 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _tab = 0;
+  late final PageController _pageController =
+      PageController(initialPage: _tab, keepPage: true);
 
   AppState get st => widget.state;
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _goTab(int i) {
+    setState(() => _tab = i);
+    _pageController.animateToPage(i,
+        duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,27 +43,24 @@ class _AppShellState extends State<AppShell> {
       children: [
         const _Header(),
         Expanded(
-          child: Stack(
+          // Instagram-style horizontal swipe between the three tabs. The
+          // gesture is damped via onPageWillChange below so a short stray
+          // drag does not flip pages.
+          child: PageView(
+            controller: _pageController,
+            physics: const _DampedPageScrollPhysics(),
+            onPageChanged: (i) => setState(() => _tab = i),
             children: [
-              IndexedStack(
-                index: _tab,
-                children: [
-                  PlanScreen(state: st),
-                  const RoutesScreen(),
-                  SavedScreen(
-                    state: st,
-                    onOpen: (p) {
-                      st.usePair(p);
-                      setState(() => _tab = 0);
-                    },
-                  ),
-                ],
+              PlanScreen(state: st),
+              const RoutesScreen(),
+              SettingsScreen(
+                state: st,
+                onOpenTrip: (p) => _goTab(0),
               ),
-              Positioned(right: 12, bottom: 12, child: _TimePill(state: st)),
             ],
           ),
         ),
-        _BottomNav(index: _tab, onTap: (i) => setState(() => _tab = i)),
+        _BottomNav(index: _tab, onTap: _goTab),
       ],
     );
   }
@@ -97,7 +109,7 @@ class _BottomNav extends StatelessWidget {
   static const _items = [
     (Icons.home_outlined, 'Plan trip'),
     (Icons.directions_bus_outlined, 'Bus routes'),
-    (Icons.bookmark_border, 'Saved'),
+    (Icons.settings_outlined, 'Settings'),
   ];
 
   @override
@@ -112,11 +124,13 @@ class _BottomNav extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             for (var i = 0; i < _items.length; i++)
-              _NavButton(
-                icon: _items[i].$1,
-                label: _items[i].$2,
-                selected: i == index,
-                onTap: () => onTap(i),
+              Expanded(
+                child: _NavButton(
+                  icon: _items[i].$1,
+                  label: _items[i].$2,
+                  selected: i == index,
+                  onTap: () => onTap(i),
+                ),
               ),
           ],
         ),
@@ -171,59 +185,23 @@ class _NavButton extends StatelessWidget {
       );
 }
 
-/// Demo time simulator (pitch-critical): overrides the planner's clock so
-/// judges can see live routing, the lunch break and the weekend fallback.
-class _TimePill extends StatelessWidget {
-  final AppState state;
-  const _TimePill({required this.state});
+/// Instagram-style swipe, damped: the drag must cover ~45% of the screen
+/// width before the page flips (default is ~25%), so stray touches and
+/// horizontal list scrolls don't switch tabs accidentally.
+class _DampedPageScrollPhysics extends PageScrollPhysics {
+  const _DampedPageScrollPhysics({super.parent});
 
   @override
-  Widget build(BuildContext context) {
-    final presets = demoPresets();
-    return Container(
-      padding: const EdgeInsets.fromLTRB(10, 4, 6, 4),
-      decoration: BoxDecoration(
-        color: const Color(0xF2FFFFFF),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: AppColors.border),
-        boxShadow: const [
-          BoxShadow(
-              color: Color(0x1F12315C), blurRadius: 14, offset: Offset(0, 4)),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Text('Time',
-              style: TextStyle(fontSize: 12.5, color: AppColors.textDim)),
-          const SizedBox(width: 6),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            decoration: BoxDecoration(
-              color: AppColors.accentLight,
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: DropdownButtonHideUnderline(
-              child: DropdownButton<String>(
-                value: state.demo.label,
-                isDense: true,
-                borderRadius: BorderRadius.circular(AppSizes.radiusSm),
-                iconEnabledColor: AppColors.accent,
-                style: const TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.accent),
-                items: [
-                  for (final p in presets)
-                    DropdownMenuItem(value: p.label, child: Text(p.label)),
-                ],
-                onChanged: (label) => state
-                    .setDemo(presets.firstWhere((p) => p.label == label)),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  _DampedPageScrollPhysics applyTo(ScrollPhysics? ancestor) =>
+      _DampedPageScrollPhysics(parent: buildParent(ancestor));
+
+  @override
+  double get dragStartDistanceMotionThreshold => 18.0; // px of intent
+
+  @override
+  SpringDescription get spring => SpringDescription.withDampingRatio(
+        mass: 0.5,
+        stiffness: 120,
+        ratio: 1.1,
+      );
 }

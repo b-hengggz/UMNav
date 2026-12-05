@@ -29,13 +29,13 @@ void main() {
     await _pick(tester, 1, 'Padang', 'Padang C');
     await tester.tap(find.text('Find shortest route'));
     await tester.pumpAndSettle();
-    expect(find.text('← New search'), findsOneWidget);
+    expect(find.text('New search'), findsOneWidget);
 
     // Start typing a new destination: the old results go, no crash.
     await tester.enterText(find.byType(TextField).at(1), 'Padang');
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    expect(find.text('← New search'), findsNothing);
+    expect(find.text('New search'), findsNothing);
     expect(find.text('Your next stop?'), findsOneWidget);
     // What was typed stays in the field.
     expect(find.widgetWithText(TextField, 'Padang'), findsOneWidget);
@@ -48,7 +48,7 @@ void main() {
     await tester.enterText(find.byType(TextField).at(0), 'KK');
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    expect(find.text('← New search'), findsNothing);
+    expect(find.text('New search'), findsNothing);
   });
 
   test('swapping with results showing re-plans the swapped trip', () {
