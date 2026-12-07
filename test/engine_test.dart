@@ -44,8 +44,10 @@ void main() {
     expect(j1b, isNotEmpty);
     expect(j1b[0].legs.single.route, 'AB', reason: legStr(j1b[0]));
     expect(j1b[0].legs.single.rideMin, 3);
-    expect(j1b[0].notice ?? '', contains('quicker way'),
-        reason: j1b[0].notice);
+    // BA would have to go past UM Central and round again, which riders
+    // can't do (each run ends at UM Central), so BA is not offered at all.
+    expect(j1b.where((j) => j.legs.length == 1 && j.legs[0].route == 'BA'),
+        isEmpty);
   });
 
   test('timetabled shuttles run one way only', () {
