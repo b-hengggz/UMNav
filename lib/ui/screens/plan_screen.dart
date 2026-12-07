@@ -172,24 +172,32 @@ class _PlanScreenState extends State<PlanScreen> {
   Widget _demoClockRow() {
     final presets = demoPresets();
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSizes.gap),
-      child: Row(
+      padding: const EdgeInsets.only(top: AppSizes.gap, bottom: AppSizes.gap),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.schedule_outlined,
-              size: 16, color: AppColors.textDim),
-          const SizedBox(width: 6),
-          const Text('Time',
-              style: TextStyle(
-                  fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textDim)),
-          const SizedBox(width: 8),
-          Expanded(
+          const Row(children: [
+            Icon(Icons.schedule_outlined, size: 16, color: AppColors.textDim),
+            SizedBox(width: 6),
+            Text('Demo time',
+                style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textDim)),
+          ]),
+          const SizedBox(height: 6),
+          SizedBox(
+            width: double.infinity,
             child: SizedBox(
-              height: 34,
+              height: 36,
               child: SegmentedButton<int>(
                 showSelectedIcon: false,
                 segments: [
                   for (var i = 0; i < presets.length; i++)
-                    ButtonSegment(value: i, label: Text(presets[i].label)),
+                    ButtonSegment(
+                        value: i,
+                        label: Text(presets[i].label,
+                            maxLines: 1, softWrap: false)),
                 ],
                 selected: {
                   presets.indexWhere((p) => p.label == st.demo.label)
@@ -201,6 +209,7 @@ class _PlanScreenState extends State<PlanScreen> {
                   selectedForegroundColor: AppColors.accent,
                   selectedBackgroundColor: AppColors.accentLight,
                   side: const BorderSide(color: AppColors.border),
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
                   textStyle: const TextStyle(
                       fontSize: 12, fontWeight: FontWeight.w700),
                 ),

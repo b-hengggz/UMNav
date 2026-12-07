@@ -2,6 +2,7 @@
 // After the swipe completes, a brief logo splash plays, then the app opens.
 
 import 'package:material_ui/material_ui.dart';
+import '../landmark_backdrop.dart';
 import '../theme.dart';
 import '../widgets.dart';
 
@@ -39,7 +40,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     // slider's LayoutBuilder cannot feed intrinsic dimensions.)
     return LayoutBuilder(
       key: const ValueKey('onboarding'),
-      builder: (context, box) => SingleChildScrollView(
+      // Faint DTC photo behind the hero, sitting just above the slider.
+      builder: (context, box) => LandmarkBackdrop(
+        opacity: 0.13,
+        bottomInset: 100,
+        child: SingleChildScrollView(
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: box.maxHeight),
           child: Padding(
@@ -68,6 +73,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
         ),
+      ),
       ),
     );
   }
@@ -367,7 +373,7 @@ class _SwipeToEnterState extends State<SwipeToEnter> {
                           decoration: BoxDecoration(
                             color: progress > 0
                                 ? Colors.white
-                                : AppColors.accent,
+                                : AppColors.accent2,
                             borderRadius: BorderRadius.circular(26),
                             boxShadow: [
                               BoxShadow(
@@ -387,7 +393,7 @@ class _SwipeToEnterState extends State<SwipeToEnter> {
                                 letterSpacing: 0.5,
                                 color: progress > 0
                                     ? AppColors.accent
-                                    : Colors.white,
+                                    : AppColors.navy,
                               )),
                         ),
                       ),

@@ -93,7 +93,7 @@ class JourneyCard extends StatelessWidget {
                 tooltip: saved ? 'Remove from saved' : 'Save trip',
                 onPressed: onToggleSave,
                 icon: Icon(saved ? Icons.star_rounded : Icons.star_outline_rounded,
-                    color: saved ? const Color(0xFFE8B931) : AppColors.textDim),
+                    color: saved ? AppColors.accent2 : AppColors.textDim),
               ),
             ],
           ),
