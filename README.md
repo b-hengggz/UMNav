@@ -68,10 +68,11 @@ Built for UM students living in the residential colleges, starting with [friend'
 
 ## 👥 Team SON
 
-Lim Bi Heng - Full Stack Developer, Team Coordination
+Lim Bi Heng - Full Stack lead, Team Coordination
 Wai Zheng Hao - Frontend lead
-Aaron Ng Qiao Ze - 
+Aaron Ng Qiao Ze - UI Designer, Visual Designer
 Haireshwaran - Lead Pitcher, QA tester
+
 ---
 
 *Made at UM, for UM. ILMUcode: Jom Bina 2026.*
