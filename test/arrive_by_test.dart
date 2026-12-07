@@ -112,10 +112,14 @@ void main() {
 /// waits out the 900ms logo splash before the app opens. No pumps between
 /// the moves: a mid-drag pump lets the outer scroll view steal the gesture.
 Future<void> swipeToEnter(WidgetTester tester) async {
-  final thumb = find.byIcon(Icons.arrow_forward_ios_rounded);
-  await tester.ensureVisible(thumb.first);
-  await tester.pumpAndSettle();
-  final center = tester.getCenter(thumb.first);
+  // two bus icons exist now (orbit + slider); the slider bus is the lower one
+  final bus = find.byIcon(Icons.directions_bus_filled_rounded);
+  await tester.ensureVisible(bus.last);
+  // bounded: the riding bus bobs forever, pumpAndSettle never settles
+  await tester.pump(const Duration(milliseconds: 100));
+  // the bus icon is display-only; the drag surface is the thumb pad below it
+  final c = tester.getCenter(bus.last);
+  final center = Offset(c.dx, c.dy + 18);
   final gesture = await tester.startGesture(center);
   for (var i = 0; i < 9; i++) {
     await gesture.moveBy(const Offset(40, 0));
@@ -123,5 +127,5 @@ Future<void> swipeToEnter(WidgetTester tester) async {
   await gesture.up();
   await tester.pump(); // unlock registers
   await tester.pump(const Duration(milliseconds: 1000)); // splash plays out
-  await tester.pumpAndSettle();
+  await tester.pump(const Duration(milliseconds: 300));
 }

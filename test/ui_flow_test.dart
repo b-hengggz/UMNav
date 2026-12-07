@@ -14,7 +14,10 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(const UmNavApp());
-    expect(find.byIcon(Icons.arrow_forward_ios_rounded), findsOneWidget);
+    // one bus drives across the hero scene, one rides the slider
+    expect(find.byIcon(Icons.directions_bus_filled_rounded), findsNWidgets(2));
+    expect(find.image(const AssetImage('assets/logo/um_crest.png')),
+        findsOneWidget);
 
     await swipeToEnter(tester);
     expect(find.text('Your next stop?'), findsOneWidget);
@@ -89,11 +92,17 @@ void main() {
 /// Drags the swipe-to-enter thumb fully right like a user unlocking, then
 /// waits out the 900ms logo splash before the app opens. No pumps between
 /// the moves: a mid-drag pump lets the outer scroll view steal the gesture.
+/// Bounded pumps only — the riding bus bobs forever, so pumpAndSettle
+/// never settles on the lock screen.
 Future<void> swipeToEnter(WidgetTester tester) async {
-  final thumb = find.byIcon(Icons.arrow_forward_ios_rounded);
-  await tester.ensureVisible(thumb.first);
-  await tester.pumpAndSettle();
-  final center = tester.getCenter(thumb.first);
+  // two bus icons exist now (orbit + slider); the slider bus is the lower one
+  final bus = find.byIcon(Icons.directions_bus_filled_rounded);
+  await tester.ensureVisible(bus.last);
+  // bounded: the riding bus bobs forever, pumpAndSettle never settles
+  await tester.pump(const Duration(milliseconds: 100));
+  // the bus icon is display-only; the drag surface is the thumb pad below it
+  final c = tester.getCenter(bus.last);
+  final center = Offset(c.dx, c.dy + 18);
   final gesture = await tester.startGesture(center);
   for (var i = 0; i < 9; i++) {
     await gesture.moveBy(const Offset(40, 0));
@@ -101,5 +110,5 @@ Future<void> swipeToEnter(WidgetTester tester) async {
   await gesture.up();
   await tester.pump(); // unlock registers
   await tester.pump(const Duration(milliseconds: 1000)); // splash plays out
-  await tester.pumpAndSettle();
+  await tester.pump(const Duration(milliseconds: 300));
 }
