@@ -60,17 +60,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 const SizedBox(height: 6),
                 const Text('Find the shortest way around campus.',
                     style: TextStyle(color: AppColors.textDim, fontSize: 15)),
-                const SizedBox(height: 32),
-                const _Bullet(
-                    Icons.timer_outlined, 'Ranked journeys with live ETAs'),
-                const SizedBox(height: 12),
-                const _Bullet(
-                    Icons.sync_alt, 'Direct or one transfer via UM Central'),
-                const SizedBox(height: 12),
-                const _Bullet(
-                    Icons.directions_bus_outlined, 'Weekend & break RapidKL fallback'),
-                const SizedBox(height: 32),
-                SwipeToEnter(onUnlocked: _onUnlocked),
+                // push the slider toward the bottom (a Spacer needs bounded
+                // height, which a scroll column lacks)
+                SizedBox(
+                    height:
+                        (box.maxHeight - 320).clamp(24.0, double.infinity)),
+                // slider is a touch shorter than full width
+                FractionallySizedBox(
+                  widthFactor: 0.8,
+                  alignment: Alignment.center,
+                  child: SwipeToEnter(onUnlocked: _onUnlocked),
+                ),
               ],
             ),
           ),
@@ -230,31 +230,4 @@ class _Splash extends StatelessWidget {
       ),
     );
   }
-}
-
-class _Bullet extends StatelessWidget {
-  final IconData icon;
-  final String text;
-  const _Bullet(this.icon, this.text);
-
-  @override
-  Widget build(BuildContext context) => AppCard(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
-        child: Row(
-          children: [
-            Container(
-              width: 36,
-              height: 36,
-              decoration: const BoxDecoration(
-                  color: AppColors.accentLight, shape: BoxShape.circle),
-              child: Icon(icon, size: 18, color: AppColors.accent),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-                child: Text(text,
-                    style:
-                        const TextStyle(fontSize: 15, color: AppColors.navy))),
-          ],
-        ),
-      );
 }
