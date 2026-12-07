@@ -94,6 +94,45 @@ void main() {
       expect(legStopIds(leg), ['kk7', 'kk10']);
     });
 
+    test('segments run in travel order: walk, bus legs, walk', () {
+      final pairs = [
+        ('rcKK10', 'kk1'), // the reported trip: walk, then bus
+        ('kk1', 'rcKK10'), // bus, then walk
+        ('kk3', 'pantaiPermai'),
+      ];
+      var sawWalkFirst = false, sawWalkLast = false;
+      for (final (from, to) in pairs) {
+        for (final j in Planner.planTrip(from, to, DateTime(2026, 12, 1, 9))) {
+          final segs = journeySegments(j);
+          final walkFirst = j.walkFrom != null && j.walkFrom!.path.length >= 4;
+          final walkLast = j.walkTo != null && j.walkTo!.path.length >= 4;
+          if (walkFirst) {
+            sawWalkFirst = true;
+            expect(segs.first.isWalk, isTrue, reason: '$from>$to');
+            expect(segs.first.points.first.latitude, j.walkFrom!.path[0]);
+          }
+          if (walkLast && j.legs.isNotEmpty) {
+            sawWalkLast = true;
+            expect(segs.last.isWalk, isTrue, reason: '$from>$to');
+          }
+          final bus = [
+            for (final s in segs)
+              if (!s.isWalk) s,
+          ];
+          final legs = [
+            for (final l in j.legs)
+              if (legPoints(l).length >= 2) l,
+          ];
+          expect(bus.length, legs.length, reason: '$from>$to');
+          for (final (i, l) in legs.indexed) {
+            expect(bus[i].points, legPoints(l), reason: '$from>$to leg $i');
+          }
+        }
+      }
+      expect(sawWalkFirst, isTrue, reason: 'cover a walk-then-bus trip');
+      expect(sawWalkLast, isTrue, reason: 'cover a bus-then-walk trip');
+    });
+
     test('markers: each board stop, then the final stop, numbered', () {
       final j = Planner.plan('kk3', 'pantaiPermai', DateTime(2026, 12, 1, 9));
       expect(j, isNotEmpty);

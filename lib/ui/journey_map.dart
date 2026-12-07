@@ -95,19 +95,37 @@ class JourneyStopMark {
   const JourneyStopMark(this.number, this.stopId, this.color);
 }
 
-/// Footpath points for the walks at each end of a journey (start walk
-/// first), each at least two points.
-List<List<LatLng>> walkLines(Journey j) => [
-  for (final w in [j.walkFrom, j.walkTo])
-    if (w != null && w.path.length >= 4)
-      [
-        for (var i = 0; i + 1 < w.path.length; i += 2)
-          LatLng(w.path[i], w.path[i + 1]),
-      ],
-];
-
 /// Colour of walk lines and of the start/end place markers.
 const walkColor = Color(0xFF5B6B80);
+
+/// One drawn piece of a journey: a walk or a bus leg.
+class JourneySegment {
+  final List<LatLng> points;
+  final Color color;
+  final bool isWalk;
+  const JourneySegment(this.points, this.color, {this.isWalk = false});
+}
+
+/// The journey's lines in the order the rider travels them: the walk to the
+/// first stop, each bus leg, then the walk to the destination. Pieces with
+/// fewer than two points are left out.
+List<JourneySegment> journeySegments(Journey j) {
+  List<LatLng>? walk(Walk? w) => w != null && w.path.length >= 4
+      ? [
+          for (var i = 0; i + 1 < w.path.length; i += 2)
+            LatLng(w.path[i], w.path[i + 1]),
+        ]
+      : null;
+  return [
+    if (walk(j.walkFrom) case final pts?)
+      JourneySegment(pts, walkColor, isWalk: true),
+    for (final leg in j.legs)
+      if (legPoints(leg) case final pts when pts.length >= 2)
+        JourneySegment(pts, _routeColor(leg.route)),
+    if (walk(j.walkTo) case final pts?)
+      JourneySegment(pts, walkColor, isWalk: true),
+  ];
+}
 
 List<JourneyStopMark> journeyStopMarks(Journey j) {
   final marks = <JourneyStopMark>[];
@@ -207,21 +225,22 @@ class _JourneyMapState extends State<JourneyMap> {
   @override
   Widget build(BuildContext context) {
     final j = widget.journey;
+    // In travel order, so the 3D map draws them one after another:
+    // walk to the first stop, each bus leg, then the walk to the destination.
     final lines = [
-      for (final leg in j.legs)
-        if (legPoints(leg) case final pts when pts.length >= 2)
-          Polyline(
-            points: pts,
-            color: _routeColor(leg.route).withValues(alpha: 0.85),
-            strokeWidth: 5,
-          ),
-      for (final pts in walkLines(j))
-        Polyline(
-          points: pts,
-          color: walkColor,
-          strokeWidth: 4,
-          pattern: StrokePattern.dotted(),
-        ),
+      for (final seg in journeySegments(j))
+        seg.isWalk
+            ? Polyline(
+                points: seg.points,
+                color: walkColor,
+                strokeWidth: 4,
+                pattern: StrokePattern.dotted(),
+              )
+            : Polyline(
+                points: seg.points,
+                color: seg.color.withValues(alpha: 0.85),
+                strokeWidth: 5,
+              ),
     ];
     final marks = journeyStopMarks(j);
     final allPoints = [
