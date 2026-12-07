@@ -1,6 +1,8 @@
 // Page 1 — onboarding with an iPhone-alarm-style "swipe to enter" slider.
 // After the swipe completes, a brief logo splash plays, then the app opens.
 
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -60,11 +62,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 const SizedBox(height: 6),
                 const Text('Find the shortest way around campus.',
                     style: TextStyle(color: AppColors.textDim, fontSize: 15)),
+                const SizedBox(height: 20),
+                // bus orbits a globe — "goes around anywhere"
+                const _BusOrbit(size: 150),
                 // push the slider toward the bottom (a Spacer needs bounded
                 // height, which a scroll column lacks)
                 SizedBox(
                     height:
-                        (box.maxHeight - 320).clamp(24.0, double.infinity)),
+                        (box.maxHeight - 460).clamp(24.0, double.infinity)),
                 // slider is a touch shorter than full width
                 FractionallySizedBox(
                   widthFactor: 0.8,
@@ -82,6 +87,106 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
 /// iPhone-alarm-style slider: drag the thumb right past the threshold and
 /// release to unlock; release early and the thumb springs back.
+/// A globe with a bus orbiting it: the bus travels a tilted circular path,
+/// scaling up in front and shrinking behind so it reads as circling in 3D.
+class _BusOrbit extends StatefulWidget {
+  final double size;
+  const _BusOrbit({required this.size});
+
+  @override
+  State<_BusOrbit> createState() => _BusOrbitState();
+}
+
+class _BusOrbitState extends State<_BusOrbit>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _orbit = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 7000),
+  )..repeat();
+
+  @override
+  void dispose() {
+    _orbit.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.size;
+    const tilt = -0.25; // radians, orbits on a slight diagonal
+    return SizedBox(
+      width: s,
+      height: s,
+      child: AnimatedBuilder(
+        animation: _orbit,
+        builder: (context, _) {
+          final a = _orbit.value * 2 * math.pi;
+          // orbit position (cos, sin) around the center; y scaled to ellipse
+          final x = math.cos(a) * (s / 2 - 26);
+          final yRaw = math.sin(a) * (s / 2 - 26) * 0.45;
+          // rotate the whole orbit by the tilt
+          final y = yRaw * math.cos(tilt) + x * math.sin(tilt) * 0.6;
+          // in front (lower half) the bus is big; behind (upper half) small
+          final inFront = math.sin(a) > 0;
+          final scale = inFront ? 1.0 : 0.62;
+          final bus = Transform.translate(
+            offset: Offset(x, y),
+            child: Transform.scale(
+              scale: scale,
+              alignment: Alignment.center,
+              child: Container(
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: AppColors.card,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                        color: Color(0x2912315C)
+                            .withValues(alpha: inFront ? 0.35 : 0.0),
+                        blurRadius: 8,
+                        offset: const Offset(0, 3)),
+                  ],
+                ),
+                child: Icon(Icons.directions_bus_filled_rounded,
+                    size: 26, color: AppColors.accent),
+              ),
+            ),
+          );
+          // the bus passes BEHIND the globe: when it's on the far side its
+          // midpoint overlaps the globe's horizontal center band — dim it
+          // instead of re-stacking (one globe icon keeps finders simple).
+          final behindGlobe = !inFront && y.abs() < s * 0.12;
+          return Stack(
+            alignment: Alignment.center,
+            children: [
+              // orbit path: a faint tilted ellipse ring
+              Transform.rotate(
+                angle: tilt * 0.5,
+                child: Container(
+                  width: s - 46,
+                  height: (s - 46) * 0.45,
+                  decoration: BoxDecoration(
+                    border:
+                        Border.all(color: AppColors.border, width: 1.5),
+                    borderRadius: BorderRadius.circular((s - 46) * 0.45 / 2),
+                  ),
+                ),
+              ),
+              // globe (drawn once)
+              Icon(Icons.public_rounded, size: s * 0.4, color: AppColors.accent),
+              // bus: dimmed when passing behind the globe's center
+              Opacity(
+                opacity: behindGlobe ? 0.0 : 1.0,
+                child: bus,
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
 class SwipeToEnter extends StatefulWidget {
   final VoidCallback onUnlocked;
   const SwipeToEnter({super.key, required this.onUnlocked});
@@ -226,8 +331,7 @@ class _SwipeToEnterState extends State<SwipeToEnter> {
 
 /// The small bus that rides on top of the slider thumb. It gently bobs
 /// while idle and bounces livelier while the thumb is moving.
-class _RidingBus extends StatefulWidget {
-  final bool moving;
+class _RidingBus extends StatefulWidget {  final bool moving;
   const _RidingBus({required this.moving});
 
   @override
