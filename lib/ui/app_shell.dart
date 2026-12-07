@@ -7,6 +7,7 @@ import '../state/app_state.dart';
 import 'screens/plan_screen.dart';
 import 'screens/routes_screen.dart';
 import 'screens/settings_screen.dart';
+import 'landmark_backdrop.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -43,6 +44,8 @@ class _AppShellState extends State<AppShell> {
       children: [
         const _Header(),
         Expanded(
+          // Faint DTC photo behind all three tabs.
+          child: LandmarkBackdrop(
           // Instagram-style horizontal swipe between the three tabs. The
           // gesture is damped via onPageWillChange below so a short stray
           // drag does not flip pages.
@@ -59,6 +62,7 @@ class _AppShellState extends State<AppShell> {
               ),
             ],
           ),
+          ),
         ),
         _BottomNav(index: _tab, onTap: _goTab),
       ],
@@ -71,7 +75,12 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        color: AppColors.card,
+        // UM navy brand bar with a thin gold rule underneath.
+        decoration: const BoxDecoration(
+          color: AppColors.navy,
+          border: Border(
+              bottom: BorderSide(color: AppColors.accent2, width: 3)),
+        ),
         padding: EdgeInsets.fromLTRB(AppSizes.gap,
             MediaQuery.paddingOf(context).top + 14, AppSizes.gap, 14),
         child: Row(
@@ -82,17 +91,17 @@ class _Header extends StatelessWidget {
                 style: TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: 17,
-                    color: AppColors.navy)),
+                    color: Colors.white)),
             const Spacer(),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: AppColors.accent,
+                color: AppColors.accent2,
                 borderRadius: BorderRadius.circular(999),
               ),
               child: const Text('UM students',
                   style: TextStyle(
-                      color: Colors.white,
+                      color: AppColors.navy,
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700)),
             ),

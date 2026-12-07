@@ -5,22 +5,30 @@ import 'package:material_ui/material_ui.dart';
 import '../data/routes.dart';
 import 'theme.dart';
 
-/// Rounded blue tile with a bus glyph — the Bum logo (.onboarding__logo,
-/// .app-header__icon).
+/// The Bum logo: the campus bus bursting out of a UM-blue tile
+/// (assets/logo/bum_logo.png, same art as the launcher icon).
 class BumLogo extends StatelessWidget {
   final double size;
   const BumLogo({super.key, this.size = 84});
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => Image.asset(
+        'assets/logo/bum_logo.png',
         width: size,
         height: size,
-        decoration: BoxDecoration(
-          color: AppColors.accent,
-          borderRadius: BorderRadius.circular(size * 0.29),
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.medium,
+        semanticLabel: 'Bum logo',
+        errorBuilder: (_, _, _) => Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            color: AppColors.accent,
+            borderRadius: BorderRadius.circular(size * 0.29),
+          ),
+          child: Icon(Icons.directions_bus_outlined,
+              color: Colors.white, size: size * 0.45),
         ),
-        child: Icon(Icons.directions_bus_outlined,
-            color: Colors.white, size: size * 0.45),
       );
 }
 

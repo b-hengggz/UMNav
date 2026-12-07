@@ -4,17 +4,17 @@
 import 'package:material_ui/material_ui.dart';
 
 class AppColors {
-  static const bg = Color(0xFFF4F7FB);
+  static const bg = Color(0xFFF5F6FA);
   static const card = Color(0xFFFFFFFF);
-  static const navy = Color(0xFF12315C); // headings / primary text
-  static const textDim = Color(0xFF6B7B94);
-  static const accent = Color(0xFF2F7FD1);
-  static const accentLight = Color(0xFFE3EFFB);
-  static const border = Color(0xFFE1E8F0);
-  static const inputFill = Color(0xFFFBFDFF);
-  static const placeholder = Color(0xFF9DB0C8);
-  static const disabled = Color(0xFFB7CBE3);
-  static const danger = Color(0xFFE63946);
+  static const navy = Color(0xFF14286E); // headings / primary text
+  static const textDim = Color(0xFF5E6787);
+  static const accent = Color(0xFF233E98);
+  static const accentLight = Color(0xFFE6EAF6);
+  static const border = Color(0xFFE2E4F0);
+  static const inputFill = Color(0xFFFCFCFF);
+  static const placeholder = Color(0xFF98A2C6);
+  static const disabled = Color(0xFFB7BFDC);
+  static const danger = Color(0xFFED3424);
   static const bannerBg = Color(0xFFFFF7E0);
   static const bannerEdge = Color(0xFFE8B931);
   static const bannerText = Color(0xFF6B5514);
@@ -22,9 +22,9 @@ class AppColors {
   /// Warm secondary accent (amber) for secondary actions — "Show on map",
   /// "New search" — so the app isn't all blue. Complements the blue
   /// primary; same family as the arrival flag's accent gold.
-  static const accent2 = Color(0xFFE8A13C);
-  static const accent2Light = Color(0xFFFDF3E0);
-  static const accent2Ink = Color(0xFF7A5215); // text on amberLight
+  static const accent2 = Color(0xFFFFD500);
+  static const accent2Light = Color(0xFFFFF5CC);
+  static const accent2Ink = Color(0xFF4A3A00); // text on amberLight
 }
 
 class AppSizes {

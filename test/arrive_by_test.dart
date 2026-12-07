@@ -81,8 +81,10 @@ void main() {
     expect(find.text(clockOf(arrive)), findsOneWidget); // Arrive row
     expect(find.text('Arrive Faculty of Engineering'), findsOneWidget);
 
-    // Back to Leave now: the usual trip-length headline returns.
-    await tester.ensureVisible(find.text('Leave now'));
+    // Back to Leave now: the usual trip-length headline returns. The search
+    // card may have scrolled out of the list's build range, so drag back up.
+    await tester.dragUntilVisible(
+        find.text('Leave now'), find.byType(ListView).first, const Offset(0, 300));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Leave now'));
     await tester.pumpAndSettle();
