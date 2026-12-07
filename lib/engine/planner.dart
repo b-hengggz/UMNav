@@ -3,6 +3,7 @@
 
 import 'dart:math' as math;
 
+import '../data/place_walks.dart';
 import '../data/places.dart';
 import '../data/routes.dart';
 import '../data/stops.dart';
@@ -344,6 +345,22 @@ class Planner {
     if (baked != null) {
       return Walk(fromId, toId, baked.minutes, baked.metres, start,
           baked.steps, baked.path);
+    }
+    // Walk-only trips between two places: baked one way, walked either way.
+    final fwd = placeWalkPaths['$fromId>$toId'];
+    final pw = fwd ?? placeWalkPaths['$toId>$fromId'];
+    if (pw != null) {
+      final (metres, flat) = pw;
+      final path = fwd != null
+          ? flat
+          : [
+              for (var i = flat.length - 2; i >= 0; i -= 2) ...[
+                flat[i],
+                flat[i + 1],
+              ],
+            ];
+      return Walk(fromId, toId, math.max(1, (metres / 80).ceil()), metres,
+          start, ['Walk about $metres m to ${name(toId)}'], path);
     }
     final a = coords(fromId)!, b = coords(toId)!;
     final m = (_metres(a, b) * 1.3).round();

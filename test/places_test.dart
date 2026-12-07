@@ -18,7 +18,9 @@ void main() {
       if (w == null) continue;
       expect(p.walkMin, w.minutes, reason: p.id);
     }
-    expect(places['padangC']!.walkMin, walkPaths['padangC>kk1']!.minutes);
+    final padang = places['padangC']!;
+    expect(padang.walkMin,
+        walkPaths['padangC>${padang.nearestStop}']!.minutes);
   });
 
   test('places sit around UM campus', () {
