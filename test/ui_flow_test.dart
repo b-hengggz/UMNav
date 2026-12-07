@@ -14,9 +14,10 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(const UmNavApp());
-    // one bus orbits the globe, one rides the slider
+    // one bus drives across the hero scene, one rides the slider
     expect(find.byIcon(Icons.directions_bus_filled_rounded), findsNWidgets(2));
-    expect(find.byIcon(Icons.public_rounded), findsOneWidget);
+    expect(find.image(const AssetImage('assets/logo/um_crest.png')),
+        findsOneWidget);
 
     await swipeToEnter(tester);
     expect(find.text('Your next stop?'), findsOneWidget);

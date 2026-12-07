@@ -63,8 +63,10 @@ flutter:
   uses-material-design: true
 
   # OpenStreetMap tiles for the campus area (tools/fetch_campus_tiles.py)
+  # and the UM crest used on the onboarding hero
   assets:
     - assets/tiles/
+    - assets/logo/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

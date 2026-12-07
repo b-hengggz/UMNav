@@ -1,8 +1,6 @@
 // Page 1 — onboarding with an iPhone-alarm-style "swipe to enter" slider.
 // After the swipe completes, a brief logo splash plays, then the app opens.
 
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 import '../theme.dart';
 import '../widgets.dart';
@@ -52,24 +50,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 AppSizes.gap * 2),
             child: Column(
               children: [
-                const BumLogo(),
-                const SizedBox(height: 14),
-                const Text('Bum',
-                    style: TextStyle(
-                        fontSize: 32,
-                        fontWeight: FontWeight.w700,
-                        color: AppColors.navy)),
-                const SizedBox(height: 6),
-                const Text('Find the shortest way around campus.',
-                    style: TextStyle(color: AppColors.textDim, fontSize: 15)),
-                const SizedBox(height: 20),
-                // bus orbits a globe — "goes around anywhere"
-                const _BusOrbit(size: 150),
-                // push the slider toward the bottom (a Spacer needs bounded
-                // height, which a scroll column lacks)
-                SizedBox(
-                    height:
-                        (box.maxHeight - 460).clamp(24.0, double.infinity)),
+                // hero fills the free space above the slider: soft clouds,
+                // an animated campus scene with a bus driving past, and a
+                // floating title — decoration for the whole page.
+                // 0.9*maxHeight covers the top padding; 107 = slider (74)
+                // + bottom gap (28) + 5, so the slider sits 5px higher.
+                _CampusHero(
+                    height: (box.maxHeight * 0.9 - 107)
+                        .clamp(200.0, double.infinity)),
                 // slider is a touch shorter than full width
                 FractionallySizedBox(
                   widthFactor: 0.8,
@@ -85,104 +73,198 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 }
 
-/// iPhone-alarm-style slider: drag the thumb right past the threshold and
-/// release to unlock; release early and the thumb springs back.
-/// A globe with a bus orbiting it: the bus travels a tilted circular path,
-/// scaling up in front and shrinking behind so it reads as circling in 3D.
-class _BusOrbit extends StatefulWidget {
-  final double size;
-  const _BusOrbit({required this.size});
+/// Page hero: app logo + title at the top, and the campus scene (skyline,
+/// UM crest, road, driving bus) centered in the middle of the page. Purely
+/// decorative — nothing here affects unlock.
+class _CampusHero extends StatefulWidget {
+  final double height;
+  const _CampusHero({required this.height});
 
   @override
-  State<_BusOrbit> createState() => _BusOrbitState();
+  State<_CampusHero> createState() => _CampusHeroState();
 }
 
-class _BusOrbitState extends State<_BusOrbit>
+class _CampusHeroState extends State<_CampusHero>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _orbit = AnimationController(
+  late final AnimationController _drive = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 7000),
+    duration: const Duration(milliseconds: 9000),
   )..repeat();
 
   @override
   void dispose() {
-    _orbit.dispose();
+    _drive.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final s = widget.size;
-    const tilt = -0.25; // radians, orbits on a slight diagonal
+    final w = MediaQuery.sizeOf(context).width - AppSizes.gap * 2;
     return SizedBox(
-      width: s,
-      height: s,
-      child: AnimatedBuilder(
-        animation: _orbit,
-        builder: (context, _) {
-          final a = _orbit.value * 2 * math.pi;
-          // orbit position (cos, sin) around the center; y scaled to ellipse
-          final x = math.cos(a) * (s / 2 - 26);
-          final yRaw = math.sin(a) * (s / 2 - 26) * 0.45;
-          // rotate the whole orbit by the tilt
-          final y = yRaw * math.cos(tilt) + x * math.sin(tilt) * 0.6;
-          // in front (lower half) the bus is big; behind (upper half) small
-          final inFront = math.sin(a) > 0;
-          final scale = inFront ? 1.0 : 0.62;
-          final bus = Transform.translate(
-            offset: Offset(x, y),
-            child: Transform.scale(
-              scale: scale,
-              alignment: Alignment.center,
-              child: Container(
-                padding: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  color: AppColors.card,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                        color: Color(0x2912315C)
-                            .withValues(alpha: inFront ? 0.35 : 0.0),
-                        blurRadius: 8,
-                        offset: const Offset(0, 3)),
-                  ],
-                ),
-                child: Icon(Icons.directions_bus_filled_rounded,
-                    size: 26, color: AppColors.accent),
-              ),
+      width: double.infinity,
+      height: widget.height,
+      child: Column(
+        children: [
+          const SizedBox(height: 12),
+          const BumLogo(size: 72),
+          const SizedBox(height: 14),
+          const Text('Bum',
+              style: TextStyle(
+                  fontSize: 36,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.navy)),
+          const SizedBox(height: 6),
+          const Text('Find the shortest way around campus.',
+              style: TextStyle(color: AppColors.textDim, fontSize: 15)),
+          // the scene floats in the middle of the remaining space — a
+          // compact vignette, not full-bleed, so the road stays short
+          Expanded(
+            child: Center(
+              child: _CampusScene(width: w.clamp(200.0, 260.0), drive: _drive),
             ),
-          );
-          // the bus passes BEHIND the globe: when it's on the far side its
-          // midpoint overlaps the globe's horizontal center band — dim it
-          // instead of re-stacking (one globe icon keeps finders simple).
-          final behindGlobe = !inFront && y.abs() < s * 0.12;
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The self-contained campus scene: skyline with the UM crest on the tallest
+/// building, a road, and a bus driving across on a loop. Fixed height so it
+/// can be centered anywhere.
+class _CampusScene extends StatelessWidget {
+  final double width;
+  final Animation<double> drive;
+  const _CampusScene({required this.width, required this.drive});
+
+  // tallest skyline building + crest + road + bus margins
+  static const sceneHeight = 148.0;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: width,
+      height: sceneHeight,
+      child: AnimatedBuilder(
+        animation: drive,
+        builder: (context, _) {
+          final t = drive.value;
           return Stack(
-            alignment: Alignment.center,
+            alignment: Alignment.bottomCenter,
+            clipBehavior: Clip.none,
             children: [
-              // orbit path: a faint tilted ellipse ring
-              Transform.rotate(
-                angle: tilt * 0.5,
+              // campus skyline: soft rounded buildings behind the road
+              _skyline(),
+              // the clean UM crest, perched on the tallest building
+              Positioned(
+                bottom: 30 + 78 + 2,
+                child: Image.asset(
+                  'assets/logo/um_crest.png',
+                  height: 38,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, _, _) => const Icon(
+                      Icons.school_rounded,
+                      size: 30,
+                      color: AppColors.accent),
+                ),
+              ),
+              // the road runs along the bottom of the scene
+              Positioned(
+                bottom: 24,
+                left: 0,
+                right: 0,
                 child: Container(
-                  width: s - 46,
-                  height: (s - 46) * 0.45,
+                  height: 6,
                   decoration: BoxDecoration(
-                    border:
-                        Border.all(color: AppColors.border, width: 1.5),
-                    borderRadius: BorderRadius.circular((s - 46) * 0.45 / 2),
+                    color: AppColors.border,
+                    borderRadius: BorderRadius.circular(3),
                   ),
                 ),
               ),
-              // globe (drawn once)
-              Icon(Icons.public_rounded, size: s * 0.4, color: AppColors.accent),
-              // bus: dimmed when passing behind the globe's center
-              Opacity(
-                opacity: behindGlobe ? 0.0 : 1.0,
-                child: bus,
+              // the bus drives left→right across the scene, wrapping
+              Positioned(
+                bottom: 26,
+                left: -80 + t * (width + 160),
+                child: const _DrivingBus(),
               ),
             ],
           );
         },
       ),
+    );
+  }
+
+  Widget _skyline() {
+    // rounded rects of varying heights across the width
+    const heights = [42.0, 64.0, 34.0, 78.0, 50.0, 38.0];
+    return Positioned(
+      bottom: 30,
+      left: 0,
+      width: width,
+      child: Row(
+        children: [
+          for (final bh in heights)
+            Expanded(
+              child: Container(
+                height: bh,
+                margin: const EdgeInsets.symmetric(horizontal: 3),
+                decoration: BoxDecoration(
+                  color: AppColors.accentLight,
+                  borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(8)),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The hero's bus: rolls left→right with a subtle bob so it feels alive.
+class _DrivingBus extends StatelessWidget {
+  const _DrivingBus();
+
+  @override
+  Widget build(BuildContext context) {
+    return const _DrivingBusBob();
+  }
+}
+
+class _DrivingBusBob extends StatefulWidget {
+  const _DrivingBusBob();
+
+  @override
+  State<_DrivingBusBob> createState() => _DrivingBusBobState();
+}
+
+class _DrivingBusBobState extends State<_DrivingBusBob>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _bob = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 500),
+    lowerBound: -1,
+    upperBound: 1,
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _bob.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _bob,
+      builder: (context, _) {
+        final dy = _bob.value * 1.5;
+        return Transform.translate(
+          offset: Offset(0, dy),
+          child: const Icon(Icons.directions_bus_filled_rounded,
+              size: 30, color: AppColors.accent),
+        );
+      },
     );
   }
 }
@@ -295,6 +377,18 @@ class _SwipeToEnterState extends State<SwipeToEnter> {
                                   offset: Offset(0, lifted ? 6 : 2)),
                             ],
                           ),
+                          alignment: Alignment.center,
+                          // "UM" inside the thumb — blue on white while
+                          // dragging, white on blue at rest
+                          child: Text('UM',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w900,
+                                letterSpacing: 0.5,
+                                color: progress > 0
+                                    ? AppColors.accent
+                                    : Colors.white,
+                              )),
                         ),
                       ),
                     ],
