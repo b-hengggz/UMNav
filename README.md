@@ -1,71 +1,77 @@
-# Bum (UMNav) — UM campus shuttle trip planner
+# 🚌 Bum: The UM Campus Bus Planner
 
-A Flutter mobile app for Universiti Malaya students. Pick where you are and where you're going, and Bum ranks the journeys (direct, or one transfer via UM Central) with clock times, waits and the total ETA.
+**Get anywhere on Universiti Malaya's campus by bus and on foot, without asking the group chat.**
 
-UM shuttles run Mon–Fri and pause 12:30–14:30 for lunch and prayers. During the break and at weekends the planner falls back to the RapidKL feeders (T789, T815) and says so in a banner. A time simulator pill lets you show that live at any hour.
+[⬇️ Download the APK (v1.0.0)](https://github.com/b-hengggz/UMNav/releases/download/v1.0.0/UMNav-v1.0.0.apk) · [Release notes](https://github.com/b-hengggz/UMNav/releases/tag/v1.0.0)
 
-No backend and no API keys: stops, routes and rules ship inside the app.
+---
 
-## Download the app
+## 😩 The problem
 
-Grab the latest Android APK from [the Releases page](https://github.com/b-hengggz/UMNav/releases/latest):
+UM has six shuttle routes (AB, BA, C, D, E, 13), plus RapidKL feeders at weekends and lunchtime. Getting around is still guesswork:
 
-1. Download `UMNav-<version>.apk` to your phone.
-2. Tap the APK and allow "install unknown apps" for your browser/file manager when Android asks.
-3. Open the APK to install, then launch **umnav**.
+- **Nobody knows which bus to take.** The routes exist as a PDF timetable and word of mouth. New students, and plenty of seniors, end up asking in group chats or just walking.
+- **The loop catches people out.** Every run ends at UM Central. You can't stay on from KK1 back up to KK10. You have to get off and wait for the next run, and most students only learn this the hard way.
+- **Evenings are worse.** After 6 PM the buses go hourly, and some routes skip the 6 PM run. Miss one and you could wait almost an hour.
+- **Walking is a gamble.** Campus is hilly, with fences, the highway and dead-end paths. A short distance on the map can be a long walk.
 
-The release build is signed with the debug key, so it installs without any setup. Internet is only needed for the 3D map tiles; the offline campus map works without it.
+## 💡 Our solution
 
-## Run it
+Bum is a trip planner built only for UM. Pick where you are and where you're going, and it gives you the fastest real way there, combining walking and buses.
 
-Needs the Flutter SDK (stable, Dart ≥ 3.14).
+- **Door-to-door trips:** walk to the stop, which bus to take, where to get off, and the walk to your destination.
+- **Built on the real rules:** it follows the UM Central loop rule and the official evening timetable. If walking is faster than waiting, it tells you.
+- **Real walking paths:** walks follow actual campus footpaths from OpenStreetMap, including indoor corridors, never straight lines. That covers over 1,000 stop walks and over 12,000 walking-only trips.
+- **Animated journey map:** replays your trip step by step, in the order you travel it.
 
-```
-flutter pub get
-flutter run            # pick an Android/iOS device or emulator
-flutter test           # engine + UI tests
-flutter analyze
-```
+## ✨ Features
 
-`flutter run -d chrome` and `-d windows` also work for quick checks on a laptop.
+| | |
+|---|---|
+| 🗺️ **Plan a trip** | Any campus place to any campus place: colleges (KK1 to KK12), faculties, DTC, UM Central, MRT |
+| ⏰ **Leave now or arrive by** | Plan around when you need to be there, like an 8 AM class |
+| 🔀 **Alternatives** | The fastest option plus up to four others |
+| 🎬 **Journey map** | Animated route with numbered stops and a replay button |
+| 🚏 **Bus routes tab** | Every route, its stops, and its schedule, searchable |
+| ⭐ **Saved and recent trips** | Your daily commute is one tap away |
+| 🎨 **UM identity** | Official UM colours, with a Dewan Tunku Canselor backdrop |
 
-## What's in the app
+## 📱 How to use it
 
-- **Get started → Sign in (mock) → Plan trip / Bus routes / Saved**, with a bottom nav.
-- **Plan trip**: FROM/TO search over stops, swap, optional arrive-by time, recent searches, ranked journey cards with a leg-by-leg timeline, and a star to save a trip.
-- **Journey map**: on Android, iOS and web, a tilted 3D map (MapLibre with the free OpenFreeMap style) that flies in and draws the route along the roads. Offline, or on Windows, it falls back to a flat map using the campus tiles bundled in `assets/tiles/`.
-- **Bus routes**: every shuttle and feeder with its stops, headway and hours.
+1. **Install:** download the APK above on an Android phone and allow installs from your browser when asked.
+2. **Unlock:** swipe the bus across the slider on the lock screen.
+3. **Plan:** on the Plan tab, set **From** and **To**. Start typing a place, such as "KK8" or "FSKTM", and pick from the suggestions.
+4. **Pick a time:** leave now, or tap the time chip to choose a time or set **Arrive by**.
+5. **Read your trip:** each card shows the total time, and each walk and bus leg in order.
+6. **See it on the map:** tap **Show on map** to watch the journey animate, and **Replay** to see it again.
+7. **Save it:** tap the ☆ to keep trips you take often. They appear in Settings.
+8. **Browse routes:** open the **Bus routes** tab to see every route's stops and timetable.
 
-## Repo layout
+## 🎯 Who it's for
 
-```
-lib/
-  data/        stops, routes, rules, road shapes, bundled tile index (Dev A)
-  engine/      planner.dart — routing + ETA engine, pure Dart (Dev A)
-  state/       app_state.dart — search inputs, demo clock, results, saved (Dev B)
-  ui/          theme, shared widgets, screens, journey card and maps (Dev B)
-  main.dart
-test/          engine, arrive-by, map and UI flow tests
-assets/tiles/  offline OpenStreetMap tiles for campus
-tools/         Python scripts that regenerate data (tiles, road shapes, places)
-android/ ios/  mobile targets
-web/ windows/  extra targets for quick previews (web serves MapLibre from web/maplibre/)
-```
+Built for UM students living in the residential colleges, starting with [friend's name], [faculty], who uses Bum to plan the trip from KK8 to class. *(Add the proof screenshot or quote here.)*
 
-Read [`AGENTS.md`](AGENTS.md) before changing code, and [`CONTRACT.md`](CONTRACT.md) for the engine ↔ UI interface.
+## 🛠️ How it's built
 
-## Demo checklist (from the hackathon brief)
+- **Flutter** (Android, plus iOS and web builds)
+- **Custom route planner** that models UM's loop-based shuttles, the timed schedules and walking transfers
+- **Walking network** worked out from OpenStreetMap campus footpaths, computed ahead of time so the app works offline
+- **58 automated tests** covering the planner, schedules and walking paths
+- **CI with GitHub Actions:** every release is tested, built and published automatically
 
-- KK3 → Pantai Permai: one-transfer journey via UM Central.
-- Faculty of Engineering → KK5: direct route, AB vs BA.
-- Time pill on Fri 1:00 PM and Sunday: RapidKL fallback with the notice banner.
-- One "arrive by 9:00 AM" query: latest departure with clock times.
-- Hand-check two ETAs: wait + ride (+ transfer buffer + ride).
+## 🚀 What's next
 
-## Regenerating data
+- Live bus locations
+- Alerts for the last bus of the night
+- Bahasa Melayu language option
+- Play Store release
 
-```
-python tools/fetch_campus_tiles.py   # assets/tiles/ + lib/data/bundled_tiles.dart
-python tools/fetch_road_shapes.py    # lib/data/road_shapes.dart
-python tools/fetch_places.py         # tools/places_candidates.json (raw, needs curation)
-```
+## 👥 Team SON
+
+Lim Bi Heng - Full Stack Developer, Team Coordination
+Wai Zheng Hao - Frontend lead
+Aaron Ng Qiao Ze - 
+Haireshwaran - Lead Pitcher, QA tester
+---
+
+*Made at UM, for UM. ILMUcode: Jom Bina 2026.*
