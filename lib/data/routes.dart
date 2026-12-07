@@ -66,6 +66,28 @@ const shuttleRoutes = <BusRoute>[
       segmentMin: [3, 4]),
 ];
 
+// Departures from UM Central (Mon–Fri), from the official JPPHB "Shuttle Bus
+// Operation Schedule" (Oct 2024): every 30 min until 16:30, then 17:10,
+// 17:40, and hourly in the evening. AB, BA and E also run at 18:00; C, D and
+// 13 do not. (C, D and 13 start their first five trips from Pantai Permai,
+// International House and KK13; the planner treats them as UM Central.)
+// The planner skips departures inside the 12:30–14:30 break.
+const _halfHourly = <String>[
+  '07:30', '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00',
+  '11:30', '12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00',
+  '15:30', '16:00', '16:30', '17:10', '17:40',
+];
+const _withSix = <String>[..._halfHourly, '18:00', '19:00', '20:00', '21:00', '22:00'];
+const _noSix = <String>[..._halfHourly, '19:00', '20:00', '21:00', '22:00'];
+const timetables = <String, List<String>>{
+  'AB': _withSix,
+  'BA': _withSix,
+  'E': _withSix,
+  'C': _noSix,
+  'D': _noSix,
+  '13': _noSix,
+};
+
 // RapidKL feeders — same shape, run daily (weekend/break fallback services).
 const feederRoutes = <BusRoute>[
   BusRoute('T789', 'RapidKL T789', true,

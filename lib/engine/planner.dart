@@ -95,8 +95,15 @@ class Planner {
 
     if (route.loop) {
       final n = seq.length - 1; // last element repeats the origin on closed loops
+      if (route.segmentMin != null) {
+        // A timetabled run starts and ends at its first stop (UM Central).
+        // Riders get off there; they can't stay on into the next run, so a
+        // ride never wraps past the end of the loop.
+        final end = toId == seq.first ? n : j;
+        if (end <= i) return null;
+        return [for (var k = i; k < end; k++) k];
+      }
       final fwd = [for (var k = 0; k < (j - i + n) % n; k++) (i + k) % n];
-      if (route.segmentMin != null) return fwd;
       final back = [for (var k = 1; k <= (i - j + n) % n; k++) (i - k + n) % n];
       int mins(List<int> g) => g.fold(0, (a, k) => a + _gapMin(route, k));
       return mins(fwd) <= mins(back) ? fwd : back;
@@ -134,6 +141,18 @@ class Planner {
   // Buses pause 12:30–14:30: a departure that would land inside the break window
   // is pushed to the first departure after the break ends.
   static int? _waitMinutes(BusRoute route, DateTime when) {
+    final table = timetables[route.id];
+    if (table != null) {
+      // Published departure times: the first one at or after [when] that is
+      // outside the break.
+      final now = when.hour * 60 + when.minute + when.second / 60.0;
+      for (final d in table) {
+        final t = _minutesOfDay(d);
+        if (t < now || (t >= _breakStart && t < _breakEnd)) continue;
+        return (t - now).ceil();
+      }
+      return null; // past the last bus
+    }
     final headway = route.headwayMin;
     final first = _minutesOfDay(route.firstBus);
     final last = _minutesOfDay(route.lastBus);
@@ -208,9 +227,13 @@ class Planner {
       if (wait1 == null) continue;
 
       for (var b = 0; b < services.length; b++) {
-        if (a == b) continue;
         final r2 = services[b];
         for (final mid in reach.keys) {
+          // Staying on the same route only makes sense at the end of a
+          // timetabled loop: get off at UM Central, catch the next run.
+          if (a == b && (r1.segmentMin == null || mid != r1.stops.first)) {
+            continue;
+          }
           final ride2 = _rideOnRoute(r2, mid, toId);
           if (ride2 == null) continue;
           final ride1 = reach[mid]!;
@@ -291,6 +314,7 @@ class Planner {
 
   static const int walkOnlyMaxM = 1200; // offer a walk-only trip below this
   static const int _candidateStops = 3;
+  static const String _hub = 'umCentral';
 
   /// Lat/lng of a stop or place id, or null.
   static (double, double)? coords(String id) {
@@ -336,7 +360,15 @@ class Planner {
   // closest stops that a bus serves (baked walks first, then straight-line
   // nearest).
   static List<String> _endStops(String id, {required bool start}) {
-    if (stops.containsKey(id)) return [canonical(id)];
+    if (stops.containsKey(id)) {
+      // Every UM run starts and ends at UM Central, so walking there can beat
+      // waiting for the bus to come round (e.g. KK1 to KK10 in the evening).
+      final c = canonical(id);
+      if (c == _hub || _metres(coords(c)!, coords(_hub)!) > walkOnlyMaxM) {
+        return [c];
+      }
+      return [c, _hub];
+    }
     final p = coords(id)!;
     final baked = <String>[
       for (final s in _served)
