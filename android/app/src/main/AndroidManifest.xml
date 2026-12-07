@@ -2,7 +2,7 @@
     <!-- Journey map loads OpenStreetMap tiles -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="umnav"
+        android:label="Bum"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
