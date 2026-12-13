@@ -5,13 +5,17 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'state/app_state.dart';
+import 'state/prefs_store.dart';
 import 'ui/app_shell.dart';
 import 'ui/journey_map_3d.dart';
 import 'ui/screens/onboarding_screen.dart';
 import 'ui/theme.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   useBundledMapLibreJs();
+  // Remember first launch, home college and trips between launches.
+  await PrefsStore.bind(_rootState);
   runApp(const UmNavApp());
 }
 
@@ -32,12 +36,20 @@ class UmNavApp extends StatelessWidget {
 /// Single app-level state shared by RootPage and the shell screens.
 final AppState _rootState = AppState();
 
+/// Test hook: the app's shared state (set a demo clock, check saved trips).
+@visibleForTesting
+AppState get rootStateForTests => _rootState;
+
 /// Test hook: widget tests share one process, so the singleton state must
 /// be reset between tests (the previous test may have signed in).
 @visibleForTesting
 void resetRootStateForTests() {
   _rootState
     ..signedIn = false
+    ..demoMode = false
+    ..homeId = null
+    ..demo = const DemoPreset('Now', null)
+    ..arriveByTime = null
     ..fromId = null
     ..toId = null
     ..results = null
@@ -68,11 +80,10 @@ class _RootPageState extends State<RootPage> {
               if (_state.signedIn) {
                 page = AppShell(key: const ValueKey('app'), state: _state);
               } else {
-                // One "Get started" tap enters the app directly — no sign-in
-                // gate, matching the demo-simplification decision on web.
-                page = SafeArea(
+                // First launch: one "Start planning" tap enters the app.
+                page = OnboardingScreen(
                   key: const ValueKey('onboarding'),
-                  child: OnboardingScreen(onEnter: _state.signIn),
+                  onDone: (home) => _state.finishOnboarding(home: home),
                 );
               }
               return AnimatedSwitcher(
