@@ -12,7 +12,7 @@ class AppColors {
   static const accentLight = Color(0xFFE6EAF6);
   static const border = Color(0xFFE2E4F0);
   static const inputFill = Color(0xFFFCFCFF);
-  static const placeholder = Color(0xFF98A2C6);
+  static const placeholder = Color(0xFF6B7499); // 4.6:1 on white
   static const disabled = Color(0xFFB7BFDC);
   static const danger = Color(0xFFED3424);
   static const bannerBg = Color(0xFFFFF7E0);
@@ -25,7 +25,26 @@ class AppColors {
   static const accent2 = Color(0xFFFFD500);
   static const accent2Light = Color(0xFFFFF5CC);
   static const accent2Ink = Color(0xFF4A3A00); // text on amberLight
+
+  /// Deeper gold for icons on white (bright UM yellow vanishes on white):
+  /// the selected tab and saved-trip stars.
+  static const gold = Color(0xFFE2A900);
+
+  /// Long-wait warning box.
+  static const warnBg = Color(0xFFFFF4DB);
+  static const warnText = Color(0xFF7A4F00);
+
+  /// "Running" status pill.
+  static const okBg = Color(0xFFE3F5EA);
+  static const okText = Color(0xFF0E6B37);
+  static const muted = Color(0xFFEEF0F5);
 }
+
+/// Dark navy or white, whichever reads better on [bg] (route badges: some
+/// route colours from the data, like Bus D's yellow, are too light for
+/// white text).
+Color inkOn(Color bg) =>
+    bg.computeLuminance() > 0.45 ? AppColors.navy : Colors.white;
 
 class AppSizes {
   static const radius = 16.0;

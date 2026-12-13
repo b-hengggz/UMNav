@@ -128,21 +128,24 @@ class PageHeading extends StatelessWidget {
 class SectionHead extends StatelessWidget {
   final String title;
   final String? tag;
-  const SectionHead({super.key, required this.title, this.tag});
+  final Widget? action;
+  const SectionHead({super.key, required this.title, this.tag, this.action});
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(top: AppSizes.gap, bottom: 8),
+        padding: const EdgeInsets.only(top: 22, bottom: 8),
         child: Row(
           children: [
             Expanded(
               child: Text(title,
                   style: const TextStyle(
-                      fontSize: 17,
+                      fontSize: 14,
                       fontWeight: FontWeight.w700,
-                      color: AppColors.navy)),
+                      color: AppColors.textDim)),
             ),
             if (tag != null) Pill(text: tag!),
+            if (action != null)
+              SizedBox(height: 28, child: action),
           ],
         ),
       );
@@ -204,8 +207,8 @@ class RouteBadge extends StatelessWidget {
       child: Text(routeId,
           maxLines: 1,
           textAlign: TextAlign.center,
-          style: const TextStyle(
-              color: Colors.white,
+          style: TextStyle(
+              color: inkOn(color),
               fontWeight: FontWeight.w800,
               fontSize: 12,
               height: 1.1)),
@@ -224,3 +227,36 @@ class RouteBadge extends StatelessWidget {
 
 BusRoute? findRoute(String id) =>
     [...shuttleRoutes, ...feederRoutes].where((r) => r.id == id).firstOrNull;
+
+/// Amber note box: service notices ("UM shuttles do not run on weekends")
+/// and long-wait warnings.
+class NoticeBox extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  const NoticeBox({super.key, required this.icon, required this.text});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(
+          color: AppColors.warnBg,
+          borderRadius: BorderRadius.circular(AppSizes.radiusSm),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, size: 18, color: AppColors.warnText),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(text,
+                  style: const TextStyle(
+                      fontSize: 13.5,
+                      height: 1.35,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.warnText)),
+            ),
+          ],
+        ),
+      );
+}

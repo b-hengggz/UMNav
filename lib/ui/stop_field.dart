@@ -52,7 +52,14 @@ int? _score(String text, String q) {
 /// Stops and places matching [query], best first.
 List<SearchOption> fuzzySearch(String query, {int limit = 8}) {
   final q = query.trim().toLowerCase();
-  final ids = [...stops.keys, ...places.keys];
+  // A place named exactly like a bus stop ("Faculty of Science") would show
+  // twice; the stop is the one people mean.
+  final stopNames = {for (final id in stops.keys) stopName(id).toLowerCase()};
+  final ids = [
+    ...stops.keys,
+    ...places.keys
+        .where((id) => !stopNames.contains(places[id]!.name.toLowerCase())),
+  ];
   if (q.isEmpty) return stops.keys.take(limit).map(optionFor).toList();
   final scored = <(String, int, int)>[];
   for (final (i, id) in ids.indexed) {
@@ -80,11 +87,15 @@ class StopField extends StatefulWidget {
   final String? stopId;
   final String hint;
   final ValueChanged<String?> onChanged;
+
+  /// No box around the field: it sits inside the search card's rail.
+  final bool bare;
   const StopField(
       {super.key,
       required this.stopId,
       required this.hint,
-      required this.onChanged});
+      required this.onChanged,
+      this.bare = false});
 
   @override
   State<StopField> createState() => _StopFieldState();
@@ -93,6 +104,7 @@ class StopField extends StatefulWidget {
 class _StopFieldState extends State<StopField> {
   late final TextEditingController _ctrl;
   final _focus = FocusNode();
+  String? _error;
 
   String _nameOf(String? id) => id == null ? '' : stopName(id);
 
@@ -100,6 +112,27 @@ class _StopFieldState extends State<StopField> {
   void initState() {
     super.initState();
     _ctrl = TextEditingController(text: _nameOf(widget.stopId));
+    _focus.addListener(() {
+      if (!_focus.hasFocus) _autoPick();
+    });
+  }
+
+  /// Typed a name but didn't pick from the list: take the best match, or say
+  /// why nothing happened.
+  void _autoPick() {
+    final text = _ctrl.text.trim();
+    if (!mounted || text.isEmpty || widget.stopId != null) {
+      if (_error != null && mounted) setState(() => _error = null);
+      return;
+    }
+    final best = fuzzySearch(text, limit: 1);
+    if (best.isEmpty) {
+      setState(() => _error = 'No place called "$text". Pick one from the list.');
+      return;
+    }
+    setState(() => _error = null);
+    _ctrl.text = best.first.name;
+    widget.onChanged(best.first.id);
   }
 
   @override
@@ -134,14 +167,32 @@ class _StopFieldState extends State<StopField> {
         controller: ctrl,
         focusNode: focus,
         style: const TextStyle(fontSize: 15.5, color: AppColors.navy),
-        decoration: InputDecoration(hintText: widget.hint),
+        decoration: widget.bare
+            ? InputDecoration(
+                hintText: widget.hint,
+                errorText: _error,
+                filled: false,
+                border: InputBorder.none,
+                enabledBorder: InputBorder.none,
+                focusedBorder: InputBorder.none,
+                errorBorder: InputBorder.none,
+                focusedErrorBorder: InputBorder.none,
+                contentPadding:
+                    const EdgeInsets.symmetric(horizontal: 4, vertical: 15),
+              )
+            : InputDecoration(hintText: widget.hint, errorText: _error),
         onChanged: (text) {
+          if (_error != null) setState(() => _error = null);
           // Typing invalidates a previous pick until a stop is chosen again.
           if (widget.stopId != null && text != _nameOf(widget.stopId)) {
             widget.onChanged(null);
           }
         },
-        onSubmitted: (_) => onSubmit(),
+        textInputAction: TextInputAction.done,
+        onSubmitted: (_) {
+          onSubmit();
+          _autoPick();
+        },
       ),
       optionsViewBuilder: (context, onSelected, options) => Align(
         alignment: Alignment.topLeft,
@@ -179,6 +230,8 @@ class _StopFieldState extends State<StopField> {
                                 children: [
                                   Text(s.name,
                                       style: const TextStyle(
+                                          fontSize: 15,
+                                          fontWeight: FontWeight.w600,
                                           color: AppColors.navy)),
                                   Text(s.subtitle,
                                       style: const TextStyle(

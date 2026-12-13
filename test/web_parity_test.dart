@@ -9,7 +9,9 @@ import 'package:umnav/data/road_shapes.dart';
 import 'package:umnav/data/stop_labels.dart';
 import 'package:umnav/data/stops.dart';
 import 'package:umnav/engine/planner.dart';
+import 'package:umnav/state/app_state.dart';
 import 'package:umnav/ui/journey_map.dart';
+import 'package:umnav/data/routes.dart';
 import 'package:umnav/ui/screens/routes_screen.dart';
 
 final _t = DateTime(2026, 12, 1, 8, 15); // a Tuesday
@@ -147,20 +149,23 @@ void main() {
     });
   });
 
-  testWidgets('route cards: tap to expand, one open at a time', (tester) async {
+  testWidgets('route cards: schedule on the card, tap to expand one at a time',
+      (tester) async {
     tester.view.physicalSize = const Size(400, 1600);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: RoutesScreen())),
+      MaterialApp(home: Scaffold(body: RoutesScreen(state: AppState()))),
     );
 
-    expect(find.text('RapidKL · daily'), findsNWidgets(2));
-    expect(find.textContaining('Every 30 min'), findsNothing);
+    // Schedule and status sit on the collapsed card now; no LIVE DATA tag.
+    expect(find.textContaining('Every 30 min · 7:30 AM–10 PM · Mon–Fri'),
+        findsNWidgets(shuttleRoutes.length));
+    expect(find.text('LIVE DATA'), findsNothing);
+    expect(find.text('Loop service — returns to its first stop.'), findsNothing);
 
     await tester.tap(find.text('Bus AB'));
     await tester.pumpAndSettle();
-    expect(find.text('Every 30 min · 07:30 – 22:00'), findsOneWidget);
     expect(
       find.textContaining('(Kurshiah / Bestari', findRichText: true),
       findsOneWidget,
@@ -173,19 +178,33 @@ void main() {
     await tester.tap(find.text('Bus BA'));
     await tester.pumpAndSettle();
     expect(
-      find.text('Every 30 min · 07:30 – 22:00'),
+      find.text('Loop service — returns to its first stop.'),
       findsOneWidget,
       reason: 'opening BA closes AB',
     );
 
     await tester.tap(find.text('Bus BA'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Every 30 min'), findsNothing);
+    expect(find.text('Loop service — returns to its first stop.'), findsNothing);
+  });
+
+  test('route status follows the timetable rules', () {
+    final ab = shuttleRoutes.first;
+    final feeder = feederRoutes.first;
+    final tue = DateTime(2026, 12, 15, 8, 15); // a Tuesday
+    expect(routeStatus(ab, tue), RouteStatus.running);
+    expect(routeStatus(ab, DateTime(2026, 12, 15, 13, 0)),
+        RouteStatus.lunchBreak);
+    expect(routeStatus(ab, DateTime(2026, 12, 13, 10, 0)), // Sunday
+        RouteStatus.notToday);
+    expect(routeStatus(ab, DateTime(2026, 12, 15, 23, 0)), RouteStatus.ended);
+    expect(routeStatus(feeder, DateTime(2026, 12, 13, 10, 0)),
+        RouteStatus.running);
   });
 
   testWidgets('routes search matches KK full names', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: RoutesScreen())),
+      MaterialApp(home: Scaffold(body: RoutesScreen(state: AppState()))),
     );
     await tester.enterText(find.byType(TextField), 'Pendeta');
     await tester.pumpAndSettle();
