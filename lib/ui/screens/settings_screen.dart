@@ -85,7 +85,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   child: const _Row(
                       icon: Icons.info_outline,
                       title: 'Version',
-                      subtitle: '0.2'),
+                      subtitle: '1.1.0'),
                 ),
               ],
             ),
