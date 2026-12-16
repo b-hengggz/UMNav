@@ -2,7 +2,7 @@
 
 **Get anywhere on Universiti Malaya's campus by bus and on foot, without asking the group chat.**
 
-[⬇️ Download the APK (v1.0.0)](https://github.com/b-hengggz/UMNav/releases/download/v1.1.0/UMNav-v1.1.0.apk) · [Release notes](https://github.com/b-hengggz/UMNav/releases/tag/v1.0.0)
+[⬇️ Download the APK (v1.1.0)](https://github.com/b-hengggz/UMNav/releases/download/v1.1.0/UMNav-v1.1.0.apk) · [Release notes](https://github.com/b-hengggz/UMNav/releases/tag/v1.0.0)
 
 ---
 
