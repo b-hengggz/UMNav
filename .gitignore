@@ -27,3 +27,8 @@ local.properties
 
 # OpenStreetMap download cached by tools/build_walks.py
 tools/.cache/
+
+# Android release signing (never commit)
+android/key.properties
+*.jks
+*.keystore
