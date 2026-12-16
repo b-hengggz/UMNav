@@ -1,11 +1,11 @@
 {
-    "name": "umnav",
-    "short_name": "umnav",
+    "name": "Bum: UM campus bus planner",
+    "short_name": "Bum",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#14286E",
+    "theme_color": "#14286E",
+    "description": "The quickest way around Universiti Malaya by campus bus or on foot. Unofficial, made by UM students.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
