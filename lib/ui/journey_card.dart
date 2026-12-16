@@ -5,19 +5,53 @@
 import 'package:material_ui/material_ui.dart';
 import '../data/stop_labels.dart';
 import '../engine/planner.dart';
-import 'journey_map.dart';
+import 'journey_details.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
 String _stopName(String? id) => stopName(id);
 
+/// "Bus D" for UM shuttles, the bare number for RapidKL feeders ("T815").
+String busName(String routeId) =>
+    routeId.startsWith('T') ? routeId : 'Bus $routeId';
+
+/// Time the trip ends (walks included), or null for an empty journey.
+DateTime? journeyArrival(Journey j) {
+  final walkTo = j.walkTo;
+  final last = j.legs.isEmpty ? null : j.legs.last;
+  return walkTo != null
+      ? walkTo.startTime.add(Duration(minutes: walkTo.minutes))
+      : last?.startTime.add(Duration(minutes: last.rideMin));
+}
+
+/// Time the trip starts.
+DateTime? journeyDeparture(Journey j) =>
+    j.walkFrom?.startTime ??
+    (j.legs.isEmpty ? j.walkTo?.startTime : j.legs.first.startTime);
+
+/// "No transfers · 2 min walk".
+String journeySummary(Journey j) {
+  final transfers = j.legs.length - 1;
+  final walkMin = (j.walkFrom?.minutes ?? 0) + (j.walkTo?.minutes ?? 0);
+  if (j.legs.isEmpty) return 'Walk only';
+  return [
+    transfers <= 0
+        ? 'No transfers'
+        : '$transfers transfer${transfers > 1 ? 's' : ''}',
+    if (walkMin > 0) '$walkMin min walk',
+  ].join(' · ');
+}
+
+/// A wait at least this long gets called out on the card.
+const longWaitMin = 20;
+
+/// Compact result card: what kind of option, how long, when you arrive,
+/// the legs at a glance and when the bus leaves. Tap for steps and map.
 class JourneyCard extends StatelessWidget {
   final Journey journey;
   final int rank; // 0 = shortest
   final String fromId;
   final String toId;
-  final bool saved;
-  final VoidCallback onToggleSave;
 
   /// Arrive-by result: headline the latest departure ("Leave by 8:30 AM")
   /// instead of the trip length.
@@ -28,141 +62,254 @@ class JourneyCard extends StatelessWidget {
     required this.rank,
     required this.fromId,
     required this.toId,
-    required this.saved,
-    required this.onToggleSave,
     this.leaveBy = false,
   });
 
   @override
   Widget build(BuildContext context) {
-    final transfers = journey.legs.length - 1;
-    final last = journey.legs.isEmpty ? null : journey.legs.last;
-    final walkTo = journey.walkTo;
-    final walkFrom = journey.walkFrom;
-    final arrival = walkTo != null
-        ? walkTo.startTime.add(Duration(minutes: walkTo.minutes))
-        : last?.startTime.add(Duration(minutes: last.rideMin));
-    final departure = walkFrom?.startTime ??
-        (journey.legs.isEmpty
-            ? walkTo?.startTime
-            : journey.legs.first.startTime);
-    final walkMin = (walkFrom?.minutes ?? 0) + (walkTo?.minutes ?? 0);
-    final transferText = journey.legs.isEmpty
-        ? 'Walk only'
-        : [
-            transfers <= 0
-                ? 'No transfers'
-                : '$transfers transfer${transfers > 1 ? 's' : ''}',
-            if (walkMin > 0) '$walkMin min walk',
-          ].join(' · ');
+    final j = journey;
+    final arrival = journeyArrival(j);
+    final departure = journeyDeparture(j);
+    final first = j.legs.isEmpty ? null : j.legs.first;
+    final longWait =
+        j.legs.where((l) => l.waitMin >= longWaitMin && l.boardStop != null).firstOrNull;
+    final tag = leaveBy
+        ? 'Latest departure'
+        : rank == 0
+            ? 'Shortest route'
+            : 'Other option';
 
-    return AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Flexible(
-                child: Text(
-                  leaveBy
-                      ? 'Latest departure'
-                      : rank == 0
-                          ? 'Shortest route'
-                          : 'Alternative ${rank + 1}',
-                  style: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.accent),
-                  overflow: TextOverflow.ellipsis),
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Row(
+    return Material(
+      color: AppColors.card,
+      borderRadius: BorderRadius.circular(AppSizes.radius),
+      shadowColor: const Color(0x2612315C),
+      elevation: 1.5,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppSizes.radius),
+        onTap: () => Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => JourneyDetailsPage(
+              journey: j, fromId: fromId, toId: toId, leaveBy: leaveBy),
+        )),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Expanded(
-                child: Text('${_stopName(fromId)} → ${_stopName(toId)}',
+              Row(
+                children: [
+                  Flexible(child: _Tag(text: tag, strong: rank == 0 || leaveBy)),
+                  const SizedBox(width: 8),
+                  const Spacer(),
+                  if (arrival != null)
+                    Text('Arrive ${clockOf(arrival)}',
+                        style: const TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textDim)),
+                ],
+              ),
+              const SizedBox(height: 6),
+              if (leaveBy && departure != null) ...[
+                Text('Leave by ${clockOf(departure)}',
                     style: const TextStyle(
-                        fontSize: 17,
+                        fontSize: 26,
                         fontWeight: FontWeight.w800,
                         color: AppColors.navy)),
-              ),
-              IconButton(
-                visualDensity: VisualDensity.compact,
-                tooltip: saved ? 'Remove from saved' : 'Save trip',
-                onPressed: onToggleSave,
-                icon: Icon(saved ? Icons.star_rounded : Icons.star_outline_rounded,
-                    color: saved ? AppColors.accent2 : AppColors.textDim),
+                Text('${j.totalMin} min · ${journeySummary(j)}',
+                    style: const TextStyle(
+                        fontSize: 13.5, color: AppColors.textDim)),
+              ] else
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.baseline,
+                  textBaseline: TextBaseline.alphabetic,
+                  children: [
+                    Text('${j.totalMin} min',
+                        style: const TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.5,
+                            color: AppColors.navy)),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(journeySummary(j),
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                              fontSize: 13.5, color: AppColors.textDim)),
+                    ),
+                  ],
+                ),
+              const SizedBox(height: 10),
+              _LegStrip(journey: j),
+              if (longWait != null) ...[
+                const SizedBox(height: 12),
+                NoticeBox(
+                  icon: Icons.hourglass_top_rounded,
+                  text: 'Next ${busName(longWait.route)} is at '
+                      '${clockOf(longWait.startTime)}, a ${longWait.waitMin} '
+                      'min wait.${longWait.waitMin * 2 >= j.totalMin ? ' Most of this trip is waiting.' : ''}',
+                ),
+              ],
+              const Divider(height: 24, color: AppColors.border),
+              Row(
+                children: [
+                  Icon(
+                      first == null
+                          ? Icons.directions_walk_rounded
+                          : Icons.directions_bus_outlined,
+                      size: 19,
+                      color: AppColors.accent),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: first == null || first.boardStop == null
+                        ? Text(
+                            first == null
+                                ? 'Walk the whole way'
+                                : '${busName(first.route)} to ${stopName(first.alightStop)}',
+                            style: const TextStyle(
+                                fontSize: 14, color: AppColors.navy))
+                        : Text.rich(
+                            TextSpan(
+                              style: const TextStyle(
+                                  fontSize: 14, color: AppColors.navy),
+                              children: [
+                                TextSpan(
+                                    text: '${busName(first.route)} leaves '),
+                                TextSpan(
+                                    text: stopName(first.boardStop),
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w700)),
+                                const TextSpan(text: ' at '),
+                                TextSpan(
+                                    text: clockOf(first.startTime),
+                                    style: const TextStyle(
+                                        fontWeight: FontWeight.w700)),
+                              ],
+                            ),
+                          ),
+                  ),
+                  if (!leaveBy && first != null && first.boardStop != null)
+                    _Countdown(
+                        minutes: (j.walkFrom?.minutes ?? 0) + first.waitMin),
+                  const Icon(Icons.chevron_right_rounded,
+                      color: AppColors.placeholder),
+                ],
               ),
             ],
           ),
-          if (leaveBy && departure != null) ...[
-            // "Leave by 8:30 AM" is too wide to share a line at 375px.
-            Text('Leave by ${clockOf(departure)}',
-                style: const TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.navy)),
-            Text('${journey.totalMin} min · $transferText',
-                style:
-                    const TextStyle(fontSize: 13.5, color: AppColors.textDim)),
-          ] else
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                Text('${journey.totalMin} min',
-                    style: const TextStyle(
-                        fontSize: 32,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.navy)),
-                const SizedBox(width: 10),
-                Flexible(
-                  child: Text(transferText,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                          fontSize: 13.5, color: AppColors.textDim)),
-                ),
-              ],
-            ),
-          const SizedBox(height: 10),
-          if (walkFrom != null) WalkRow(walk: walkFrom),
-          for (var i = 0; i < journey.legs.length; i++)
-            _LegRow(leg: journey.legs[i]),
-          if (walkTo != null) WalkRow(walk: walkTo),
-          _TimelineRow(
-            time: arrival == null ? '' : clockOf(arrival),
-            marker: const Icon(Icons.flag_rounded,
-                size: 20, color: AppColors.accent),
-            title: 'Arrive ${_stopName(toId)}',
-            titleColor: AppColors.accent,
-            connector: false,
-          ),
-          const SizedBox(height: 14),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton.icon(
-              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-                builder: (_) => JourneyMapPage(
-                    journey: journey, fromId: fromId, toId: toId),
-              )),
-              icon: const Icon(Icons.map_outlined, size: 18),
-              label: const Text('Show on map'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.accent2Ink,
-                backgroundColor: AppColors.accent2Light,
-                side: const BorderSide(color: AppColors.accent2),
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppSizes.radiusSm)),
-                textStyle:
-                    const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
+    );
+  }
+}
+
+class _Tag extends StatelessWidget {
+  final String text;
+  final bool strong;
+  const _Tag({required this.text, required this.strong});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        decoration: BoxDecoration(
+          color: strong ? AppColors.accentLight : AppColors.muted,
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: Text(text,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: strong ? AppColors.accent : AppColors.textDim)),
+      );
+}
+
+class _Countdown extends StatelessWidget {
+  final int minutes;
+  const _Countdown({required this.minutes});
+
+  @override
+  Widget build(BuildContext context) {
+    final soon = minutes < longWaitMin;
+    return Padding(
+      padding: const EdgeInsets.only(left: 6),
+      child: Text(
+        minutes <= 0 ? 'now' : 'in $minutes min',
+        style: TextStyle(
+            fontSize: 13.5,
+            fontWeight: FontWeight.w700,
+            color: soon ? AppColors.okText : AppColors.warnText),
+      ),
+    );
+  }
+}
+
+/// The legs at a glance: walk 2 › [D] › walk 2.
+class _LegStrip extends StatelessWidget {
+  final Journey journey;
+  const _LegStrip({required this.journey});
+
+  @override
+  Widget build(BuildContext context) {
+    final parts = <Widget>[
+      if (journey.walkFrom case final w?) _walk(w.minutes),
+      for (final l in journey.legs) RouteBadge(l.route),
+      if (journey.walkTo case final w?) _walk(w.minutes),
+    ];
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 2,
+      runSpacing: 6,
+      children: [
+        for (var i = 0; i < parts.length; i++) ...[
+          if (i > 0)
+            const Icon(Icons.chevron_right_rounded,
+                size: 18, color: AppColors.placeholder),
+          parts[i],
+        ],
+      ],
+    );
+  }
+
+  Widget _walk(int min) => Semantics(
+        label: 'walk $min minutes',
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          const Icon(Icons.directions_walk_rounded,
+              size: 19, color: AppColors.navy),
+          Text('$min',
+              style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.navy)),
+        ]),
+      );
+}
+
+/// Every step of a journey as a timeline: walks, bus legs, then "Arrive".
+class JourneyTimeline extends StatelessWidget {
+  final Journey journey;
+  final String toId;
+  const JourneyTimeline(
+      {super.key, required this.journey, required this.toId});
+
+  @override
+  Widget build(BuildContext context) {
+    final arrival = journeyArrival(journey);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (journey.walkFrom != null) WalkRow(walk: journey.walkFrom!),
+        for (final l in journey.legs) _LegRow(leg: l),
+        if (journey.walkTo != null) WalkRow(walk: journey.walkTo!),
+        _TimelineRow(
+          time: arrival == null ? '' : clockOf(arrival),
+          marker: const Icon(Icons.location_on_rounded,
+              size: 22, color: AppColors.accent),
+          title: 'Arrive ${_stopName(toId)}',
+          titleColor: AppColors.accent,
+          connector: false,
+        ),
+      ],
     );
   }
 }

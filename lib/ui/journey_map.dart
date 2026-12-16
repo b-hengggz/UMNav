@@ -162,54 +162,21 @@ Color _routeColor(String routeId) {
   return r == null ? AppColors.accent : hexColor(r.color);
 }
 
-/// Full-screen map for one journey, opened from "Show on map".
-class JourneyMapPage extends StatelessWidget {
-  final Journey journey;
-  final String fromId;
-  final String toId;
-
-  const JourneyMapPage({
-    super.key,
-    required this.journey,
-    required this.fromId,
-    required this.toId,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.bg,
-      appBar: AppBar(
-        backgroundColor: AppColors.card,
-        foregroundColor: AppColors.navy,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        title: Text(
-          '${stopName(fromId)} → ${stopName(toId)}',
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w800,
-            color: AppColors.navy,
-          ),
-        ),
-      ),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppSizes.maxWidth),
-          child: JourneyMap(journey: journey),
-        ),
-      ),
-    );
-  }
-}
-
 class JourneyMap extends StatefulWidget {
   /// Widget tests have no network: they switch tiles off here.
   static bool tilesEnabled = true;
 
   final Journey journey;
   final bool? showTiles; // null = follow [tilesEnabled]
-  const JourneyMap({super.key, required this.journey, this.showTiles});
+
+  /// The numbered stop list under the map. Off on the details page, where
+  /// the step list does that job.
+  final bool showLegend;
+  const JourneyMap(
+      {super.key,
+      required this.journey,
+      this.showTiles,
+      this.showLegend = true});
 
   @override
   State<JourneyMap> createState() => _JourneyMapState();
@@ -259,7 +226,7 @@ class _JourneyMapState extends State<JourneyMap> {
               onFailed: () => setState(() => _map3dFailed = true),
             ),
           ),
-          _Legend(marks: marks),
+          if (widget.showLegend) _Legend(marks: marks),
         ],
       );
     }
@@ -332,7 +299,7 @@ class _JourneyMapState extends State<JourneyMap> {
               style: TextStyle(fontSize: 12.5, color: AppColors.textDim),
             ),
           ),
-        _Legend(marks: marks),
+        if (widget.showLegend) _Legend(marks: marks),
       ],
     );
   }

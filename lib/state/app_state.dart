@@ -44,7 +44,15 @@ List<DemoPreset> demoPresets([DateTime? now]) {
 }
 
 class AppState extends ChangeNotifier {
+  /// First-launch screen done (the old name stays so tests keep working).
   bool signedIn = false;
+
+  /// Hidden "Demo time" control for judges/demos (About → tap the version
+  /// row 5 times). Students never see the clock presets.
+  bool demoMode = false;
+
+  /// Optional home college picked on first launch; prefills FROM.
+  String? homeId;
 
   String? fromId;
   String? toId;
@@ -92,17 +100,43 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// First launch finished: remember the home college (if any) and start
+  /// planning from it.
+  void finishOnboarding({String? home}) {
+    homeId = home;
+    if (home != null && fromId == null) fromId = home;
+    signIn();
+  }
+
+  void setHome(String? id) {
+    homeId = id;
+    notifyListeners();
+  }
+
+  void setDemoMode(bool on) {
+    demoMode = on;
+    if (!on && demo.time != null) {
+      setDemo(const DemoPreset('Now', null));
+      return;
+    }
+    notifyListeners();
+  }
+
   // Changing an end drops results for the old trip: the Plan page shows
   // results only for a complete FROM/TO pair.
+  // Picking the second end runs the search straight away: no "Find" button
+  // to hunt for.
   void setFrom(String? id) {
     if (id != fromId) results = banner = null;
     fromId = id;
+    if (results == null && canSearch) return search();
     notifyListeners();
   }
 
   void setTo(String? id) {
     if (id != toId) results = banner = null;
     toId = id;
+    if (results == null && canSearch) return search();
     notifyListeners();
   }
 
@@ -110,7 +144,7 @@ class AppState extends ChangeNotifier {
     final f = fromId;
     fromId = toId;
     toId = f;
-    if (results != null) search(); // show the reversed trip
+    if (canSearch) return search(); // show the reversed trip
     notifyListeners();
   }
 
@@ -128,7 +162,7 @@ class AppState extends ChangeNotifier {
     recent
       ..remove(pair)
       ..insert(0, pair);
-    if (recent.length > 3) recent.removeLast();
+    if (recent.length > 5) recent.removeLast();
     notifyListeners();
   }
 
@@ -142,6 +176,11 @@ class AppState extends ChangeNotifier {
     fromId = p.fromId;
     toId = p.toId;
     search();
+  }
+
+  void clearRecent() {
+    recent.clear();
+    notifyListeners();
   }
 
   bool isSaved(TripPair p) => saved.contains(p);
