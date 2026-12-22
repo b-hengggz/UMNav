@@ -67,4 +67,8 @@ const stops = <String, Stop>{
   'pantaiPermai': Stop('pantaiPermai', 'Pantai Permai', 3.10723, 101.67185, StopType.offcampus), // GTFS KL1437
   'bangsarSouth': Stop('bangsarSouth', 'Bangsar South', 3.10892, 101.66800, StopType.offcampus), // GTFS KL1438
   'mahsaAvenue': Stop('mahsaAvenue', 'Mahsa Avenue', 3.11796, 101.64805, StopType.offcampus), // GTFS PJ260
+  'mahsaAvenueEast': Stop('mahsaAvenueEast', 'Mahsa Avenue (towards UM)', 3.11702, 101.64978, StopType.offcampus), // GTFS PJ247
+  // T815's stops for KK13: Selatan on the way into UM, Aisyah on the way out.
+  'uiaSelatan': Stop('uiaSelatan', 'UIA PJ (Selatan) / KK13', 3.11880, 101.63911, StopType.offcampus), // GTFS PJ237
+  'uiaAisyah': Stop('uiaAisyah', 'UIA Mahallah Aisyah', 3.11961, 101.64320, StopType.offcampus), // GTFS PJ239
 };

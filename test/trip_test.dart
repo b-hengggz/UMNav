@@ -54,9 +54,10 @@ void main() {
     final by = DateTime(2026, 12, 1, 9, 0);
     final trips =
         Planner.planTrip('kk10', 'padangC', tue0815, arriveBy: by);
-    expect(trips, hasLength(1)); // latest departure only, like plan()
+    expect(trips, isNotEmpty); // the latest departure of each bus
     for (final j in trips) {
       final w = j.walkTo!;
+      expect(w.toId, 'padangC');
       expect(w.startTime.add(Duration(minutes: w.minutes)).isAfter(by),
           isFalse);
     }

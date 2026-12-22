@@ -43,8 +43,8 @@ void main() {
       tue,
       arriveBy: by,
     );
-    expect(expected, hasLength(1));
-    final j = expected.single;
+    expect(expected.length, greaterThan(1)); // one trip per bus
+    final j = expected.first;
     final leave = j.walkFrom?.startTime ??
         (j.legs.isEmpty ? j.walkTo!.startTime : j.legs.first.startTime);
     final w = j.walkTo;

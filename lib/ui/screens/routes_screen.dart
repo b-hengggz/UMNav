@@ -79,7 +79,9 @@ class _RoutesScreenState extends State<RoutesScreen> {
   bool _matches(BusRoute r, String q) {
     if (q.isEmpty) return true;
     final hay = '${r.id} ${r.name} ${busLabel(r)} '
-            '${r.stops.map(stopLabel).join(' ')}'
+            '${r.stops.map(stopLabel).join(' ')} '
+            // T815 serves KK13 from the UIA stops beside it.
+            '${nearbyStops.entries.where((e) => e.value.any(r.stops.contains)).map((e) => stopLabel(e.key)).join(' ')}'
         .toLowerCase();
     return hay.contains(q);
   }

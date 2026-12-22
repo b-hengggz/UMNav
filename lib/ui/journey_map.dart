@@ -27,7 +27,8 @@ import 'widgets.dart';
 const umCampusCentre = LatLng(3.1209, 101.656);
 
 /// The ordered stops a leg rides through, from its board stop to its alight
-/// stop, so the line follows the route rather than cutting across. Loop
+/// stop, so the line follows the route rather than cutting across. A stop the
+/// bus passes twice counts at the pass that makes the shorter ride. Loop
 /// routes ridden past their last listed stop wrap round to the start.
 List<String> legStopIds(Leg leg) {
   final board = leg.boardStop;
@@ -36,7 +37,17 @@ List<String> legStopIds(Leg leg) {
   final start = seq.indexOf(board);
   final end = seq.indexOf(leg.alightStop);
   if (start == -1 || end == -1) return [board, leg.alightStop];
-  if (end >= start) return seq.sublist(start, end + 1);
+  (int, int)? shortest;
+  var on = -1;
+  for (var k = 0; k < seq.length; k++) {
+    if (seq[k] == leg.alightStop && on != -1) {
+      if (shortest == null || k - on < shortest.$2 - shortest.$1) {
+        shortest = (on, k);
+      }
+    }
+    if (seq[k] == board) on = k;
+  }
+  if (shortest != null) return seq.sublist(shortest.$1, shortest.$2 + 1);
   return [...seq.sublist(start), ...seq.sublist(0, end + 1)];
 }
 

@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 import '../data/place_walks.dart';
 import '../data/places.dart';
+import '../data/rapidkl_times.dart';
 import '../data/routes.dart';
 import '../data/stops.dart';
 import '../data/walks.dart';
@@ -72,105 +73,114 @@ class Planner {
 
   // ---------- Route traversal ----------
 
-  // All services: shuttles during "running", feeders otherwise (fallback mode).
+  // Shuttles plus the feeders with published times while the shuttles run;
+  // every feeder during the break and at weekends (fallback mode).
   static List<BusRoute> _activeServices(ServiceState state) =>
-      state == ServiceState.running ? shuttleRoutes : feederRoutes;
+      state == ServiceState.running ? _weekdayServices : feederRoutes;
+
+  static final List<BusRoute> _weekdayServices = [
+    ...shuttleRoutes,
+    for (final r in feederRoutes)
+      if (publishedRuns.containsKey(r.id)) r,
+  ];
 
   /// The stop id the planner uses for [id]: ids that share a physical stop
   /// (stopAliases in routes.dart) map to the shared stop's id.
   static String canonical(String id) => stopAliases[id] ?? id;
 
-  // Minutes for the gap from route.stops[k] to route.stops[k + 1].
-  static int _gapMin(BusRoute route, int k) =>
-      route.segmentMin?[k] ?? _rideMin;
-
-  // The gaps (indices into route.stops) ridden from board to alight.
-  // Timetabled routes (segmentMin set) run only in the listed direction,
-  // wrapping round on loops. Other loops can be ridden either way: pick the
-  // quicker way round. Returns null when the route cannot serve the pair.
-  static List<int>? _gapsOnRoute(BusRoute route, String fromId, String toId) {
-    final seq = route.stops;
-    final i = seq.indexOf(fromId);
-    final j = seq.indexOf(toId);
-    if (i == -1 || j == -1 || i == j) return null;
-
-    if (route.loop) {
-      final n = seq.length - 1; // last element repeats the origin on closed loops
-      if (route.segmentMin != null) {
-        // A timetabled run starts and ends at its first stop (UM Central).
-        // Riders get off there; they can't stay on into the next run, so a
-        // ride never wraps past the end of the loop.
-        final end = toId == seq.first ? n : j;
-        if (end <= i) return null;
-        return [for (var k = i; k < end; k++) k];
+  // Every run of a timetabled route on a weekday or at the weekend: the
+  // minute of the day it calls at each of route.stops, null where that run
+  // does not call. Null for a route that only has a headway.
+  static List<List<int?>>? _runs(BusRoute route, DateTime when) {
+    final weekend = when.weekday > DateTime.friday;
+    return _runCache.putIfAbsent((route.id, weekend), () {
+      final published = publishedRuns[route.id];
+      if (published != null) {
+        return weekend ? published.weekend : published.weekday;
       }
-      final fwd = [for (var k = 0; k < (j - i + n) % n; k++) (i + k) % n];
-      final back = [for (var k = 1; k <= (i - j + n) % n; k++) (i - k + n) % n];
-      int mins(List<int> g) => g.fold(0, (a, k) => a + _gapMin(route, k));
-      return mins(fwd) <= mins(back) ? fwd : back;
+      final table = timetables[route.id];
+      return table == null ? null : _shuttleRuns(route, table);
+    });
+  }
+
+  static final _runCache = <(String, bool), List<List<int?>>?>{};
+
+  static List<List<int?>> _shuttleRuns(BusRoute route, List<String> table) {
+    final offsets = [0]; // minutes from the first stop
+    for (final gap in route.segmentMin!) {
+      offsets.add(offsets.last + gap);
     }
-    if (j < i) return null; // linear route, wrong direction
-    return [for (var k = i; k < j; k++) k];
-  }
-
-  // Ride minutes from board to alight (at least 1), or null.
-  static int? _rideOnRoute(BusRoute route, String fromId, String toId) {
-    final gaps = _gapsOnRoute(route, fromId, toId);
-    if (gaps == null) return null;
-    return math.max(1, gaps.fold<int>(0, (a, k) => a + _gapMin(route, k)));
-  }
-
-  // Minutes from the route's first stop to [stopId] on a timetabled route,
-  // so the wait counts the bus's real arrival there. 0 otherwise.
-  static int _offsetMin(BusRoute route, String stopId) {
-    final seg = route.segmentMin;
-    if (seg == null) return 0;
-    final i = route.stops.indexOf(stopId);
-    var m = 0;
-    for (var k = 0; k < i; k++) {
-      m += seg[k];
+    final early = route.stops.indexOf(earlyTripStart[route.id] ?? '');
+    final runs = <List<int?>>[];
+    for (var n = 0; n < table.length; n++) {
+      final leaves = _minutesOfDay(table[n]);
+      // Buses pause 12:30–14:30: no run starts inside the break.
+      if (leaves >= _breakStart && leaves < _breakEnd) continue;
+      final from = early != -1 && n < earlyTrips ? early : 0;
+      runs.add([
+        for (var k = 0; k < offsets.length; k++)
+          k < from ? null : leaves + offsets[k] - offsets[from],
+      ]);
     }
-    return m;
+    return runs;
   }
 
-  // Wait at [stopId] for the next bus on [route] passing it after [when].
-  static int? _waitAt(BusRoute route, String stopId, DateTime when) =>
-      _waitMinutes(
-          route, when.subtract(Duration(minutes: _offsetMin(route, stopId))));
-
-  // Wait minutes until the next departure at [when], respecting service hours.
-  // Buses pause 12:30–14:30: a departure that would land inside the break window
-  // is pushed to the first departure after the break ends.
-  static int? _waitMinutes(BusRoute route, DateTime when) {
-    final table = timetables[route.id];
-    if (table != null) {
-      // Published departure times: the first one at or after [when] that is
-      // outside the break.
-      final now = when.hour * 60 + when.minute + when.second / 60.0;
-      for (final d in table) {
-        final t = _minutesOfDay(d);
-        if (t < now || (t >= _breakStart && t < _breakEnd)) continue;
-        return (t - now).ceil();
+  // The next ride from board to alight at [when] as (wait, ride) minutes, or
+  // null when the route cannot serve the pair or has stopped for the day.
+  // Timetabled buses run only in the listed direction, and riders get off at
+  // the last stop: a ride never wraps into the next run.
+  static (int, int)? _nextRide(
+      BusRoute route, String fromId, String toId, DateTime when) {
+    if (!route.stops.contains(fromId) || !route.stops.contains(toId)) {
+      return null;
+    }
+    final now = when.hour * 60 + when.minute + when.second / 60.0;
+    final runs = _runs(route, when);
+    if (runs == null) {
+      final ride = _headwayRide(route, fromId, toId);
+      final wait = _headwayWait(route, now);
+      return ride == null || wait == null ? null : (wait, ride);
+    }
+    int? board, alight;
+    for (final run in runs) {
+      // A bus can pass a stop twice in one run, so take the last boarding
+      // before each arrival: the shortest ride.
+      int? on;
+      for (var k = 0; k < run.length; k++) {
+        final at = run[k];
+        if (at == null) continue;
+        if (route.stops[k] == toId && on != null) {
+          if (alight == null || at < alight || at == alight && on > board!) {
+            board = on;
+            alight = at;
+          }
+          break;
+        }
+        if (route.stops[k] == fromId && at >= now) on = at;
       }
-      return null; // past the last bus
     }
-    final headway = route.headwayMin;
+    if (board == null) return null;
+    return ((board - now).ceil(), math.max(1, alight! - board));
+  }
+
+  // Ride minutes on a route with only a headway: loops can be ridden either
+  // way, so take the quicker way round.
+  static int? _headwayRide(BusRoute route, String fromId, String toId) {
+    final i = route.stops.indexOf(fromId), j = route.stops.indexOf(toId);
+    if (i == j) return null;
+    if (!route.loop) return j < i ? null : (j - i) * _rideMin;
+    final n = route.stops.length - 1; // last element repeats the origin
+    return math.min((j - i + n) % n, (i - j + n) % n) * _rideMin;
+  }
+
+  // Wait on a route with only a headway. These are RapidKL feeders, which do
+  // not stop for the UM lunch break.
+  static int? _headwayWait(BusRoute route, double now) {
     final first = _minutesOfDay(route.firstBus);
-    final last = _minutesOfDay(route.lastBus);
-    final m = when.hour * 60 + when.minute + when.second / 60.0;
-
-    if (m < first) return (first - m).ceil(); // waits for the first bus
-    if (m > last) return null; // past service hours
-    final elapsed = m - first;
-    final intoCycle = elapsed % headway;
-    var wait = (headway - intoCycle);
-    if (wait == headway) wait = 0; // departures align exactly at first+headway
-    final board = m + wait;
-    if (board >= _breakStart && board < _breakEnd) {
-      wait = (_breakEnd - m); // resume with the 14:30 departure
-      if (m + wait > last) return null; // break runs past last bus
-    }
-    return wait.ceil();
+    if (now < first) return (first - now).ceil(); // waits for the first bus
+    if (now > _minutesOfDay(route.lastBus)) return null;
+    final intoCycle = (now - first) % route.headwayMin;
+    return intoCycle == 0 ? 0 : (route.headwayMin - intoCycle).ceil();
   }
 
   // ---------- Journey construction ----------
@@ -189,22 +199,23 @@ class Planner {
     return null;
   }
 
+  static bool _usesFeeder(List<Leg> legs) =>
+      legs.any((l) => feederRoutes.any((r) => r.id == l.route));
+
   // Single-leg journeys when one route serves both stops.
   static List<Journey> _directJourneys(
       String fromId, String toId, DateTime when, ServiceState state) {
     final results = <Journey>[];
     for (final route in _activeServices(state)) {
-      final ride = _rideOnRoute(route, fromId, toId);
-      if (ride == null) continue;
-      final wait = _waitAt(route, fromId, when);
-      if (wait == null) continue;
-      final start = when.add(Duration(minutes: wait));
-      results.add(Journey(
-        [_makeLeg(route, fromId, toId, wait, ride, start)],
-        wait + ride,
-        notice: _journeyNotice(state),
-        fallback: state != ServiceState.running,
-      ));
+      final next = _nextRide(route, fromId, toId, when);
+      if (next == null) continue;
+      final (wait, ride) = next;
+      final legs = [
+        _makeLeg(route, fromId, toId, wait, ride,
+            when.add(Duration(minutes: wait)))
+      ];
+      results.add(Journey(legs, wait + ride,
+          notice: _journeyNotice(state), fallback: _usesFeeder(legs)));
     }
     return results;
   }
@@ -214,46 +225,37 @@ class Planner {
       String fromId, String toId, DateTime when, ServiceState state) {
     final services = _activeServices(state);
     final results = <Journey>[];
-    for (var a = 0; a < services.length; a++) {
-      final r1 = services[a];
-      // intermediate stops reachable from fromId on r1
-      final reach = <String, int>{}; // stop -> ride minutes
-      for (final s in r1.stops) {
-        if (s != fromId) {
-          final ride = _rideOnRoute(r1, fromId, s);
-          if (ride != null) reach[s] = ride;
-        }
-      }
-      final wait1 = _waitAt(r1, fromId, when);
-      if (wait1 == null) continue;
-
-      for (var b = 0; b < services.length; b++) {
-        final r2 = services[b];
-        for (final mid in reach.keys) {
-          // Staying on the same route only makes sense at the end of a
-          // timetabled loop: get off at UM Central, catch the next run.
-          if (a == b && (r1.segmentMin == null || mid != r1.stops.first)) {
-            continue;
-          }
-          final ride2 = _rideOnRoute(r2, mid, toId);
-          if (ride2 == null) continue;
-          final ride1 = reach[mid]!;
-          final arrival = wait1 + ride1 + _buffer;
-          final wait2 =
-              _waitAt(r2, mid, when.add(Duration(minutes: arrival)));
-          if (wait2 == null) continue;
-          final total = arrival + wait2 + ride2;
-          final start1 = when.add(Duration(minutes: wait1));
-          final start2 = when.add(Duration(minutes: arrival + wait2));
-          results.add(Journey(
-            [
-              _makeLeg(r1, fromId, mid, wait1, ride1, start1),
-              _makeLeg(r2, mid, toId, wait2, ride2, start2),
-            ],
-            total,
-            notice: _journeyNotice(state),
-            fallback: state != ServiceState.running,
-          ));
+    for (final r1 in services) {
+      if (!r1.stops.contains(fromId)) continue;
+      for (final mid in r1.stops.toSet()) {
+        if (mid == fromId) continue;
+        final onward = [
+          for (final r2 in services)
+            // Staying on the same route only makes sense at the end of a
+            // timetabled loop: get off at its last stop, catch the next run.
+            if ((r1 != r2 || r1.segmentMin != null && mid == r1.stops.first) &&
+                r2.stops.contains(mid) &&
+                r2.stops.contains(toId))
+              r2
+        ];
+        if (onward.isEmpty) continue;
+        final first = _nextRide(r1, fromId, mid, when);
+        if (first == null) continue;
+        final (wait1, ride1) = first;
+        final arrival = wait1 + ride1 + _buffer;
+        for (final r2 in onward) {
+          final second = _nextRide(
+              r2, mid, toId, when.add(Duration(minutes: arrival)));
+          if (second == null) continue;
+          final (wait2, ride2) = second;
+          final legs = [
+            _makeLeg(r1, fromId, mid, wait1, ride1,
+                when.add(Duration(minutes: wait1))),
+            _makeLeg(r2, mid, toId, wait2, ride2,
+                when.add(Duration(minutes: arrival + wait2))),
+          ];
+          results.add(Journey(legs, arrival + wait2 + ride2,
+              notice: _journeyNotice(state), fallback: _usesFeeder(legs)));
         }
       }
     }
@@ -314,7 +316,7 @@ class Planner {
   // ---------- Place-to-place trips (CONTRACT.md §2, planTrip) ----------
 
   static const int walkOnlyMaxM = 1200; // offer a walk-only trip below this
-  static const int _candidateStops = 3;
+  static const int _candidateStops = 5;
   static const String _hub = 'umCentral';
 
   /// Lat/lng of a stop or place id, or null.
@@ -381,10 +383,12 @@ class Planner {
       // Every UM run starts and ends at UM Central, so walking there can beat
       // waiting for the bus to come round (e.g. KK1 to KK10 in the evening).
       final c = canonical(id);
-      if (c == _hub || _metres(coords(c)!, coords(_hub)!) > walkOnlyMaxM) {
-        return [c];
-      }
-      return [c, _hub];
+      return [
+        c,
+        if (c != _hub && _metres(coords(c)!, coords(_hub)!) <= walkOnlyMaxM)
+          _hub,
+        ...?nearbyStops[c],
+      ];
     }
     final p = coords(id)!;
     final baked = <String>[
@@ -404,7 +408,8 @@ class Planner {
 
   /// Door-to-door trips where each end is a stop id or a place id. Tries the
   /// closest stops to each place, adds the walks, and ranks by total minutes.
-  /// Includes a walk-only trip when the two ends are close.
+  /// Includes a walk-only trip when the two ends are close. Lists one trip per
+  /// first bus: the quickest, or with [arriveBy] the latest that is on time.
   static List<Journey> planTrip(String fromId, String toId, DateTime when,
       {DateTime? arriveBy}) {
     if (coords(fromId) == null || coords(toId) == null || fromId == toId) {
@@ -431,8 +436,8 @@ class Planner {
         final wtMin = wtProbe?.minutes ?? 0;
         final List<Journey> bus = arriveBy == null
             ? plan(fs, ts, when.add(Duration(minutes: wfMin)))
-            : plan(fs, ts, when,
-                arriveBy: arriveBy.subtract(Duration(minutes: wtMin)));
+            : _latestPerBus(
+                fs, ts, arriveBy.subtract(Duration(minutes: wtMin)));
         for (final j in bus) {
           if (j.legs.isEmpty || j.legs.first.boardStop == null) continue;
           final first = j.legs.first, last = j.legs.last;
@@ -452,24 +457,63 @@ class Planner {
       }
     }
 
-    if (arriveBy != null) {
-      // Like plan(): one answer, the latest you can leave and still make it.
-      DateTime leave(Journey j) =>
-          j.walkFrom?.startTime ??
-          (j.legs.isEmpty ? j.walkTo!.startTime : j.legs.first.startTime);
-      out.sort((x, y) => leave(y).compareTo(leave(x)));
-      return out.take(1).toList();
+    if (arriveBy == null) {
+      out.sort((x, y) => x.totalMin.compareTo(y.totalMin));
+      return _onePerBus(out);
     }
-    out.sort((x, y) => x.totalMin.compareTo(y.totalMin));
-    final seen = <String>{};
-    return out
-        .where((j) => seen.add([
-              j.walkFrom?.toId,
-              ...j.legs.map((l) => '${l.route}>${l.boardStop}>${l.alightStop}'),
-              j.walkTo?.fromId,
-            ].join('|')))
+    // Latest leaving first; between equals, the one that gets there sooner.
+    out.sort((x, y) {
+      final byLeave = _leaves(y).compareTo(_leaves(x));
+      return byLeave != 0 ? byLeave : x.totalMin.compareTo(y.totalMin);
+    });
+    if (out.isEmpty) return out;
+    final cutoff =
+        _leaves(out.first).subtract(const Duration(minutes: _arriveBySpanMin));
+    return _onePerBus(
+        out.where((j) => !_leaves(j).isBefore(cutoff)).toList());
+  }
+
+  // When the rider sets off.
+  static DateTime _leaves(Journey j) =>
+      j.walkFrom?.startTime ??
+      (j.legs.isEmpty ? j.walkTo!.startTime : j.legs.first.startTime);
+
+  // The first (best) trip for each bus the rider would board, so the list
+  // compares buses instead of repeating one from different stops or with
+  // different transfers. A walk-only trip counts as its own kind.
+  static List<Journey> _onePerBus(List<Journey> ranked) {
+    final seen = <String?>{};
+    return ranked
+        .where((j) => seen.add(j.legs.firstOrNull?.route))
         .take(5)
         .toList();
+  }
+
+  // Arrive-by options leaving this much earlier than the latest are dropped.
+  static const int _arriveBySpanMin = 60;
+
+  // For each first bus, the latest trip that arrives by [byWhen], latest
+  // first. Covers a full day plus a buffer so early-morning targets can find
+  // departures from the previous service evening, then stops
+  // [_arriveBySpanMin] before the latest trip found.
+  static List<Journey> _latestPerBus(
+      String fromId, String toId, DateTime byWhen) {
+    final found = <String, Journey>{};
+    var last = 24 * 60 + 180;
+    for (var m = 0; m < last; m++) {
+      final when = byWhen.subtract(Duration(minutes: m));
+      final state = serviceState(when);
+      final cands = [
+        ..._directJourneys(fromId, toId, when, state),
+        ..._transferJourneys(fromId, toId, when, state),
+      ]..sort((x, y) => x.totalMin.compareTo(y.totalMin));
+      for (final j in cands) {
+        if (j.totalMin > m) break; // too late, as are the rest
+        if (found.isEmpty) last = math.min(last, m + _arriveBySpanMin + 1);
+        found.putIfAbsent(j.legs.first.route, () => j);
+      }
+    }
+    return found.values.toList();
   }
 
   // Arrive-by mode: latest departure such that arrival ≤ byWhen.
@@ -493,28 +537,6 @@ class Planner {
       return null;
     }
 
-    Journey? best;
-    DateTime? bestArrive;
-    // Search back from byWhen in 1-minute steps. Cover a full day plus buffer so
-    // early-morning targets can find departures from the previous service evening.
-    for (var m = 0; m < 24 * 60 + 180; m++) {
-      final when = byWhen.subtract(Duration(minutes: m));
-      final state = serviceState(when);
-      final cands = [
-        ..._directJourneys(fromId, toId, when, state),
-        ..._transferJourneys(fromId, toId, when, state),
-      ];
-      for (final j in cands) {
-        final lastLeg = j.legs.last;
-        final arrive = lastLeg.startTime.add(Duration(minutes: lastLeg.rideMin));
-        if (!arrive.isAfter(byWhen) &&
-            (best == null || arrive.isAfter(bestArrive!))) {
-          best = j;
-          bestArrive = arrive;
-        }
-      }
-      if (best != null && m > 0) break; // earliest (latest-departing) match found
-    }
-    return best;
+    return _latestPerBus(fromId, toId, byWhen).firstOrNull;
   }
 }
