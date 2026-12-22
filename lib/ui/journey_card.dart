@@ -73,11 +73,11 @@ class JourneyCard extends StatelessWidget {
     final first = j.legs.isEmpty ? null : j.legs.first;
     final longWait =
         j.legs.where((l) => l.waitMin >= longWaitMin && l.boardStop != null).firstOrNull;
-    final tag = leaveBy
-        ? 'Latest departure'
-        : rank == 0
-            ? 'Shortest route'
-            : 'Other option';
+    final tag = rank > 0
+        ? 'Other option'
+        : leaveBy
+            ? 'Latest departure'
+            : 'Shortest route';
 
     return Material(
       color: AppColors.card,
@@ -97,7 +97,7 @@ class JourneyCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Flexible(child: _Tag(text: tag, strong: rank == 0 || leaveBy)),
+                  Flexible(child: _Tag(text: tag, strong: rank == 0)),
                   const SizedBox(width: 8),
                   const Spacer(),
                   if (arrival != null)

@@ -34,6 +34,13 @@ const stopAliases = <String, String>{
   'kk8': 'kk10', // Kinabalu / Tun Ahmad Zaidi RC & FSKTM
 };
 
+// RapidKL stops a short walk from a stop, tried as well when a trip starts or
+// ends there. T815 does not call at KK13 itself but at the UIA stops beside it.
+const nearbyStops = <String, List<String>>{
+  'kk13': ['uiaSelatan', 'uiaAisyah'],
+  'mahsaAvenue': ['mahsaAvenueEast'],
+};
+
 // Stop order and minutes from the UM infoboard (Dec 2026). The minutes are
 // the gaps between the board's ETAs; segments the board leaves out are
 // marked "est.".
@@ -69,8 +76,9 @@ const shuttleRoutes = <BusRoute>[
 // Departures from UM Central (Mon–Fri), from the official JPPHB "Shuttle Bus
 // Operation Schedule" (Oct 2024): every 30 min until 16:30, then 17:10,
 // 17:40, and hourly in the evening. AB, BA and E also run at 18:00; C, D and
-// 13 do not. (C, D and 13 start their first five trips from Pantai Permai,
-// International House and KK13; the planner treats them as UM Central.)
+// 13 do not. The first five D and 13 trips start elsewhere (tripStarts below).
+// C's first five start from Pantai Permai; the planner still treats those as
+// UM Central.
 // The planner skips departures inside the 12:30–14:30 break.
 const _halfHourly = <String>[
   '07:30', '08:00', '08:30', '09:00', '09:30', '10:00', '10:30', '11:00',
@@ -88,12 +96,27 @@ const timetables = <String, List<String>>{
   '13': _noSix,
 };
 
-// RapidKL feeders — same shape, run daily (weekend/break fallback services).
+// Where the first five trips of the day (07:30–09:30) start, from the same
+// schedule. Those trips run from here to UM Central, so the stops listed
+// before this one are not served. D's times after International House come
+// from the infoboard's minutes (segmentMin), not from the schedule.
+const earlyTrips = 5;
+const earlyTripStart = <String, String>{
+  'D': 'internationalHouse',
+  '13': 'kk13',
+};
+
+// RapidKL feeders — same shape, run daily. T815's real runs are in
+// rapidkl_times.dart (its headway and segmentMin here are typical values), so
+// it is offered all day; T789 is estimated and only covers breaks and weekends.
 const feederRoutes = <BusRoute>[
   BusRoute('T789', 'RapidKL T789', true,
       ['lrtUniversiti', 'facultyEngineering', 'umCentral', 'dewanTunkuCanselor', 'pasum', 'klGateway', 'lrtUniversiti'],
       15, '06:30', '23:00', '#003d7c'),
   BusRoute('T815', 'RapidKL T815', true,
-      ['mrtPhileo', 'kk13', 'mahsaAvenue', 'umCentral', 'kk5', 'kk12', 'kk10', 'kk7', 'facultyEngineering', 'mrtPhileo'],
-      15, '06:30', '23:00', '#fb5607'),
+      ['mrtPhileo', 'uiaSelatan', 'mahsaAvenueEast', 'umCentral', 'pasum', 'kk12', 'kk5', 'kk11', 'kk10',
+       'academyMalayStudies', 'kk7', 'umCentral', 'pasum', 'kk1', 'facultyEngineering', 'mahsaAvenue',
+       'uiaAisyah', 'mrtPhileo'],
+      20, '06:00', '23:30', '#fb5607',
+      segmentMin: [4, 2, 3, 2, 2, 0, 1, 3, 1, 1, 1, 2, 2, 1, 3, 3, 4]),
 ];

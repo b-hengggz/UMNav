@@ -8,7 +8,7 @@
 
 ## 😩 The problem
 
-UM has six shuttle routes (AB, BA, C, D, E, 13), plus RapidKL feeders at weekends and lunchtime. Getting around is still guesswork:
+UM has six shuttle routes (AB, BA, C, D, E, 13), plus RapidKL feeders (T815 all day, T789 at weekends and lunchtime). Getting around is still guesswork:
 
 - **Nobody knows which bus to take.** The routes exist as a PDF timetable and word of mouth. New students, and plenty of seniors, end up asking in group chats or just walking.
 - **The loop catches people out.** Every run ends at UM Central. You can't stay on from KK1 back up to KK10. You have to get off and wait for the next run, and most students only learn this the hard way.

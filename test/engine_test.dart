@@ -86,7 +86,8 @@ void main() {
   });
 
   test('Journey 3 — Friday 1:00 PM break fallback: KK5 → KK13', () {
-    final j3 = Planner.plan('kk5', 'kk13', at(13, 0, 5));
+    // T815 stops at UIA beside KK13, so the trip ends with a short walk.
+    final j3 = Planner.planTrip('kk5', 'kk13', at(13, 0, 5));
     expect(j3, isNotEmpty);
     expect(j3[0].fallback, isTrue);
     expect(
@@ -123,18 +124,22 @@ void main() {
   test('Hardening — break-window guard (queried 12:29, before the pause)', () {
     final j6 = Planner.plan('umCentral', 'kk10', at(12, 29, 2));
     expect(j6, isNotEmpty);
+    // Only the UM shuttles pause; T815 runs through the break.
+    final shuttleIds = shuttleRoutes.map((r) => r.id).toSet();
     final boards = j6
-        .map((j) => j.legs[0].startTime.hour * 60 + j.legs[0].startTime.minute)
+        .expand((j) => j.legs)
+        .where((l) => shuttleIds.contains(l.route))
+        .map((l) => l.startTime.hour * 60 + l.startTime.minute)
         .toList();
     expect(boards.every((b) => b < 750 || b >= 870), isTrue,
         reason: 'board minutes: $boards');
   });
 
   test(
-      'Hardening — arrive-by 07:10 Tuesday finds the previous evening\'s departure',
+      'Hardening — arrive-by 06:00 Tuesday finds the previous evening\'s departure',
       () {
-    final by = at(7, 10, 2);
-    final j7 = Planner.plan('kk3', 'facultyEngineering', at(7, 0, 2),
+    final by = at(6, 0, 2); // before the first T815 and shuttles
+    final j7 = Planner.plan('kk3', 'facultyEngineering', at(5, 50, 2),
         arriveBy: by);
     expect(j7.length, 1);
     final lastLeg = j7[0].legs.last;
